@@ -94,7 +94,7 @@ where:
   * `nodeURL` is the URL of the web application), used to receive the list of cluster's members (mandatory)
   * `wait` is optional argument and if `false` the submit process ends immediately, without waiting for the end of the job. Default is `true`.
   * `printOutput` is optional argument and if `true` the submit process catches all standard output and error of job execution and displays them. Default is `false`.
-  * `pathToPrivateKey ` if login security is anabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security)).
+  * `pathToPrivateKey ` if login security is anabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](Security#Cluster_Security)).
   * `privateKeyPassword` if the private user pem key is protected by password
 
 To submit a job from a server running a JEM node, the `jem_localhost_submit` script is used. It takes the following input parameters:
@@ -113,7 +113,7 @@ where:
   * `portNumber` is the port used by [Hazelcast](http://www.hazelcast.com) and then by JEM environment
   * `wait` is optional argument and if `false` the submit process ends immediately, without waiting for the end of the job. Default is `true`.
   * `printOutput` is optional argument and if `true` the submit process catches all standard output and error of job execution and displays them. Default is `false`.
-  * `pathToPrivateKey ` if login security is anabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security)).
+  * `pathToPrivateKey ` if login security is anabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](Security#Cluster_Security)).
   * `privateKeyPassword` if the private user pem key is protected by password
 
 The submitter asks to JEM cluster a unique ID, used as job id and pushes the job in PRE-INPUT queue, waiting for notification of the end of job (if `-nowait` is not set), sent via [Hazelcast](http://www.hazelcast.com) publish/subscribe topic features.
@@ -160,6 +160,6 @@ where:
   * `nodeURL` is the URL of the web application), used to receive the cluster name and the list of cluster's members (mandatory)
   * `wait` is optional argument and if `false` the submit process ends immediately, without waiting for the end of the job. Default is `true`.
   * `printOutput` is optional argument and if `true` the submit process catches all standard output and error of job execution and displays them. Default is `false`.
-  * `pathToPrivateKey ` if login security is enabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security)).
+  * `pathToPrivateKey ` if login security is enabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](Security#Cluster_Security)).
   * `privateKeyPassword` if the private user PEM key is protected by password (not used). The private key must be WITHOUT password.
   * `localPort` if port that the script used to stay in listening, waiting for the end of the job. If the port is already used, it increments this value till to find a free port. This is used ONLY if `wait` is set to true. Default is 7000.

@@ -43,7 +43,7 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [Command Line Tools (Scripts)](Scripts.md)
   * [Security](Security.md)
   * Features
-    * [GDG](../../wiki/GDG.md)
+    * [GDG](../../wiki/GDG)
     * [GRS](GRS.md)
     * [Routing (Swarm)](Routing.md)
     * [Parallel Computing (JPPF)](ParallelComputingJPPF.md)

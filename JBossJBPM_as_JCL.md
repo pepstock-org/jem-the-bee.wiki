@@ -56,7 +56,7 @@ To install and configure the module, have a look to the following statements:
 
   1. Download the JEM-jBPM module from [here](http://www.pepstock.org/download.htm) the distribution zip file. The module already contains all libraries of jBPM, version 6.1. Therefore no additional download are necessary.
   1. Extract the zip file in folder (name as you like). PAY ATTENTION that jBPM must be visible and accessible to all JEM nodes and, to avoid to installl it on all nodes, we kindly suggest to extract the module on GFS of JEM, maybe on `libray` folder.
-  1. Configure JEM environment (inside of [jem-env.xml](ConfiguringJEMCluster#JCL_factories.md) configuration file) adding the following XML in `factories` element, assuming your extracted the module on JEM GFS library folder:
+  1. Configure JEM environment (inside of [jem-env.xml](ConfiguringJEMCluster#JCL_factories) configuration file) adding the following XML in `factories` element, assuming your extracted the module on JEM GFS library folder:
 
 ```
    <factory className="org.pepstock.jem.jbpm.JBpmFactory">
@@ -318,7 +318,7 @@ This annotation allows you do not specify the method name in your JCL (ONLY clas
 Pay attention that you you speficy the method name in the JCL, teh annotation in your code will be ignored.
 Furthermore, if you put more than one `@ToBeExecuted` annotation in your code, JEM will take the first one.
 
-Be aware that the method must be signed as described on the [previous section](JBossJBPM_as_JCL#Calling_a_method.md).
+Be aware that the method must be signed as described on the [previous section](JBossJBPM_as_JCL#Calling_a_method).
 
 Here is a sample:
 
@@ -686,10 +686,10 @@ Now you are ready to write your business logic, using BPMN2, jBPM and JEM.
 After creating a new diagram, using BPMN2 modeler, you can add to your workflow the **Jem** task.
 When you inspect the task, you can add all necessary parameters to:
 
-  * define the class that JemWorkItemHandler must execute (JEM task configuration has already define the parameter name or the classname). Use the info [here](JBossJBPM_as_JCL#JEM_work_item_handler.md) how to add the classname parameter
-  * define all necessary data descriptions (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Data_descriptions_and_datasets.md))
-  * define all necessary data sources (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Data_sources.md))
-  * define all necessary locks (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Locks.md))
+  * define the class that JemWorkItemHandler must execute (JEM task configuration has already define the parameter name or the classname). Use the info [here](JBossJBPM_as_JCL#JEM_work_item_handler) how to add the classname parameter
+  * define all necessary data descriptions (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Data_descriptions_and_datasets))
+  * define all necessary data sources (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Data_sources))
+  * define all necessary locks (adding parameters to the task, as is described [here](JBossJBPM_as_JCL#Locks))
 
 ### Configuring a BPMN workflow with JEM parameters ###
 
@@ -712,7 +712,7 @@ To add data descriptions, data sources or locks to the JEM task:
   1. click of green plus
   1. in the "Input Parameter Mapping Details", chose **Expression** option
   1. choose Script Language" to blank (first item)
-  1. put in the text area, named "Script", the information to set [data descriptions](JBossJBPM_as_JCL#Data_descriptions_and_datasets.md), [data sources](JBossJBPM_as_JCL#Data_sources.md) or [locks](JBossJBPM_as_JCL#Locks.md).
+  1. put in the text area, named "Script", the information to set [data descriptions](JBossJBPM_as_JCL#Data_descriptions_and_datasets), [data sources](JBossJBPM_as_JCL#Data_sources) or [locks](JBossJBPM_as_JCL#Locks).
   1. set parameter name, on the text field named "Name".
   1. leave empty the paratemeter type
   1. press OK to add the parameter
@@ -728,4 +728,4 @@ To open a workflow with th model editor, go to menu and by **Open With** choose 
 With the model editor, you can see your workflow in a tree format but, more important, give you the possibilties to add the process metadata, used by JEM to
 schedule the job.
 
-As outlined in the picture, expanding the tree, inside the **Extension** node you can add, update and remove JEM properties (details [here](JBossJBPM_as_JCL#Properties_definition.md)).
+As outlined in the picture, expanding the tree, inside the **Extension** node you can add, update and remove JEM properties (details [here](JBossJBPM_as_JCL#Properties_definition)).

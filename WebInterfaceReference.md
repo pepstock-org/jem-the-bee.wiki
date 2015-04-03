@@ -39,8 +39,8 @@ After logon, you will see the JEM home page:
   1. This area displays a brief overview of the JEM environment, like the name, the jobs, the nodes count and the uptime of the environment
   1. Contains the current logged user details
   1. _Logoff_ button, this terminate the session and bring you back to login page
-  1. Main tab panel: from this you can access to all JEM functions (note: the number of available panels depends on user rights, see [Roles](WebInterfaceReference#Roles_view.md) section below)
-  1. Messages history (infos, errors, ...). See [Notifications Area](WebInterfaceReference#Notifications_area.md) below.
+  1. Main tab panel: from this you can access to all JEM functions (note: the number of available panels depends on user rights, see [Roles](WebInterfaceReference#Roles_view) section below)
+  1. Messages history (infos, errors, ...). See [Notifications Area](WebInterfaceReference#Notifications_area) below.
   1. About & Licenses: displays the credits and the currently installed licenses
 
 The rest of space is used by panels to display their content.
@@ -64,7 +64,7 @@ In some JEM pages you may encounter a searcher, usually with a table and some ac
 ![http://www.pepstock.org/wiki/webui/Searcher-Action-Table.png](http://www.pepstock.org/wiki/webui/Searcher-Action-Table.png)
 
   1. Search bar (with Search button) 1b. History: click here if you want to browse your past search
-  1. Table headers. You can sort table content by the colum value (click, re-click to reverse order) or set a filter on it (see [Search bar / Table headers](WebInterfaceReference#Search_bar_/_Table_headers.md) below)
+  1. Table headers. You can sort table content by the colum value (click, re-click to reverse order) or set a filter on it (see [Search bar / Table headers](WebInterfaceReference#Search_bar_/_Table_headers) below)
   1. Action buttons. Based on the currently active view, you can do some actions on one or more elements in table.
 
 ### Search bar / Table headers ###
@@ -123,13 +123,13 @@ The UI offer different views:
 ![http://www.pepstock.org/wiki/webui/Views-tabpanel.png](http://www.pepstock.org/wiki/webui/Views-tabpanel.png)
 
   * The home page, with some general concepts
-  * Job life cycle views (_[Input](WebInterfaceReference#INPUT_view.md)_, _[Running](WebInterfaceReference#RUNNING_view.md)_, _[Output](WebInterfaceReference#OUTPUT_view.md)_, _Routing_ queues and job _[Status](WebInterfaceReference#STATUS_view.md)_)
-  * _[Nodes](WebInterfaceReference#Nodes_view.md)_ monitoring
-  * _[Swarm](WebInterfaceReference#Swarm_view.md)_ management
-  * _[Roles](WebInterfaceReference#Roles_view.md)_ management
-  * Common _[Resource](WebInterfaceReference#Resources_view.md)_ management
-  * _[Explorer](WebInterfaceReference#Explorer_view.md)_ let you to view files from Global File System
-  * _[Administration](WebInterfaceReference#Administration_view.md)_
+  * Job life cycle views (_[Input](WebInterfaceReference#INPUT_view)_, _[Running](WebInterfaceReference#RUNNING_view)_, _[Output](WebInterfaceReference#OUTPUT_view)_, _Routing_ queues and job _[Status](WebInterfaceReference#STATUS_view)_)
+  * _[Nodes](WebInterfaceReference#Nodes_view)_ monitoring
+  * _[Swarm](WebInterfaceReference#Swarm_view)_ management
+  * _[Roles](WebInterfaceReference#Roles_view)_ management
+  * Common _[Resource](WebInterfaceReference#Resources_view)_ management
+  * _[Explorer](WebInterfaceReference#Explorer_view)_ let you to view files from Global File System
+  * _[Administration](WebInterfaceReference#Administration_view)_
 
 Of course, not all user can see all of these beacause they are based on user's authorization.
 
@@ -181,7 +181,7 @@ After searching of jobs, you can see the list of jobs as following:
 In this view, you can see the following attributes of jobs in input queue:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?.md) type. JEM can manage more than one JCL. In the example is Ant
+  * **Type**: [JCL](Concepts#What's_a_JCL?) type. JEM can manage more than one JCL. In the example is Ant
   * **User**: user who submitted the job (or the surrogate one)
   * **Environment**: name of JEM group (always the same in this queue) `*`
   * **Domain**: domain that job needs to be executed `*`
@@ -243,7 +243,7 @@ After search, you can see the list of currently running jobs as following:
 Jobs attributes available in this view are:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?.md) type. JEM can manage more than one JCL. In the example is ANT
+  * **Type**: [JCL](Concepts#What's_a_JCL?) type. JEM can manage more than one JCL. In the example is ANT
   * **User**: user who submitted the job (or the surrogate one)
   * **Step**: job step name currently in execution
   * **Domain**: the domain that job is executing
@@ -272,7 +272,7 @@ After searching of jobs, you can see the list of jobs as following:
 The following attributes are available for jobs in output queue:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?.md) type
+  * **Type**: [JCL](Concepts#What's_a_JCL?) type
   * **User**: user who submitted the job (or the surrogate one)
   * **Environment**: name of JEM group (always the same in this queue)
   * **Domain**: domain that job needed to be executed
@@ -326,7 +326,7 @@ Nodes can have the following attributes:
 
 `*` = editable property: just click over it!
 
-`**` = editable property, but a defined [affinity loader](WebInterfaceReference#Affinity_loader.md) could override this setting
+`**` = editable property, but a defined [affinity loader](WebInterfaceReference#Affinity_loader) could override this setting
 
 #### Affinity loader ####
 
@@ -480,7 +480,7 @@ Going on job execution, you can also define who can use the resources in JCLs:
 Be carefull that the authorization is a regular expression.
 
 To address the right resource, remember to indicate the kind as well, in the format `[type].[name]`.
-For a complete list of supported resources, see section [Resources](WebInterfaceReference#Resources_view.md) below.
+For a complete list of supported resources, see section [Resources](WebInterfaceReference#Resources_view) below.
 
 The authorization on files must defined here as well:
 
@@ -536,7 +536,7 @@ Resorces view can show all common resources that jobs can see and use during the
 
 In this view you can see all common resources of JEM cluster.
 
-You can manage from this interface all resources, defined as described in [resources](Resources.md) section.
+You can manage from this interface all resources, defined as described in [resources](Resources) section.
 The name of these resources (unique key of a _Resource_) is very important because this name must be used inside of JCL to get the resource by JNDI, Java Naming Directory Interface.
 
 The resources must be only used by java programs.
@@ -561,7 +561,7 @@ When you create a new resource, you have to decide what type of resource you wan
 
 ![http://www.pepstock.org/wiki/custom-resources/InstanceNameAndType.png](http://www.pepstock.org/wiki/custom-resources/InstanceNameAndType.png)
 
-Each resource type has its own attributes to be defined (descriptions are on its panel), as defined in XML [template](Resources#Template_XML_file.md).
+Each resource type has its own attributes to be defined (descriptions are on its panel), as defined in XML [template](Resources#Template_XML_file).
 
 In this view, you can see the following attributes of resources:
 
@@ -667,14 +667,14 @@ This view shows the current JEM _Global File System_ usage data, at the current 
 
 This shows the flow of common resources contentions between jobs. The resources can be either data sets or locks.
 You can search in top par a resource name pattern to filter results.
-See [GRS](GRS.md) page for more details.
+See [GRS](GRS) page for more details.
 
 ![http://www.pepstock.org/wiki/webui/Admin-Cluster-Resource_contention.png](http://www.pepstock.org/wiki/webui/Admin-Cluster-Resource_contention.png)
 
 ##### Redo statements #####
 
 Displays the queue of database statements that are on hold because the database is not available.
-See [Persistence](Persistence.md) page for more details.
+See [Persistence](Persistence) page for more details.
 
 #### Nodes ####
 
@@ -709,7 +709,7 @@ Usage:
   1. See the results
 
 At the moment, these commands can be performed:
-  * **Get Log**, shows the node log file. The amount of showed rows must be set in Apache Log4j configuration file. See [Apache & Log4j](ConfiguringJEMNodeApacheLog4j.md) for more details.
+  * **Get Log**, shows the node log file. The amount of showed rows must be set in Apache Log4j configuration file. See [Apache & Log4j](ConfiguringJEMNodeApacheLog4j) for more details.
   * **Exec Top**, execs the OS _top_ command (show the processes in execution on node)
   * **View cluster**, shows the Hazelcast message that summarizes the detected cluster nodes
 
@@ -822,13 +822,13 @@ This shows the size (in entries) of JEM internal queues:
 
 This section manage everything related to security.
 
-Please see also [Roles](WebInterfaceReference#Roles_view.md) section for user and roles administration.
+Please see also [Roles](WebInterfaceReference#Roles_view) section for user and roles administration.
 
 ##### Certificates Manager #####
 
 This subsection let you to manage JEM x509 user certificates to let job submission if JEM is configured to use _SocketInterceptor_.
 In this case, the job needs to be submitted with a private key that match a public key stored here. This is used only when the client try to connect to the JEM cluster, because otherwise the connection will be refused.
-See [Submitting jobs](Scripts#Submitting_jobs.md) & [keystore](Security#Keystores.md) for more info.
+See [Submitting jobs](Scripts#Submitting_jobs) & [keystore](Security#Keystores) for more info.
 
 The search bar on top let you to search certificates by alias:
 

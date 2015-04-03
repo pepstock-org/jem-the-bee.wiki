@@ -13,12 +13,12 @@ One of the benefit to use the resources is the developer doesn't know anything a
 
 To have more details how to define a resource forour job and how to be able to use it inside of your code, see the following:
 
-  * [Annotation](Annotations#@AssignDataSource.md) `@AssignDataSource`, callable on all available JCL
-  * JNDI calls in your [JAVA code](JCLReferenceUsingANT#STEP-JAVA_task.md)
-  * How to use data sources in [Apache ANT](JCLReferenceUsingANT#Data_sources_in_ANT.md), [SpringBatch](JCLReferenceUsingSpringBatch#Data_sources_in_Spring_Batch.md) and [JBoss JBPM](JBossJBPM_as_JCL#Data_sources.md)
+  * [Annotation](Annotations#@AssignDataSource) `@AssignDataSource`, callable on all available JCL
+  * JNDI calls in your [JAVA code](JCLReferenceUsingANT#STEP-JAVA_task)
+  * How to use data sources in [Apache ANT](JCLReferenceUsingANT#Data_sources_in_ANT), [SpringBatch](JCLReferenceUsingSpringBatch#Data_sources_in_Spring_Batch) and [JBoss JBPM](JBossJBPM_as_JCL#Data_sources)
 
-To create new instance of defined resource you can access to [web user interface](WebInterfaceReference#Resources_view.md) or you can define them by
-[jobs utility](JCLReferenceUsingANTAdvanced#Common-resource_Utility.md) in ANT.
+To create new instance of defined resource you can access to [web user interface](WebInterfaceReference#Resources_view) or you can define them by
+[jobs utility](JCLReferenceUsingANTAdvanced#Common-resource_Utility) in ANT.
 
 ## Resources Content ##
 
@@ -261,7 +261,7 @@ This file or stream is used to define a Resource Descriptor in XML format. The a
 
 **`resource-template`**
 
-This is the root node of a template file. See the [annotation](annotation.md) section how to configure the resorce type.
+This is the root node of a template file. See the [annotation](annotation) section how to configure the resorce type.
 
 It can contain the following attributes:
 
@@ -559,7 +559,7 @@ public class MyCustomResource extends XmlConfigurationResourceDefinition {
 }
 ```
 
-  * Package the class on a JAR file and put it into JEM _libraries_ directory (see [ConfiguringJEMCluster](ConfiguringJEMCluster#jem-env.xml.md) section).
+  * Package the class on a JAR file and put it into JEM _libraries_ directory (see [ConfiguringJEMCluster](ConfiguringJEMCluster#jem-env.xml) section).
 
   * Add the new custom resource to JEM configuration _jem-env.xml_:
 ```

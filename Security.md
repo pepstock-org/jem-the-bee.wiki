@@ -216,12 +216,12 @@ For instance, if your Authentication/Authorization model is LDAP based, you'll n
 # Cluster Security #
 
 Cluster security, in JEM, means that only authorized nodes/clients should be able to connect to cluster. With the default installation, where the login protocol is disabled, this issue is accomplished with the use of the environment password either for clients (jem\_submit and  jem\_localhost\_submit) and nodes. That is, to be able to connect to the cluster, the clients  and the nodes must present a valid password (the one define during installation).  This level of security, could not be enough for some users and that's why JEM the BEE give the  possibility to raise Cluster Security with the use of a login protocol (protected by encryption and One Time Password).
-The login process expect for a node to be able to access the shared symmetric key from the environment keystore present in the persistence path of the Global File System while for a client to present a private pem key relative to the X509 certificate store in the user certificates keystore present in the persistence path of the Global File System (see [keystores](https://code.google.com/p/jem-the-bee/wiki/Security#Keystores) for more informations).
+The login process expect for a node to be able to access the shared symmetric key from the environment keystore present in the persistence path of the Global File System while for a client to present a private pem key relative to the X509 certificate store in the user certificates keystore present in the persistence path of the Global File System (see [keystores](Security#Keystores) for more informations).
 As you will see in the next paragraphs,  this feature will be as easy to install as setting a property but once you installed it you must be aware that to be able to submit jobs you will need to provide to the JEM the X509 certificate of the authorized users.
 
 ## Enable Login Protocol ##
 
-In the [create node](https://code.google.com/p/jem-the-bee/wiki/Installation#create_node.properties) paragraph are exmplained all the installation properties in detail. Let remark here those properties needed to enable the login protocol with an example:
+In the [create node](Installation#create_node.properties) paragraph are exmplained all the installation properties in detail. Let remark here those properties needed to enable the login protocol with an example:
 
 ```
 #------------------------------------------------------
@@ -266,7 +266,7 @@ keytool -genseckey -alias ENV1 -keyalg TripleDES -keysize 168 -storetype JCEKS -
 keytool -list -storetype JCEKS -keystore "c:\tmp\jem.keystore" -alias jemkey
 ```
 
-  * The user's certificates keystore. A JKS keystore, **used only if the login protocol is anabled**, and it will eventually contain the X509 certificates provided by the user that want to submit jobs. The X509 certificate can be add or remove via [web-interface](WebInterfaceReference#Security.md). The name of this keystore will be user\_certificates_[jem.environment.name].keystore_. The password is the same of the environment keystore.
+  * The user's certificates keystore. A JKS keystore, **used only if the login protocol is anabled**, and it will eventually contain the X509 certificates provided by the user that want to submit jobs. The X509 certificate can be add or remove via [web-interface](WebInterfaceReference#Security). The name of this keystore will be user\_certificates_[jem.environment.name].keystore_. The password is the same of the environment keystore.
 For both keystores JEM provides a backup.
 
 To generate a self signed X509 certificate with the relative private key (that can be protected by password) you can use the following openssl command:

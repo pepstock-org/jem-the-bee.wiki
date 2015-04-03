@@ -15,7 +15,7 @@ that typically requires formatting, validation and processing in a transactional
 
 [Spring Batch](http://static.springsource.org/spring-batch/) intergation in JEM is provided out of the box inside of JEM distribution and installation file.
 
-See [here](ConfiguringJEMCluster#jem-env.xml.md) how [Spring Batch](http://static.springsource.org/spring-batch/) is configured.
+See [here](ConfiguringJEMCluster#jem-env.xml) how [Spring Batch](http://static.springsource.org/spring-batch/) is configured.
 
 # Properties definition #
 
@@ -590,7 +590,7 @@ Here is a sample how to configure the tasklet, with a specific classPath:
 
 ```
 
-Remember that you can use the classPath attribute of JemBean (see [here](JCLReferenceUsingSpringBatch#Properties_definition.md) more details);
+Remember that you can use the classPath attribute of JemBean (see [here](JCLReferenceUsingSpringBatch#Properties_definition) more details);
 
 
 # Extensible XML authoring by JEM #
@@ -636,7 +636,7 @@ With the extensible XML authoring, a new XML tag has been created and you can us
 ```
 
 All attributes names are the same of the properties keys that you can set using `jem.bean` bean.
-Please have a look [here](#Properties_definition.md) to the list of properties you can use.
+Please have a look [here](#Properties_definition) to the list of properties you can use.
 
 This is only mandatory element you must define on your [Spring Batch](http://static.springsource.org/spring-batch/) JCL to be executed inside JEM, because JEM needs to be application context aware of Spring (adding a own `StepListener`).
 

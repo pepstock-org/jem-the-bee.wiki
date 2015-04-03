@@ -2,9 +2,9 @@
 
 # Deploying artifacts #
 
-JEM provides an utility based on [Apache Ant](http://ant.apache.org/) to deploy artifacts and files on the [global file system](Overview#File-systems.md) of JEM, to be executed from jobs on JEM.
+JEM provides an utility based on [Apache Ant](http://ant.apache.org/) to deploy artifacts and files on the [global file system](Overview#File-systems) of JEM, to be executed from jobs on JEM.
 
-The [Apache Ant](http://ant.apache.org/) task uses a [REST JEM API](REST.md) to load files on JEM.
+The [Apache Ant](http://ant.apache.org/) task uses a [REST JEM API](REST) to load files on JEM.
 
 ## UPLOAD ANT task ##
 

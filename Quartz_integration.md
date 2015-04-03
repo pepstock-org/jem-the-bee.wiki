@@ -17,7 +17,7 @@ There are 3 Quartz jobs implementation and these jobs are using the 3 possible m
 
 ## `JobDetail` preparation ##
 
-Let's see how to build a Quartz `JobDetail`, ready to be scheduled, for all 3 Quartz jobs. For all parameters of JEM submit commands, please see [here](https://code.google.com/p/jem-the-bee/wiki/Scripts#Submitting_jobs).
+Let's see how to build a Quartz `JobDetail`, ready to be scheduled, for all 3 Quartz jobs. For all parameters of JEM submit commands, please see [here](Scripts#Submitting_jobs).
 
 ### `JobLocalHostSubmit` ###
 ```

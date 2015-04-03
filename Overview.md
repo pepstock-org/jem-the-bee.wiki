@@ -84,7 +84,7 @@ Here is the explanation:
   1. after successful JCL validation, job is moved to `input` queue, waiting for job execution
   1. according to Domain and Affinity tags, job is run on an appropriate node and moved to `running` queue
   1. after job ends, it is moved to `output` queue
-  1. according to Environment tag, a job can be moved from the input queue to the `routing` queue, waiting for another JEM cluster which will fetch and execute it (see [Routing](https://code.google.com/p/jem-the-bee/wiki/Routing))
+  1. according to Environment tag, a job can be moved from the input queue to the `routing` queue, waiting for another JEM cluster which will fetch and execute it (see [Routing](Routing))
   1. if JCL validation is unsuccessful, job is moved into `output` queue
 
 
@@ -109,8 +109,8 @@ Following folders should be configured:
   * **`persistence`** contains the following directories structure:
     * **`Jem Licence file`** for enterprise edition only
     * **`[ENV-NAME]`** is the folder containing all the information relative to a specific environment
-      * **`config`** path containing the configuration files relative to the environment. See [Configuring Jem Cluster](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMCluster)
-      * **`keystores`** pqth where keystores, used by jem when running in secure mode, are stored. For more information see [JEM cluster security](https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security)
+      * **`config`** path containing the configuration files relative to the environment. See [Configuring Jem Cluster](ConfiguringJEMCluster)
+      * **`keystores`** pqth where keystores, used by jem when running in secure mode, are stored. For more information see [JEM cluster security](Security#Cluster_Security)
       * **`policy`** path where is present the standard policy file provide by JEM installation (policy.js). This file can be modify to reach custom needs.
 Each of these paths should be mount in a shared file system (may be different shared file systems, one for each parh if needed) so that all the nodes in the cluster will refers to files in the same way, will avoid redundancy and will always be up to date relative to the libraries versions, binary versions etc...
 

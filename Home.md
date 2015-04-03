@@ -11,7 +11,7 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
 ## Table of Contents ##
 
   * Introduction
-    * [Concepts](Concepts.md)
+    * [Concepts](../../wiki/Concepts.md)
     * [Overview](Overview.md)
     * [License](License.md)
     * [FAQ](FAQ.md)
@@ -43,7 +43,7 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [Command Line Tools (Scripts)](Scripts.md)
   * [Security](Security.md)
   * Features
-    * [GDG](GDG.md)
+    * [GDG](../../wiki/GDG.md)
     * [GRS](GRS.md)
     * [Routing (Swarm)](Routing.md)
     * [Parallel Computing (JPPF)](ParallelComputingJPPF.md)

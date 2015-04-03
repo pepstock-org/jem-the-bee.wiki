@@ -28,7 +28,7 @@ As described in the picture below, for a complete integration between JEM and Ha
   * Acces (read & write) Hadoop data and hence access the HDFS
   * Submit job (Mapreduce and eventually [YARN](http://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/YARN.html) application) in the Hadoop platform
 
-Before to describe the possible implementation of the above points, just remember that because JEM uses Spring Batch as one of its out of the box [JCL](https://code.google.com/p/jem-the-bee/wiki/JCLReferenceUsingSpringBatch) implementation, it can take advantage of all the features of Spring for Apache Hadoop.
+Before to describe the possible implementation of the above points, just remember that because JEM uses Spring Batch as one of its out of the box [JCL](JCLReferenceUsingSpringBatch) implementation, it can take advantage of all the features of Spring for Apache Hadoop.
 
 That said currently JEM has 2 possible way to get access to HDFS:
   * Using Spring Batch with Spring for Apache Hadoop integration.
@@ -40,30 +40,30 @@ For what concern the submission of Hadoop job, once again, JEM will take advanta
 
 ### HDFS NFS Gateway ###
 
-The ability of Apache Hadoop, starting from release 2.3, to expose HDFS as a file system via NFS is for JEM a very important feature because it allows the JEM to use the HDFS as one of its [Multiple data path](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Multiple_data_paths). This means that a single job (inside the JEM environment), during its business logic, will be able to handle data sets both from HDFS and "traditional" file systems.
+The ability of Apache Hadoop, starting from release 2.3, to expose HDFS as a file system via NFS is for JEM a very important feature because it allows the JEM to use the HDFS as one of its [Multiple data path](ConfiguringJEMNode#Multiple_data_paths). This means that a single job (inside the JEM environment), during its business logic, will be able to handle data sets both from HDFS and "traditional" file systems.
 To properly mount an HDFS as a file system via NFS see [HDFS Nfs Gateway](http://hadoop.apache.org/docs/r2.3.0/hadoop-project-dist/hadoop-hdfs/HdfsNfsGateway.html).
 
 ### Schedule a Mapreduce from JEM ###
 
-To be able to submit a Mapreduce in JEM, some java libraries need to be correctly copied inside the [JEM Home](https://code.google.com/p/jem-the-bee/wiki/Installation#The_Jem_Home_Folders) lib folder and the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder of the Global File System. This process cannot be done automatically by JEM because it depends on the Hadoop distribution that you want the JEM to integrate with.
+To be able to submit a Mapreduce in JEM, some java libraries need to be correctly copied inside the [JEM Home](Installation#The_Jem_Home_Folders) lib folder and the JEM [classpath](ConfiguringJEMNode#Paths) folder of the Global File System. This process cannot be done automatically by JEM because it depends on the Hadoop distribution that you want the JEM to integrate with.
 
 Let see in detail what you need to do.
   1. Download the client hadoop 1.x distribution compatible with your Hadoop 1.x installation.
   1. Download also the libraries needed by your hadoop 1.x client distribution
-  1. Copy the client distribution somewhere in the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop
-  1. Copy the libraries needed by the hadoop client in the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop/lib
+  1. Copy the client distribution somewhere in the JEM [classpath](ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop
+  1. Copy the libraries needed by the hadoop client in the JEM [classpath](ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop/lib
   1. Download the spring-data-hadoop-xxx.jar that fit with your hadoop 1.x distribution. You can find detail instruction [here](https://github.com/spring-projects/spring-hadoop/wiki)
-  1. Copy the spring-data-hadoop-xxx.jar from above point in the [JEM Home](https://code.google.com/p/jem-the-bee/wiki/Installation#The_Jem_Home_Folders)/lib/ext folder
+  1. Copy the spring-data-hadoop-xxx.jar from above point in the [JEM Home](Installation#The_Jem_Home_Folders)/lib/ext folder
 
 The pepstock community has tested integration with Hortonworks HDP 1.3 using the sandbox that you can download [here](http://hortonworks.com/products/hortonworks-sandbox/#install). So if you are not interested for a specific hadoop distribution, but you just want to test JEM-Hadoop integration you can:
   1. Download the client hadoop 1.2.1 [here](https://code.google.com/p/jem-the-bee/source/browse/#git%2FJEM-junit%2Fhadoop%2Fclient1.x)
   1. Download also the libraries needed by your hadoop 1.2.1 client distribution [here](https://code.google.com/p/jem-the-bee/source/browse/#git%2FJEM-junit%2Fhadoop%2Fclient1.x%2Flib)
-  1. Copy the client distribution somewhere in the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop
-  1. Copy the libraries needed by the hadoop client in the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop/lib
+  1. Copy the client distribution somewhere in the JEM [classpath](ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop
+  1. Copy the libraries needed by the hadoop client in the JEM [classpath](ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hadoop/lib
   1. Download the spring-data-hadoop-1.0.2.RELEASE.jar that fit the HDP 1.3 Hadoop distribution [here](https://code.google.com/p/jem-the-bee/source/browse/#git%2FJEM-junit%2Fhadoop%2Fspring_hadoop_hdp1.3)
-  1. Copy the spring-data-hadoop-xxx.jar from above point in the [JEM Home](https://code.google.com/p/jem-the-bee/wiki/Installation#The_Jem_Home_Folders)/lib/ext folder
+  1. Copy the spring-data-hadoop-xxx.jar from above point in the [JEM Home](Installation#The_Jem_Home_Folders)/lib/ext folder
 
-After you have correctly download and copy the needed jar, you also need a Mapreduce job to be launched. For this we will use the well known word count Mapreduce example that you will find in your distribution (hadoop-examples.jar) and that for the HDP 1.3 you can find it [here](https://code.google.com/p/jem-the-bee/source/browse/#git%2FJEM-junit%2Fhadoop%2Fmapreduce). Before to launch the map reduce from JEM, copy the hadoop-examples.jar somewhere in the JEM [classpath](https://code.google.com/p/jem-the-bee/wiki/ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hodoop-application.
+After you have correctly download and copy the needed jar, you also need a Mapreduce job to be launched. For this we will use the well known word count Mapreduce example that you will find in your distribution (hadoop-examples.jar) and that for the HDP 1.3 you can find it [here](https://code.google.com/p/jem-the-bee/source/browse/#git%2FJEM-junit%2Fhadoop%2Fmapreduce). Before to launch the map reduce from JEM, copy the hadoop-examples.jar somewhere in the JEM [classpath](ConfiguringJEMNode#Paths) folder . Let say ${jem.classpath}/hodoop-application.
 
 You can now submit in the JEM environment the following JCL that will launch in the Hadoop environment the word count map reduce:
 

@@ -65,7 +65,7 @@ Note that create\_node.propertis comes with most of these properties preconfigur
   * **Mandatory properties**
     * **jem.environment.name**, is used for creating the environment folder if does not exist and for configuring the hazelcast cluster and the jem node
     * **jem.environment.password**, is the password needed to connect to the cluster.
-    * Properties relative to the JEM [GFS (Global File System)](https://code.google.com/p/jem-the-bee/wiki/Overview#File-systems)
+    * Properties relative to the JEM [GFS (Global File System)](Overview#File-systems)
       * **jem.output** the path where the stored all output files of job execution. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.output}
       * **jem.data** the path where the datasets and files should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.data}
       * **jem.source** the path where all the sources file should be placed. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.source}
@@ -73,14 +73,14 @@ Note that create\_node.propertis comes with most of these properties preconfigur
       * **jem.classpath** the path where all the library (jars, zip, etc...) relative to an execution of a JCL should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.classpath}
       * **jem.library** the path where all the native system libraries (like .dll, .so), that are needed by the executable files present in the binary path, should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.library}
       * **jem.persistence** the persistence path where the database files for the persistence of the jem clustered maps should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes
-    * Persistence properties. JEM cannot work without configuring a database where to persist [JEM Queues](https://code.google.com/p/jem-the-bee/wiki/Overview#Queues_and_job_life-cycle)
+    * Persistence properties. JEM cannot work without configuring a database where to persist [JEM Queues](Overview#Queues_and_job_life-cycle)
       * **jem.db.driver** the jdbc driver relative to the database where persistence is configured. Example for mysql: com.mysql.jdbc.Driver
       * **jem.db.url** the db url for this cluster. Note that each cluster must have different url. Example for mysql: jdbc:mysql://127.0.0.1/JEM
       * **jem.db.user** the user of the db
       * **jem.db.password** the password for the db
     * Keystores info
       * **jem.keystore.name** Is the prefix of the name of the keystore   file containing the symmetric key for login phase porpouse. The complete name will be [jem.keystore.name][jem.environemnt.name].keystore. The file will be placed in the persistence path
-      * **jem.keystore.pwd** is the password for the keystores. The environment keystore and the user certificates keystores both used when switching on the security module. See [security](https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security) for more detail.
+      * **jem.keystore.pwd** is the password for the keystores. The environment keystore and the user certificates keystores both used when switching on the security module. See [security](Security#Cluster_Security) for more detail.
       * **jem.crypt.key.pwd** is the password to access the symmetric encryption key inside the environment keystore
   * **Advised security properties**
     * **jem.login.protocol.enable** set it to true permit to accept only nodes that share a common symmetric key and clients launched by user with a known X509 certificate
@@ -203,8 +203,8 @@ jem.crypt.key.pwd=jem_password
 
 Now that you have set up your cluster and the web application to handle the cluster, it's time for the Hello word !
 JEM the BEE it's a Job Entry Manager for a Batch Execution Environment so guess what we are going to do ? Submitting a job that say Hello World and monitoring the execution inside the web application.
-To submit a job inside JEM the BEE we first have to define a [JCL](https://code.google.com/p/jem-the-bee/wiki/JCL_Reference#What's_JCL?). JEM the BEE actually have 2 JCL type, [Ant](https://code.google.com/p/jem-the-bee/wiki/JCL_Reference_Using_ANT#Apache_ANT_as_JCL)
-and [Spring Batch](https://code.google.com/p/jem-the-bee/wiki/JCL_Reference_Using_SpringBatch#Spring_Batch_as_JCL). In this example we will make use of Ant type.
+To submit a job inside JEM the BEE we first have to define a [JCL](JCL_Reference#What's_JCL?). JEM the BEE actually have 2 JCL type, [Ant](JCL_Reference_Using_ANT#Apache_ANT_as_JCL)
+and [Spring Batch](JCL_Reference_Using_SpringBatch#Spring_Batch_as_JCL). In this example we will make use of Ant type.
 
   * Create the JCL and save it in a file. For example: C:/tmp/HelloWorld.xml
 
@@ -281,7 +281,7 @@ monitoring.
 
 ## Advanced Linux Installation ##
 
-See [advanced linux installation](https://code.google.com/p/jem-the-bee/wiki/Advanced_Linux_Installation)
+See [advanced linux installation](Advanced_Linux_Installation)
 
 # The Jem Home Folders #
 
@@ -301,11 +301,11 @@ The bin folder contains the following files:
   * `jem_create_node.cmd`: is the command to use to create a node/environment. Accept the following arguments:
     * -properties indicates the path to the create\_node.properties. For more information about this file read specific paragraph
   * `jem_create_node.sh`: same as jem\_create\_node.cmd but for Linux
-  * `jem_http_submit.cmd`: command used to submit a job via http, it needs the web application to be running. See [Submitting job](https://code.google.com/p/jem-the-bee/wiki/Scripts#Submitting_jobs)
+  * `jem_http_submit.cmd`: command used to submit a job via http, it needs the web application to be running. See [Submitting job](Scripts#Submitting_jobs)
   * `jem_http_submit.sh`: same as jem\_http\_submit.cmd but for Linux
-  * `jem_localhost_submit.cmd`: command used to submit a job, it doen't need the web application to be running but it must be launched inside the host that contains the JEM environment. See [Submitting job](https://code.google.com/p/jem-the-bee/wiki/Scripts#Submitting_jobs)
+  * `jem_localhost_submit.cmd`: command used to submit a job, it doen't need the web application to be running but it must be launched inside the host that contains the JEM environment. See [Submitting job](Scripts#Submitting_jobs)
   * `jem_localhost_submit.sh`: same as jem\_localhost\_submit.cmd but for Linux
-  * `jem_submit.cmd`: command to submit a job connecting to the cluster, it needs the web application to be running. See [Submitting job](https://code.google.com/p/jem-the-bee/wiki/Scripts#Submitting_jobs)
+  * `jem_submit.cmd`: command to submit a job connecting to the cluster, it needs the web application to be running. See [Submitting job](Scripts#Submitting_jobs)
   * `jem_submit.sh`: same as jem\_submit.cmd but for Linux
 
 ## config folder ##
@@ -364,7 +364,7 @@ The **TEST-Env/node-000/bin** folder contains the following:
   * other files present in this folder are used by the above command to start properly
 
 The **TEST-Env/node-000/config** folder contains the following:
-  * `jem-node.xml` is JEM configuration file relative to the node (we will later see the common part that will be inside the GFS). For any detail about node configuration see [Congifuring JEM node](https://code.google.com/p/jem-the-bee/wiki/Configuring_JEM_node_JEM).
+  * `jem-node.xml` is JEM configuration file relative to the node (we will later see the common part that will be inside the GFS). For any detail about node configuration see [Congifuring JEM node](Configuring_JEM_node_JEM).
   * `node_wrapper.conf` is the part of configuration needed to start the node as a service/deamon ([Tanuki Java Service Wrapper](http://wrapper.tanukisoftware.com/doc/english/product-overview.html)).
 
 The **TEST-Env/node-000/logs** folder contains the following:
@@ -392,7 +392,7 @@ The jem\_create\_node command as we have already seen, update the ${jem.home} fo
     * **`web`**
       * **jem\_gwt.war (the war relative to the web application used to manage the TEST-env environment.)**
 
-For any detail about cluster configuration files see [Cluster configuration](https://code.google.com/p/jem-the-bee/wiki/Configuring_JEM_Cluster). For any detail about keystores see [Security](https://code.google.com/p/jem-the-bee/wiki/Security). For any detail about global file system see[GFS](https://code.google.com/p/jem-the-bee/wiki/Overview#File-systems)
+For any detail about cluster configuration files see [Cluster configuration](Configuring_JEM_Cluster). For any detail about keystores see [Security](Security). For any detail about global file system see[GFS](Overview#File-systems)
 
 # Access Maint #
 

@@ -2,7 +2,7 @@ _How to use JEM,The Bee Sandbox with GlusterFS_
 
 # JEM, the Bee Sandbox with GlusterFS #
 
-In addition to [Stand-Alone sandbox (JSAS)](https://code.google.com/p/jem-the-bee/wiki/SandBoxStandAlone), you can try Jem, the Bee running on [GlusterFS](http://www.gluster.org/) as Global File System.
+In addition to [Stand-Alone sandbox (JSAS)](SandBoxStandAlone), you can try Jem, the Bee running on [GlusterFS](http://www.gluster.org/) as Global File System.
 
 You can get a two nodes GlusterFS installation from [gluster-node1](http://www.pepstock.org/download/gluster-node-1.ova) and [gluster-node2](http://www.pepstock.org/download/gluster-node-2.ova)
 
@@ -54,7 +54,7 @@ Now you can start Jem Sandbox: when you get the splash screen, if everything is 
 
 # Let's Play with JEM #
 
-You can now start using Jem as described in [JSAS Wiki page](https://code.google.com/p/jem-the-bee/wiki/SandBoxStandAlone).
+You can now start using Jem as described in [JSAS Wiki page](SandBoxStandAlone).
 
 # GlusterFS Administration #
 

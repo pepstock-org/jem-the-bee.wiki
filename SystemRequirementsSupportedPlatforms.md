@@ -6,7 +6,7 @@ JEM is a Java application: it runs on Java Runtime Environment (JRE) version 6 o
 It's not a pure Java application because it's using [Hyperic SIGAR](http://www.hyperic.com/products/sigar) framework to gather CPU/Memory consumptions (for both jobs and node).
 Furthermore, JEM creates always new process to execute jobs and for this reason it's current complaint with all UNIX systems (_BASH_ shell is needed) and Windows.
 
-To persist JEM information, a [MySql](http://www.mysql.com/) instance is necessary. IBM DB2 and ORACLE are also supported (see [persistence](Persistence.md) configuration).
+To persist JEM information, a [MySql](http://www.mysql.com/) instance is necessary. IBM DB2 and ORACLE are also supported (see [persistence](Persistence) configuration).
 
 # Supported server platforms #
 

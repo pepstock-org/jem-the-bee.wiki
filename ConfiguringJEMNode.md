@@ -255,8 +255,8 @@ In paths element, you must define the mount point to file system used by JEM for
 </li><li><b><code>persistence</code></b> contains the following directories structure:<br>
 <ul><li><b><code>Jem Licence file</code></b> for enterprise edition only<br>
 </li><li><b><code>[ENV-NAME]</code></b> is the folder containing all the information relative to a specific environment<br>
-<ul><li><b><code>config</code></b> path containing the configuration files relative to the environment. See <a href='https://code.google.com/p/jem-the-bee/wiki/Configuring_JEM_Cluster?ts=1384528831&updated=Configuring_JEM_Cluster'>Configuring Jem Cluster</a>
-</li><li><b><code>keystores</code></b> pqth where keystores, used by jem when running in secure mode, are stored. For more information see <a href='https://code.google.com/p/jem-the-bee/wiki/Security#Cluster_Security'>JEM cluster security</a>
+<ul><li><b><code>config</code></b> path containing the configuration files relative to the environment. See <a href='Configuring_JEM_Cluster?ts=1384528831&updated=Configuring_JEM_Cluster'>Configuring Jem Cluster</a>
+</li><li><b><code>keystores</code></b> pqth where keystores, used by jem when running in secure mode, are stored. For more information see <a href='Security#Cluster_Security'>JEM cluster security</a>
 </li><li><b><code>policy</code></b> path where is present the standard policy file provide by JEM installation (policy.js). This file can be modify to reach custom needs.</li></ul></li></ul></li></ul>
 
 <h3>Multiple data paths</h3>

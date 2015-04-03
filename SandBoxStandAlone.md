@@ -44,7 +44,7 @@ You can check GlusterFS Integration at a glance, JSAS first login screen show yo
 
 ![http://www.pepstock.org/resources/JSAS-NoGluster.png](http://www.pepstock.org/resources/JSAS-NoGluster.png)
 
-For more information please check [GlusterFS integration page](https://code.google.com/p/jem-the-bee/wiki/GlusterFSIintegration)
+For more information please check [GlusterFS integration page](GlusterFSIintegration)
 
 # Let's Play with JEM #
 

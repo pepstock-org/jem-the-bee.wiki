@@ -13,7 +13,7 @@ JEM uses [Apache Ant](http://ant.apache.org/) as main job control language, deve
 
 [Apache Ant](http://ant.apache.org/) intergation in JEM is provided out of the box inside of JEM distribution and installation file.
 
-See [here](ConfiguringJEMCluster#jem-env.xml.md) how [Apache Ant](http://ant.apache.org/) is configured.
+See [here](ConfiguringJEMCluster#jem-env.xml) how [Apache Ant](http://ant.apache.org/) is configured.
 
 ## Apache Ant Factory, additional configuration ##
 

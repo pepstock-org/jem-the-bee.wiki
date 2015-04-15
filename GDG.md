@@ -13,7 +13,7 @@ To guarantee the consistency of file, JEM asks to **GRS** to lock both the root 
 
 ```
 Directory gdg/jemtest
-
+Date        Time              Size  Filename     
 14/06/2012  16:14             1.726 root.properties
 11/06/2012  18:11             1.768 00012
 11/06/2012  18:11             1.872 00013

@@ -52,7 +52,7 @@ See here part of `web.xml` which configures Jersey:
 With this configuration we hav:
 
   * with path `/rest/*` you must have a stateful HTTP client (provided by JEM)
-  * with path `/restAuth/*` you must have a stateless HTTP client and HTTP basci authentication must be provided
+  * with path `/restAuth/*` you must have a stateless HTTP client and HTTP basic authentication must be provided
 
 # REST clients provided by JEM #
 

@@ -39,6 +39,7 @@
     * [Parallel Computing (JPPF)](ParallelComputingJPPF)
     * [Resources](Resources)
     * [Annotations](Annotations)
+    * [Quartz integration](Quartz_integration)
     * [REST api](REST)
     * [Deployment on JEM](Deployment)
   * [Log Messages](Messages)

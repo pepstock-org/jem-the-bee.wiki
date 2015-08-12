@@ -40,8 +40,6 @@ Here is a diagram of the various nodes' statuses:
 |  | **DRAINING** |operators perform drain command to node, to block any processing, but the node was ACTIVE and a job is still running|
 |  | **DRAINED** |operators block any processing of this node|
 |  | **UNKNOWN** |when a node is no longer joined to cluster and its status is unknown|
-|_SUPERNODE_ | **ACTIVE** |supernodes are always active. Not possible to drain and start them|
-|  | **UNKNOWN** |when a node is no longer joined to cluster and its status is unknown|
 
 
 # Execution Environment #

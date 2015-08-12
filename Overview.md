@@ -32,14 +32,14 @@ Here is a diagram of the various nodes' statuses:
 
 ![http://www.pepstock.org/resources/01-07-node-status.png](http://www.pepstock.org/resources/01-07-node-status.png)
 
-|Node type|Status|Description|
-|:--------|:-----|:----------|
-|_NODE_ | **STARTING** |in start up phase, node registers itself with this status|
-|  | **INACTIVE** |it’s ready to take JCL to execute|
-|  | **ACTIVE** |the job is running and the node is managing it|
-|  | **DRAINING** |operators perform drain command to node, to block any processing, but the node was ACTIVE and a job is still running|
-|  | **DRAINED** |operators block any processing of this node|
-|  | **UNKNOWN** |when a node is no longer joined to cluster and its status is unknown|
+|Status|Description|
+|:-----|:----------|
+| **STARTING** |in start up phase, node registers itself with this status|
+| **INACTIVE** |it’s ready to take JCL to execute|
+| **ACTIVE** |the job is running and the node is managing it|
+| **DRAINING** |operators perform drain command to node, to block any processing, but the node was ACTIVE and a job is still running|
+| **DRAINED** |operators block any processing of this node|
+| **UNKNOWN** |when a node is no longer joined to cluster and its status is unknown|
 
 
 # Execution Environment #

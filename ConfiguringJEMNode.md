@@ -53,8 +53,8 @@ Here is a configuration file sample:
     </paths>
 
     <java-runtimes>
-	<java name="jdk6">C:\Program Files\Java\jdk1.6\</java>
-	<java name="jdk7" default="true">C:\Program Files\Java\jdk1.7\</java>
+        <java name="jdk6">C:\Program Files\Java\jdk1.6\</java>
+        <java name="jdk7" default="true">C:\Program Files\Java\jdk1.7\</java>
     </java-runtimes>
 
 </configuration>                          

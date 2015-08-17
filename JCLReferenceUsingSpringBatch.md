@@ -886,21 +886,21 @@ To activate it, you should change the jem_env.xml configuration file, where the 
 
 The SpringBatch JCL factory needs to have specific properties set to define teh data source to use for restartibility:
 
-   * *jem.jdbc.url*: the JDBC url of datasource
-   * *jem.jdbc.driver*: the java JDBC driver of datasource. Put all jars of /lib/ext of JEM
-   * *jem.jdbc.user*: the JDBC userid of datasource
-   * *jem.jdbc.password*: the JDBC password of datasource	  
-   * *jem.jdbc.type*: the JDBC type of datasource. You must specify one of supported types from Springbatch:
-     * db2          DB2("DB2"), DB2ZOS("DB2ZOS")
-	 * derby        DERBY("Apache Derby")
-	 * h2           H2("H2")
-	 * hsqldb       HSQL("HSQL Database Engine")
-	 * mysql        MYSQL("MySQL")
-	 * oracle10g    ORACLE("Oracle")
-	 * postgresql   POSTGRES("PostgreSQL")
-	 * sqlserver    SQLSERVER("Microsoft SQL Server")
-	 * sybase       SYBASE("Sybase")
-	 * sqlf         SQLITE("SQLite")
+   * **jem.jdbc.url**: the JDBC url of datasource
+   * **jem.jdbc.driver**: the java JDBC driver of datasource. Put all jars of /lib/ext of JEM
+   * **jem.jdbc.user**: the JDBC userid of datasource
+   * **jem.jdbc.password**: the JDBC password of datasource	  
+   * **jem.jdbc.type**: the JDBC type of datasource. You must specify one of supported types from Springbatch:
+     * **db2** for DB2 or DB2 for Z/Os
+     * **derby** for Apache Derby
+     * **h2** for H2
+     * **hsqldb** for HSQL Database Engine
+     * **mysql** for MySQL
+     * **oracle10g** for Oracle
+     * **postgresql** for PostgreSQL
+     * **sqlserver** for Microsoft SQL Server
+     * **sybase** for Sybase
+     * **sqlf** for SQLite
 
 When the JCL factory is configured as above, all SpringBatch jobs can use the restartability, but using the specific beans developed for JEM (described below).
 The data structures will be created automatically, if missing.
@@ -990,4 +990,3 @@ Therefore you can re-submit a cancelled job without any manual task.
 ## Job ends correctly ##
 
 To avoid the annoying cleanup of the restartability datasource of Springbatch, everytime that a job ends correctly, all executions related to that job will be automatically removed. 
-

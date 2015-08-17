@@ -52,6 +52,11 @@ Here is a configuration file sample:
         <persistence>C:/JemFS/persistence</persistence>
     </paths>
 
+    <java-runtimes>
+	<java name="jdk6">C:\Program Files\Java\jdk1.6\</java>
+	<java name="jdk7" default="true">C:\Program Files\Java\jdk1.7\</java>
+    </java-runtimes-->
+
 </configuration>                          
 ```
 
@@ -316,3 +321,9 @@ Be aware that the regular expressions will apply to file defined by dataset enti
   &lt;/rule&gt;<br>
 &lt;/rules&gt;<br>
 </code></pre>
+
+#Java runtimes#
+
+JEM allows you to use a specific JAVA rutime to execute your job if you have business logic which needs a specific java version.
+For each JEM, you can configure the JAVA_HOMEs installed on the machines, relating that to a tag.
+This tag will be automatically added to the static affinities therefore a job which needs a specific JRE will be executed on the right node.

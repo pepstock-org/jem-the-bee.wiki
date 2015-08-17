@@ -55,7 +55,7 @@ Here is a configuration file sample:
     <java-runtimes>
 	<java name="jdk6">C:\Program Files\Java\jdk1.6\</java>
 	<java name="jdk7" default="true">C:\Program Files\Java\jdk1.7\</java>
-    </java-runtimes-->
+    </java-runtimes>
 
 </configuration>                          
 ```
@@ -326,5 +326,16 @@ Be aware that the regular expressions will apply to file defined by dataset enti
 #Java runtimes#
 
 JEM allows you to use a specific JAVA rutime to execute your job if you have business logic which needs a specific java version.
+
 For each JEM, you can configure the JAVA_HOMEs installed on the machines, relating that to a tag.
 This tag will be automatically added to the static affinities therefore a job which needs a specific JRE will be executed on the right node.
+
+All `java` elements contains:
+
+   * **name** is mandatory attribute which is the tag related to the JRE
+   * **default** is optional attribute which indicates the JRE default.
+
+The content of `java` elements is the absolute path of JAVA_HOME.
+
+If `java-runtimes` definition is missing, JEM executes all jobs using the same JRE that JEM node is using.
+

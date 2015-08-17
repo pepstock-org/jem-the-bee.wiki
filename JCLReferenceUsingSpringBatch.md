@@ -966,7 +966,7 @@ To do that you must specify teh restart option on the JemBean of your SpringBatc
 <beans:bean class="org.pepstock.jem.springbatch.JemBean" id="jem.bean">
 	<beans:property name="jobName" value="NAME"/>
 	<beans:property name="environment" value="TEST-Env"/>
-	<beans:property name="options" value="-restart 57"/>
+	<beans:property name="options" value="-restart 3"/>
 </beans:bean>
 ```
 
@@ -980,7 +980,7 @@ date time   [main] Executing step: [waiting]
 date time INFO   [main] Job: [FlowJob: [name=NAME]] completed with the following parameters: [{jem.job.id=0000000000000000003-0000001439810106362}] and the following status: [COMPLETED]
 ```
 
-The message **JEMS0067** reports teh job id to use on the next restart, if necessary.
+The message **JEMS0067** reports the job id (in this case **3**) to use on the next restart, if necessary.
 
 ## Cancelling a job ##
 

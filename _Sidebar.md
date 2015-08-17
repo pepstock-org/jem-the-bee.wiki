@@ -26,6 +26,7 @@
     * [SpringBatch](JCLReferenceUsingSpringBatch)
     * [BASH](BASH_as_JCL)
     * [Windows CMD](CMD_as_JCL)
+    * [Windows PowerShell](PS_as_JCL)
     * [BPMN2 by jBPM](JBossJBPM_as_JCL)
   * User Interfaces
     * [Web Interface User Guide](WebInterfaceReference)

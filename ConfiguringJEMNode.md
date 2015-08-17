@@ -102,7 +102,7 @@ JEM passes to affintiy loader implementation, by method `load(SystemInfo info)`,
 | Runtime | Runtime information, like processors and memory | `availableProcessors`: the number of processors available <br>`totalMemory`: the total amount of memory<br><code>freeMemory</code>: the amount of free memory <br>
 | Environment | The current system environment and variables |  |
 | Network | Basic network information | `ipaddresses`: list of ipaddresses of system, comma separated <br>`hostnames`: list of hostnames of system, comma separated |
-| Running processes | List of current processes in execution | List of strings with the following format:<br> <code>"PID", "USER", "STIME", "SIZE", "RSS", "SHARE", "STATE", "TIME", "%CPU", "COMMAND"</code> </td></tr></tbody></table>
+| Running processes | List of current processes in execution | List of strings with the following format:<br> `"PID", "USER", "STIME", "SIZE", "RSS", "SHARE", "STATE", "TIME", "%CPU", "COMMAND"` | 
 
 JEM has 2 OOTB Affinity Factory classes, which use Java Script and Groovy code to define the right tags for affinities of JEM node.<br>
 <br>

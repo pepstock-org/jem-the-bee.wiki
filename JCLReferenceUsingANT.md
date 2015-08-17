@@ -93,6 +93,7 @@ To use [Apache Ant](http://ant.apache.org/) inside JEM, ANT XML JCL file must co
   * **Classpath** is optional string property, called for ANT `jem.job.classPath`. Defining a classpath, it will be able to import ANT task definitions of 3rd parties. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, JEM will use relative position from `jem.classpath` folder. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the end of default classpath, build by JEM.
   * **Prior Classpath** is optional string property, called for ANT `jem.job.priorClassPath`. Defining a classpath, it will be able to import ANT task definitions of 3rd parties. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, JEM will use relative position from `jem.classpath` folder. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the beginning of default classpath, build by JEM.
   * **Emails Notification** is optional string property, called for ANT `jem.job.emailsNotification`. If missing, default value (`null`) will be used.
+  * **Java** is optional string property, called for ANT `jem.job.java`. If missing, JEM will use the JRE used by JEM node.
 
 Here is the sample about the ANT properties definition:
 
@@ -109,6 +110,7 @@ Here is the sample about the ANT properties definition:
 <property name="jem.job.classPath" value="/test/ant-taskdefs-lib.jar"></property>
 <property name="jem.job.priorClassPath" value="/test/commons.jar"></property>
 <property name="jem.job.emailsNotification" value="m1@pepstock.org;m2@pepstock.org"/>
+<property name="jem.job.java" value="jdk7"/>
 ```
 
 # Data Descriptions and Datasets in ANT #

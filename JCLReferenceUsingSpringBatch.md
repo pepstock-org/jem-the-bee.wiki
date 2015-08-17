@@ -976,7 +976,7 @@ To restart a SpringBatch, you need teh execution ID to be restarted. You can fin
 date time INFO   [main] JEMS0022 Job "NAME" is using "job" locking scope.
 date time INFO   [main] Job: [FlowJob: [name=NAME]] launched with the following parameters: [{jem.job.id=0000000000000000003-0000001439810106362}]
 date time INFO   [main] JEMS0067 JOB ID: 3
-date time   [main] Executing step: [waiting]
+date time INFO   [main] Executing step: [waiting]
 date time INFO   [main] Job: [FlowJob: [name=NAME]] completed with the following parameters: [{jem.job.id=0000000000000000003-0000001439810106362}] and the following status: [COMPLETED]
 ```
 

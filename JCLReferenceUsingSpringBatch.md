@@ -971,9 +971,16 @@ To do that you must specify teh restart option on the JemBean of your SpringBatc
 ```
 
 To restart a SpringBatch, you need teh execution ID to be restarted. You can find this number on the job output log of previous execution, as following:
-```
 
 ```
+date time INFO   [main] JEMS0022 Job "NAME" is using "job" locking scope.
+date time INFO   [main] Job: [FlowJob: [name=NAME]] launched with the following parameters: [{jem.job.id=0000000000000000003-0000001439810106362}]
+date time INFO   [main] JEMS0067 JOB ID: 3
+date time   [main] Executing step: [waiting]
+date time INFO   [main] Job: [FlowJob: [name=NAME]] completed with the following parameters: [{jem.job.id=0000000000000000003-0000001439810106362}] and the following status: [COMPLETED]
+```
+
+The message **JEMS0067** reports teh job id to use on the next restart, if necessary.
 
 ## Cancelling a job ##
 
@@ -982,5 +989,5 @@ Therefore you can re-submit a cancelled job without any manual task.
 
 ## Job ends correctly ##
 
-To avoid the annoying cleanup of the restartability datasource of Springbatch, everytime that a job ends correctly, all the executions related to that job will be automatically removed. 
+To avoid the annoying cleanup of the restartability datasource of Springbatch, everytime that a job ends correctly, all executions related to that job will be automatically removed. 
 

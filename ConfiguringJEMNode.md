@@ -325,7 +325,7 @@ Be aware that the regular expressions will apply to file defined by dataset enti
 
 #Java runtimes#
 
-JEM allows you to use a specific JAVA rutime to execute your job if you have business logic which needs a specific java version.
+JEM allows you to use a specific JAVA rutime to execute your job if you have business logic which needs a specific java version and specific java vendor.
 
 For each JEM, you can configure the JAVA_HOMEs installed on the machines, relating that to a tag.
 This tag will be automatically added to the static affinities therefore a job which needs a specific JRE will be executed on the right node.
@@ -338,3 +338,5 @@ All `java` elements contains:
 The content of `java` elements is the absolute path of JAVA_HOME.
 
 If `java-runtimes` definition is missing, JEM executes all jobs using the same JRE that JEM node is using.
+
+PAY ATTENTION: because durign the job execution some JEM classes are used, be aware that JEM is compiled by JDK 1.7 and tested on JDK 1.6 and 1.7.

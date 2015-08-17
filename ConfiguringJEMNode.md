@@ -95,13 +95,14 @@ public interface AffinityLoader {
 ```
 
 JEM passes to affintiy loader implementation, by method `load(SystemInfo info)`, a object with several of system information to use to evaluate the right affinities to set. All information are stored inside of object by a key-value map. Here the list of keys and their meanings:
+
 | **Category** | **Description** | **Keys** |
 |:-------------|:----------------|:---------|
 | System | Determines the current system properties | [Here](http://docs.oracle.com/javase/7/docs/api/java/lang/System.html#getProperties()) is the list of key. |
-| Runtime | Runtime information, like processors and memory | `availableProcessors`: the number of processors available <br><code>totalMemory</code>: the total amount of memory<br><code>freeMemory</code>: the amount of free memory <br>
-<tr><td> Environment </td><td> The current system environment and variables </td><td>  </td></tr>
-<tr><td> Network </td><td> Basic network information </td><td> <code>ipaddresses</code>: list of ipaddresses of system, comma separated <br><code>hostnames</code>: list of hostnames of system, comma separated </td></tr>
-<tr><td> Running processes </td><td> List of current processes in execution </td><td> List of strings with the following format:<br> <code>"PID", "USER", "STIME", "SIZE", "RSS", "SHARE", "STATE", "TIME", "%CPU", "COMMAND"</code> </td></tr></tbody></table>
+| Runtime | Runtime information, like processors and memory | `availableProcessors`: the number of processors available <br>`totalMemory`: the total amount of memory<br><code>freeMemory</code>: the amount of free memory <br>
+| Environment | The current system environment and variables |  |
+| Network | Basic network information | `ipaddresses`: list of ipaddresses of system, comma separated <br>`hostnames`: list of hostnames of system, comma separated |
+| Running processes | List of current processes in execution | List of strings with the following format:<br> <code>"PID", "USER", "STIME", "SIZE", "RSS", "SHARE", "STATE", "TIME", "%CPU", "COMMAND"</code> </td></tr></tbody></table>
 
 JEM has 2 OOTB Affinity Factory classes, which use Java Script and Groovy code to define the right tags for affinities of JEM node.<br>
 <br>

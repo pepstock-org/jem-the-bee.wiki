@@ -852,7 +852,7 @@ Here is an example how to use it inside of Spring application context (JEM JCL):
 
 One key issue when executing a batch job concerns the behavior of a job when it is restarted. The launching of a job is considered to be a 'restart' if a job execution already exists for the particular job instance. Ideally, all jobs should be able to start up where they left off, but there are scenarios where this is not possible. It is entirely up to the developer to ensure that a new job instance is created in this scenario. However, Spring Batch does provide some help.
 
-http://docs.spring.io/spring-batch/reference/html/images/job-repository-advanced.png
+![http://docs.spring.io/spring-batch/reference/html/images/job-repository-advanced.png](http://docs.spring.io/spring-batch/reference/html/images/job-repository-advanced.png)
 
 ## Restartability on JEM##
 
@@ -860,10 +860,127 @@ JEM, the BEE provides a set of beans to use the SpringBatch restartibility out-o
 The SpringBatch leverages on the following beans to implement the restartability:
 
    * *JobRepository*, bean name "jobRepository": is used for basic CRUD operations of the various persisted domain objects within Spring Batch, such as JobExecution and StepExecution. 
-   * *JobExplorer*: is the ability to query the repository for existing executions.
+   * *JobExplorer*, bean name "jobExplorer": is the ability to query the repository for existing executions.
    * *TransactionManager*, bean name "transactionManager": is to ensure that the batch meta data, including state that is necessary for restarts after a failure, is persisted correctly.
    
 JEM provides 3 specific implementations of the previous beans to use the OOTB restartability.
 
+This features is not activated on the standard JEM configuration.
+To activate it, you should change the jem_env.xml configuration file, where the SpringBatch JCL factory is defined, as following:  
 
-   
+```
+<factories>
+	...
+	<factory className="org.pepstock.jem.springbatch.SpringBatchFactory">
+		<properties>
+			<property name="jem.jdbc.url" value="jdbc:mysql://hostname/springbatch" /> 
+			<property name="jem.jdbc.driver" value="com.mysql.jdbc.Driver" /> 
+			<property name="jem.jdbc.user" value="userid" /> 
+			<property name="jem.jdbc.password" value="blahblah" />
+			<property name="jem.jdbc.type" value="mysql" />
+		</properties>
+	</factory>
+	...
+</factories>
+```
+
+The SpringBatch JCL factory needs to have specific properties set to define teh data source to use for restartibility:
+
+   * *jem.jdbc.url*: the JDBC url of datasource
+   * *jem.jdbc.driver*: the java JDBC driver of datasource. Put all jars of /lib/ext of JEM
+   * *jem.jdbc.user*: the JDBC userid of datasource
+   * *jem.jdbc.password*: the JDBC password of datasource	  
+   * *jem.jdbc.type*: the JDBC type of datasource. You must specify one of supported types from Springbatch:
+     * db2          DB2("DB2"), DB2ZOS("DB2ZOS")
+	 * derby        DERBY("Apache Derby")
+	 * h2           H2("H2")
+	 * hsqldb       HSQL("HSQL Database Engine")
+	 * mysql        MYSQL("MySQL")
+	 * oracle10g    ORACLE("Oracle")
+	 * postgresql   POSTGRES("PostgreSQL")
+	 * sqlserver    SQLSERVER("Microsoft SQL Server")
+	 * sybase       SYBASE("Sybase")
+	 * sqlf         SQLITE("SQLite")
+
+When the JCL factory is configured as above, all SpringBatch jobs can use the restartability, but using the specific beans developed for JEM (described below).
+The data structures will be created automatically, if missing.
+ 
+### JemTransactionManager ###
+
+JemTransactionManager is a custom PlatfromTransactionmanager of SpringBatch, which will use the information provided to configure teh JCL factory to create the datasource.
+This transaction manager doesn't need aby additional parameters to be configured.
+It could be added on SpringBatch JCL as a specific transaction manager (not the main one, with the ID "transactionManager"), if you need more than one transaction managers.
+
+Here is how to configure in your JCL:
+
+```
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemTransactionManager" id="jemtransactionManager"/>
+```
+
+### JemJobRepository ###
+
+JemJobRepository is a bean which extends a standard JobRepositoryFactoryBean.
+It is able to receive a transaction manager as parameter but this transaction manager MUST be a JemTransactionManager instance.
+
+Here is how to configure in your JCL:
+
+```
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobRepository" id="jobRepository">
+    <beans:property ref="jemtransactionManager" name="transactionManager"/>
+</beans:bean>
+```
+
+### JemJobExplorer ###
+JemJobExplorer is a bean which extends a standard JobExplorerFactoryBean.
+This bean doesn't need aby additional parameters to be configured.
+
+```
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobExplorer" id="jobExplorer"> </beans:bean>
+```
+
+Putting all together, here is an example how to write your SpringBatch JCL leveraging on teh restartability of JEM:
+
+```
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemTransactionManager" id="jemtransactionManager"/>
+
+<beans:bean class="org.springframework.batch.support.transaction.ResourcelessTransactionManager" id="transactionManager"/>
+
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobRepository" id="jobRepository">
+	<beans:property ref="jemtransactionManager" name="transactionManager"/>
+</beans:bean>
+
+<beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobExplorer" id="jobExplorer"> </beans:bean>
+
+<beans:bean class="org.springframework.batch.core.launch.support.SimpleJobLauncher" id="jobLauncher">
+	<beans:property ref="jobRepository" name="jobRepository"/>
+</beans:bean>
+```
+
+## How to force the restart ##
+
+JEM uses the [command line job executor](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/launch/support/CommandLineJobRunner.html) of SpringBatch to execute jobs.
+To restart a job in JEM, you should submit again teh job with the parameter *-restart*.
+To do that you must specify teh restart option on the JemBean of your SpringBatch, as following:
+
+```
+<beans:bean class="org.pepstock.jem.springbatch.JemBean" id="jem.bean">
+	<beans:property name="jobName" value="NAME"/>
+	<beans:property name="environment" value="TEST-Env"/>
+	<beans:property name="options" value="-restart 57"/>
+</beans:bean>
+```
+
+To restart a SpringBatch, you need teh execution ID to be restarted. You can find this number on the job output log of previous execution, as following:
+```
+
+```
+
+## Cancelling a job ##
+
+JEM recognizes when a job is cancelled and it's able to update the restartability datasource, force the job execution in FAILED automatically.
+Therefore you can re-submit a cancelled job without any manual task.
+
+## Job ends correctly ##
+
+To avoid the annoying cleanup of the restartability datasource of Springbatch, everytime that a job ends correctly, all the executions related to that job will be automatically removed. 
+

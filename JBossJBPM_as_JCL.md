@@ -84,6 +84,7 @@ To use BPMN2 inside JEM, BPMN2 XML JCL file must contain the mandatory and optio
   * **Classpath** is optional string property, named `jem.job.classPath`. Defining a classpath, it will be able to import jBPM task definitions of 3rd parties. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, JEM will use relative position from `jem.classpath` folder. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the end of default classpath, build by JEM.
   * **Prior Classpath** is optional string property, named `jem.job.priorClassPath`. Defining a classpath, it will be able to import jBPM task definitions of 3rd parties. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, JEM will use relative position from `jem.classpath` folder. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the beginning of default classpath, build by JEM.
   * **Emails Notification** is optional string property, named `jem.job.emailsNotification`. If missing, default value (`null`) will be used.
+  * **Java** is optional string property, named `jem.job.java`. If missing, JEM will use the JRE used by JEM node.
 
 All these properties must be defined in BPMN2 `extensionElements` and jBPM `metaData` elements, as following:
 
@@ -120,6 +121,10 @@ All these properties must be defined in BPMN2 `extensionElements` and jBPM `meta
 	<tns:metaData name="jem.job.classPath">
 		<tns:metaValue>/test/my-business-logic-lib.jar</tns:metaValue>
 	</tns:metaData>
+	<tns:metaData name="jem.job.java">
+		<tns:metaValue>jdk7</tns:metaValue>
+	</tns:metaData>
+
 </extensionElements>
 ```
 

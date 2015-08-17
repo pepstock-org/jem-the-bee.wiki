@@ -18,7 +18,7 @@ JEM node configuration file is an XML file which contains the following informat
   * Execution Environment
   * Directories' struture (see previous section about file-systems)
 
-all other information about the node will be present inside the [jem-env.xml](../../wiki/ConfiguringJEMCluster#jem-env.xml) file, this beacause they are considered common configuration for all nodes of the cluster.
+all other information about the node will be present inside the [jem-env.xml](../wiki/ConfiguringJEMCluster#jem-env.xml) file, this beacause they are considered common configuration for all nodes of the cluster.
 
 Here is a configuration file sample:
 

@@ -36,6 +36,7 @@ occurs.
   * Classpath is optional string property, called for `JemBean` `classPath`. Defining a classpath, it will be able to extend the classpath of JVM where [Spring Batch](http://static.springsource.org/spring-batch/) is running. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, the JEM will use relative position from `jem.classpath folder`. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the end of default classpath, build by JEM.
   * Prior classpath is optional string property, called for `JemBean` `priorClassPath`. Defining a classpath, it will be able to extend the classpath of JVM where [Spring Batch](http://static.springsource.org/spring-batch/) is running. The value is a string and the files are separated by semicolons `;`. If the file doesn't represent an absolute path, the JEM will use relative position from `jem.classpath folder`. You could use variables that JEM substitutes in string value. If missing, default value (`null`) will be used. The paths will be added at the beginning of default classpath, build by JEM.
   * Emails Notification is optional string property, called for `JemBean` `emailNotificationAddresses`. If missing, default value (`null`) will be used.
+  * Java is optional string property, called for `JemBean` `java`. If missing, If missing, JEM will use the JRE used by JEM node.
 
 [Spring Batch](http://static.springsource.org/spring-batch/) can have other 2 properties which could be set to be compliant with [CommandLineJobRunner](http://static.springsource.org/spring-batch/apidocs/org/springframework/batch/core/launch/support/CommandLineJobRunner.html) invocation:
 
@@ -65,6 +66,7 @@ A example usage of `org.pepstock.jem.springbatch.JemBean` is following:
    <beans:property name="emailNotificationAddresses" value="m1@pepstock.org;m2@pepstock.org"/>
    <beans:property name="options" value="-next"/>
    <beans:property name="parameters" value="key1=value1 key2=value2"/>
+   <beans:property name="java" value="jdk7"/>
 </beans:bean>
 ```
 

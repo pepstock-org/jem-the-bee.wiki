@@ -4,20 +4,6 @@
 
 JEM provides a set of utilities to manage internal entities using a batch, with a great benefit to perform many statements and then handle massive changes with a unique step.
 
-ANT advanced utilities are not open source but a license is necessary. All tasks need a license attribute with a file name which contains a valid license key. The file must exist in the persistent folder defined for JEM node.
-
-Here is a sample:
-
-```
-<taskdef name="task" classname="org.pepstock.jem.ant.[...]Task"/>
-
-<target name="step1">
-   <task license="2013-03-03_Pepstock_JEM_AntUtil.license">
-   ... ... ...
-   </task>
-</target>
-```
-
 These utilities are custom ANT task (and then ANT JCL must be used) and they can manage:
 
   * GDG
@@ -79,7 +65,7 @@ A complete sample is following:
    <taskdef name="gdg" classname="org.pepstock.jem.ant.GDGTask"/>
 
    <target name="step1">
-      <gdg license="2013-03-03_Pepstock_JEM_AntUtil.license">
+      <gdg>
          <dataDescription name="GDG1" disposition="NEW">
             <dataSet  name="gdg/test1"></dataSet>
          </dataDescription>
@@ -129,7 +115,7 @@ A complete sample is following:
    <taskdef name="gdg" classname="org.pepstock.jem.ant.GDGTask"/>
 
    <target name="step1">
-      <gdg license="2013-03-03_Pepstock_JEM_AntUtil.license">
+      <gdg>
          <dataDescription name="GDG1" disposition="OLD">
             <dataSet  name="gdg/test1"></dataSet>>
          </dataDescription>
@@ -178,7 +164,7 @@ A complete sample is following:
    <taskdef name="gdg" classname="org.pepstock.jem.ant.GDGTask"/>
 
    <target name="step1">
-      <gdg license="2013-03-03_Pepstock_JEM_AntUtil.license">
+      <gdg>
          <dataDescription name="GDG1" disposition="OLD">
             <dataSet  name="gdg/test1"></dataSet>
          </dataDescription>
@@ -220,7 +206,7 @@ A complete sample is following:
    <taskdef name="gdg" classname="org.pepstock.jem.ant.GDGTask"/>
 
    <target name="step1">
-      <gdg license="2013-03-03_Pepstock_JEM_AntUtil.license">
+      <gdg>
          <dataDescription name="GDG1" disposition="OLD">
             <dataSet  name="gdg/test1"></dataSet>
          </dataDescription>
@@ -264,7 +250,7 @@ A complete sample is following:
    <taskdef name="gdg" classname="org.pepstock.jem.ant.GDGTask"/>
 
    <target name="step1">
-      <gdg license="2013-03-03_Pepstock_JEM_AntUtil.license">
+      <gdg>
          <dataDescription name="GDG1" disposition="OLD">
             <dataSet  name="gdg/test1"></dataSet>
          </dataDescription>
@@ -321,7 +307,7 @@ Here is a JCL sample:
    <taskdef name="nodes" classname="org.pepstock.jem.ant.NodesTask" />
 
    <target name="step1">
-      <nodes license="Pepstock_JEM_GRS.license">
+      <nodes>
          <dataDescription name="COMMAND" disposition="SHR">
             <dataSet>
                DRAIN *;
@@ -392,7 +378,7 @@ Here is the complete JCL sample:
    <taskdef name="roles" classname="org.pepstock.jem.ant.RolesTask" />
    
    <target name="step1">
-      <roles license="Pepstock_JEM_GRS.license">
+      <roles>
          <dataDescription name="COMMAND" disposition="SHR">
             <dataSet>
                CREATE Role;
@@ -474,7 +460,7 @@ Here is a JCL sample:
    <taskdef name="resources" classname="org.pepstock.jem.ant.CommonResourcesTask"/>
 
    <target name="step1">
-      <resources license="Pepstock_JEM_GRS.license">
+      <resources>
          <dataDescription name="OUTPUT" sysout="true" disposition="MOD"/>
          <dataDescription name="my" sysout="true" disposition="MOD"/>
          <dataDescription name="COMMAND" disposition="SHR">
@@ -514,7 +500,7 @@ Here is a JCL sample:
 <taskdef name="resources" classname="org.pepstock.jem.ant.CommonResourcesTask"/>
 
    <target name="step1">
-      <resources license="Pepstock_JEM_GRS.license">
+      <resources>
          <dataDescription name="OUTPUT" sysout="true" disposition="MOD"/>
          <dataDescription name="my" sysout="true" disposition="MOD"/>
          <dataDescription name="COMMAND" disposition="SHR">
@@ -565,7 +551,7 @@ Here is a JCL sample:
    <taskdef name="resources" classname="org.pepstock.jem.ant.CommonResourcesTask"/>
 
    <target name="step1">
-      <resources license="Pepstock_JEM_GRS.license">
+      <resources>
          <dataDescription name="COMMAND" disposition="SHR">
             <dataSet>
                REMOVE FTPlocalhost;
@@ -598,7 +584,7 @@ Here is a JCL sample:
    <taskdef name="resources" classname="org.pepstock.jem.ant.CommonResourcesTask"/>
 
    <target name="step1">
-      <resources license="Pepstock_JEM_GRS.license">
+      <resources>
          <dataDescription name="myNoEnc" disposition="SHR">
             <dataSet >
                <![CDATA[
@@ -759,7 +745,7 @@ Here is a JCL sample:
    <taskdef name="stats" classname="org.pepstock.jem.ant.StatsCollectTask" />
 
    <target name="step1">
-      <stats license="Pepstock_JEM_GRS.license">
+      <stats>
          <arg value="-days"/>
          <arg value="-1"/>
          <arg value="-class"/>
@@ -853,7 +839,7 @@ Here is JCL example:
     <taskdef name="archive" classname="org.pepstock.jem.ant.JobOutputArchiveTask" />
 
     <target name="step1">
-        <archive license="Pepstock_JEM_AntUtil.license">
+        <archive>
             <arg value="-class"/>
             <arg value="org.pepstock.jem.node.archive.DefaultJobOutputArchive"/>
 
@@ -881,14 +867,10 @@ A job life cycle listener can listen the change status of a job. The `org.pepsto
     <listeners>
         <listener className="org.pepstock.jem.listeners.JobOutputArchiveListener">
             <properties>
-                <property name="license" value="Pepstock_JEM_AntUtil.license" />
                 <property name="class" value="org.pepstock.jem.node.archive.DefaultJobOutputArchive" />
             </properties>
         </listener-->
     </listeners>
 ```
 
-2 properties must be defined:
-
-  1. `license` indicating the license file
-  1. `class` indicating the full name of class to manage the job to be archive, it's necessary to put the name of class in this argument. It's a mandatory arguments, so the listener does nothing if is missing
+Only the `class` property must inserted, indicating the full name of class to manage the job to be archive, it's necessary to put the name of class in this argument. It's a mandatory arguments, so the listener does nothing if is missing

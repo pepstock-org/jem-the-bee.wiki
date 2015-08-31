@@ -13,7 +13,9 @@ GRS manages all requests in FIFO (first in/first out) order.
 
 JEM uses [Hazelcast](http://www.hazelcast.com/) capabilities to map all resources requests from all JEM nodes.
 
-All resources are defined and locked before to call program which needs resources, always at step level. Only GDG and files are candidated out-of-the-box for locking, not all other types of datasets.
+To activate GRS, you should configure a specific JEM node inside [JEM environment configuration file](ConfiguringJEMCluster), because all JEM nodes must use GRS node to be consistent.
+
+All resources are defined and locked before to call program which needs resources, (at job or step or task level). All files are candidated out-of-the-box for locking, by a specific syntax to use in the JCL language (all OOTB JCl languages implement this feature, by data descritors).
 
 GRS works in **READ** (shared access) and/or **WRITE** (exclusive access) modes, so the following table explains how JEM manages different dispositions on files translating in only 2 types (read and write):
 

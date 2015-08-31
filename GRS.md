@@ -1,7 +1,7 @@
 
 # What's a GRS? #
 
-Global Resource System (GRS <sup>Enterprise Edition</sup>) is a JEM component responsible for enabling fair access to serially reusable computing resources, such as datasets or virtual resources, such as lists, queues, and control blocks.
+Global Resource System (GRS) is a JEM component responsible for enabling fair access to serially reusable computing resources, such as datasets or virtual resources, such as lists, queues, and control blocks.
 Jobs (or programs using java API) can request:
 
   * **exclusive** access to a resource (which means that job and all subsequent requesting jobs are blocked until that job is given access to the resource), usually requested when a job (at step level) needs to update the resource

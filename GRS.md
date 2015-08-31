@@ -14,6 +14,7 @@ GRS manages all requests in FIFO (first in/first out) order.
 JEM uses [Hazelcast](http://www.hazelcast.com/) capabilities to map all resources requests from all JEM nodes.
 
 To activate GRS, you should configure a specific JEM node inside [JEM environment configuration file](ConfiguringJEMCluster), because all JEM nodes must use GRS node to be consistent.
+It's enough to change the OOTB configuration, setting at node element, the class <code>org.pepstock.jem.grs.GrsNode</code>.
 
 All resources are defined and locked before to call program which needs resources, (at job or step or task level). All files are candidated out-of-the-box for locking, by a specific syntax to use in the JCL language (all OOTB JCl languages implement this feature, by data descritors).
 

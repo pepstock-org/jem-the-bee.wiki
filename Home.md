@@ -48,6 +48,7 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [GRS](GRS)
     * [Routing (Swarm)](Routing)
     * [Parallel Computing (JPPF)](ParallelComputingJPPF)
+    * [BigData Hadoop](BigDataHadoop)
     * [Resources](Resources)
     * [Annotations](Annotations)
     * [Quartz integration](Quartz_integration)

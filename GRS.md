@@ -1,13 +1,13 @@
 
 # What's a GRS? #
 
-Global Resource System (GRS) is a JEM component responsible for enabling fair access to serially reusable computing resources, such as datasets or virtual resources, such as lists, queues, and control blocks.
+Global Resource System (GRS) is a JEM component responsible for enabling fair access to serially reusable computing resources, such as datasets or custom virtual locks.
 Jobs (or programs using java API) can request:
 
-  * **exclusive** access to a resource (which means that job and all subsequent requesting jobs are blocked until that job is given access to the resource), usually requested when a job (at step level) needs to update the resource
+  * **exclusive** access to a resource (which means that job and all subsequent requesting jobs are blocked until that job is given access to the resource), usually requested when a job needs to update the resource
   * **shared** access (which means that multiple jobs can be given access to the resource), usually requested when a job only needs to query the state of the resource
 
-GRS manages all requests in FIFO (first in/first out) order.
+GRS manages all requests in FIFO (first in/first out) order. GRS uses (quoted from [Readers&Writer](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock) definition in Wikipedia) a readers-writer (RW) or shared-exclusive lock (also known as a multiple readers/single-writer lock or multi-reader lock) is a synchronization primitive that solves one of the readers-writers problems. An RW lock allows concurrent access for read-only operations, while write operations require exclusive access. This means that multiple threads can read the data in parallel but an exclusive lock is needed for writing or modifying data. When a writer is writing the data, all other writers or readers will be blocked until the writer is finished writing.
 
 # How JEM uses GRS #
 

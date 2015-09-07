@@ -53,7 +53,6 @@ This is the list of libraries used by JEM core modules and their licenses (to ch
 | [Oracle javax.jms API](http://java.net/projects/jms-spec/pages/Home) | 1.1 | [GNU General Public License version 2 (GPLv2)](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html) | [Common Development and Distribution License (CDDL - Version 1.1)](http://opensource.org/licenses/CDDL-1.0) |
 | [Oracle javax.mail API](https://java.net/projects/javamail/pages/Home) | 1.5.0 | [GNU General Public License version 2 (GPLv2)](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html) |  [Common Development and Distribution License (CDDL - Version 1.1)](http://opensource.org/licenses/CDDL-1.0) |
 | [Oracle javax.servlet API](http://tomcat.apache.org/) | 2.5 | [Apache Licence version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |  |
-| [Proguard](http://proguard.sourceforge.net/) | 4.8 | [GNU General Public License version 2 (GPLv2)](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html) |  |
 | [Quartz](http://quartz-scheduler.org/) | 2.2.1 | [Apache Licence version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |  |
 | [SLF4J](http://www.slf4j.org/) | 1.7.7 | [MIT Licence](http://opensource.org/licenses/MIT) |  |
 | [Spring](http://www.springsource.org/) | 3.1.4 | [Apache Licence version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |  |

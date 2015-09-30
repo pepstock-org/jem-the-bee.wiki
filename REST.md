@@ -91,6 +91,26 @@ The path of JEM services are composed by 3 main parts:
 
 The user service gives you the capability to have a stateful connection (by REST) with JEM, getting user info, login and logoff the session and manage the user preferences.
 
+### getUser ###
+
+| **Description** | provides the current user if logged on JEM by this http session |
+| **URL** | /user/get |
+| **Method** | GET |
+| **Path parameters** | none |
+| **Query parameters** | none |
+| **Content-Type** | application/json | 
+| **Accept-Type** | application/json |
+
+Request body: none 
+
+HTTP status code: 
+| **200** - OK | Returns the logged user info <br> `foo` |
+| **404** - Not Found | the session doesn't have any logged user |
+| **500** - Internal Server Error | the service had an exception. Get the content of response to see the exception |
+| **503** - Service Unavailable | JEM cluster is not available |
+
+
+
 | **Service category path** | **Service name path** | **HTTP Method** | **Parameters** | **Return object** | **Description** |
 |:--------------------------|:----------------------|:----------------|:---------------|:------------------|:----------------|
 | `/auth` | `/getUser` | GET |  |LoggedUserContent|Provides the current user, logged on JEM by this http session. If `null` is returned, the session doesn't have any user logged and a login is mandatory.|

@@ -13,9 +13,9 @@ The REST architectural style is also applied to the development of web services.
 # REST inside JEM #
 
 REST protocol has been implemented inside the JEM as interface to access to all JEM services to act on JEM entities.
-JEM uses [Jersey](https://jersey.java.net/) REST implementation, using XML serialization (JSON will be implemented in next releases).
+JEM uses [Jersey](https://jersey.java.net/) REST implementation.
 
-THe decision to take [Jersey](https://jersey.java.net/) has been done because it allows us to customize the HTTP client, maintaining the http session of the user.
+The decision to take [Jersey](https://jersey.java.net/) has been done because it allows us to customize the HTTP client, maintaining the http session of the user.
 This capability gives more performance mainly when an application needs multiple accesses to JEM in the same session.
 
 Anyway HTTP basic authentication approach is implemented. See below different clients provided out-of-the-box.
@@ -49,7 +49,7 @@ See here part of `web.xml` which configures Jersey:
 </servlet-mapping>      
 ```
 
-With this configuration we hav:
+With this configuration we have:
 
   * with path `/rest/*` you must have a stateful HTTP client (provided by JEM)
   * with path `/restAuth/*` you must have a stateless HTTP client and HTTP basic authentication must be provided
@@ -65,7 +65,7 @@ JEM provides 3 kinds of REST clients to access to all JEM services:
 The URI to use to access to JEM by REST is the following:
 
 ```
-[http|https]://[JEM_web_server][:port]/[JEM context]/[JEM Rest context]/[service category]/[service name]
+[http|https]://[JEM_web_server][:port]/[JEM context]/[JEM Rest context]/[service category]/[service name][/path parameters][?query parameters]
 ```
 
 Here are same samples how to instantiate the clients, passing the base URI (`[http|https]://[JEM_web_server][:port]/[JEM context]/[JEM Rest context]`) of REST server:
@@ -81,12 +81,15 @@ RestClient basicAuthClient = new HTTPBaseAuthRestClient("https://jemhost.pepstoc
 
 # JEM REST services #
 
-All JEM services are addressable with a path built with 2 section. The first part of the path is the category of the service (i.e. jobs, nodes,) and the secondo part is the service itself.
-Currently REST in JEM manages ONLY `XML` media type. All entities used in REST are placed in `org.pepstock.jem.rest.entities` java package.
+The path of JEM services are composed by 3 main parts:
 
-## Authetication service ##
+ 1. the first part of the path is the category of the service (i.e. jobs, nodes,)
+ 1. the second part is the service itself.
+ 1. teh rest of the path (if there is) contains all parameters (defined as part of the path) passed to the service
 
-The authentication service gives you the capability to have a stateful connection (by REST) with JEM.
+## User service ##
+
+The user service gives you the capability to have a stateful connection (by REST) with JEM, getting user info, login and logoff the session and manage the user preferences.
 
 | **Service category path** | **Service name path** | **HTTP Method** | **Parameters** | **Return object** | **Description** |
 |:--------------------------|:----------------------|:----------------|:---------------|:------------------|:----------------|

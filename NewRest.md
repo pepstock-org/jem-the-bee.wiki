@@ -17,10 +17,11 @@ Provides the current user if logged on JEM by this http session.
 <tr><td colspan=2><b>Response</b></td></tr>
 <tr><th nowrap>HTTP Status code</th><th>Description</th></tr>
 <tr><td valign=top>200 - OK</td><td>Returns the logged user info.<br/>
+<b>Content of response:</b>
 <pre>
 {
-  "id" : StringValue,
-  "name" : StringValue,
+  "id" : "StringValue",
+  "name" : "StringValue",
   "authorized" : {
     "key1" : BooleanValue,
     ....,
@@ -28,32 +29,35 @@ Provides the current user if logged on JEM by this http session.
   },
   "preferences" : {
     "key1" : {
-      "valueString" : StringValue
+      "valueString" : "StringValue"
     },
 	....
     "keyN" : {
-      "valueList" : [ StringValue, StringValue, ... , StringValue ]
+      "valueList" : [ "StringValue", "StringValue", ... , "StringValue" ]
     }
   },
   "organizationalUnit" : {
-    "id" : StringValue,
-    "name" : StringValue
+    "id" : "StringValue",
+    "name" : "StringValue"
   }
 }
 </pre>
 </td></tr>
 <tr><td valign=top>404 - Not Found</td><td>The session doesn't have any logged user.<br/>
+<b>Content of response:</b>
 <pre>
 { "value" : "StringValue" }
 </pre>
 <b>value</b> attribute contains the message with key used to seach the object
 <tr><td valign=top>500 - Internal Server Error</td><td>The service had an exception.<br/>
+<b>Content of response:</b>
 <pre>
 { "value" : "StringValue" }
 </pre>
 <b>value</b> attribute contains the message with exception message
 </td></tr>
 <tr><td valign=top>503 - Service Unavailable</td><td>JEM cluster is not available.<br/>
+<b>Content of response:</b>
 <pre>
 { "value" : "StringValue" }
 </pre>

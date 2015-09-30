@@ -56,7 +56,7 @@ With this configuration we have:
 
 # REST clients provided by JEM #
 
-JEM provides 3 kinds of REST clients to access to all JEM services:
+Even if you can consumes REST services with whatever REST client you wants, JEM provides 3 kinds of REST clients to access to all JEM services:
 
   1. Single thread REST client, where you have a REST client which it is not thead-safe. Therefore it's kindly suggested to use in single thread applications
   1. Multi thread REST client, where you have a REST client, thread-safe. Therefore it's kindly suggested to use in multi threads applications
@@ -87,7 +87,7 @@ The path of JEM services are composed by 3 main parts:
  1. the second part is the service itself.
  1. teh rest of the path (if there is) contains all parameters (defined as part of the path) passed to the service
 
-## User service ##
+## User services category ##
 
 The user service gives you the capability to have a stateful connection (by REST) with JEM, getting user info, login and logoff the session and manage the user preferences.
 

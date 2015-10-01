@@ -11,7 +11,7 @@ Provides the current user if logged on JEM by this http session.
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|
-|Body|none|
+|[Overview](Body)|none|
 
 ###### Response ######
 

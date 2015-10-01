@@ -1,4 +1,4 @@
-### getUser ###
+### Getting user info ###
 
 Provides the current user if logged on JEM by this http session.
 
@@ -11,18 +11,18 @@ Provides the current user if logged on JEM by this http session.
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|
-|[Overview](Body)|none|
+|Body|none|
 
 ###### Response ######
 
 |Status code|Description|
 |:----------|:----------| 
-|200|OK -Returns the logged user info|
-|404|Not Found - The session doesn't have any logged user.|
+|[200](NewRest#ccount)|OK - Returns the logged user info|
+|404|Not Found - The session doesn't have any logged user|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-### Login ###
+### Logging in ###
 
 Allows to login (by userid and password) to the JEM and sets the authenticated user to the current HTTP session.
 
@@ -35,17 +35,17 @@ Allows to login (by userid and password) to the JEM and sets the authenticated u
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|
-|Body|The account information. See here the format|
+|[Body](????)|The account information|
 
 ###### Response ######
 |Status code|Description|
 |:----------|:----------| 
-|200|OK -Returns the logged user info|
+|[200](NewRest#ccount)|OK - Returns the logged user info|
 |401|Unauthorized - The account of user is incorrect|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available|
 
-### Logoff ###
+### Logging off ###
 
 Allows to logoff from JEM and removing the authenticated user from the current HTTP session.
 
@@ -63,7 +63,39 @@ Allows to logoff from JEM and removing the authenticated user from the current H
 ###### Response ######
 |Status code|Description|
 |:----------|:----------| 
-|200|OK -Returns the logged user info|
+|200|OK - Returns **"true"** if it was able to logged off otherwise **"false"**|
 |401|Unauthorized - The account of user is incorrect|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available|
+
+### Body format ###
+
+This section described teh JSON format of the BODY parameters to use in the requests and the BODY responses.
+
+###### Account ###### 
+
+To login into JEM, you need to provide the userid and password, using the following format:
+
+```
+{
+  "userId" : "userid",
+  "password" : "password"
+}
+``` 
+
+###### UserInfo ###### 
+
+JEM provides some information about a user logged into JEM, using teh following format:
+
+```
+{
+  "id" : "userid",
+  "name" : "name of user",
+  "authorized" : null,
+  "preferences" : null,
+  "organizationalUnit" : {
+    "id" : "group id",
+    "name" : "name of group"
+  }
+}
+``` 

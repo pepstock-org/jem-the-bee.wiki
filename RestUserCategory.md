@@ -82,7 +82,7 @@ To login into JEM, you need to provide the userid and password, using the follow
 
 ```
 {
-  "userId" : "userid",
+  "userid" : "userid",
   "password" : "password"
 }
 ``` 
@@ -95,7 +95,11 @@ JEM provides some information about a user logged into JEM, using teh following 
 {
   "id" : "userid",
   "name" : "name of user",
-  "authorized" : null,
+  "authorized" :  {
+    "permission1" : true or false,
+    ....
+    "permissionN" : true or false,
+  },
   "preferences" : null,
   "organizationalUnit" : {
     "id" : "group id",

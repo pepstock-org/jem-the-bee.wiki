@@ -73,3 +73,26 @@ Provides a job searched by its ID, currently located a specific queue.
 |401|Not Found - The job id passed as path parameters is not related to any job|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
+
+###Getting JCL types available###
+
+Provides a collection with all JCL types available and configured on JEM cluster.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/getJclTypes`|
+|Method|GET|
+|Path|none|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|application/json|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns a list of string which represent the JCL types<br> teh JSON format is:<br>`["type1", ... "typeN"]`|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|

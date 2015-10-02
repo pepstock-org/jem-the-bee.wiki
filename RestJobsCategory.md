@@ -49,7 +49,7 @@ Provides the information where jobs (searched by job id or job name) is located,
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job by id###
+###Getting a job by ID###
 
 Provides a job searched by its ID, currently located a specific queue.
 
@@ -58,7 +58,7 @@ Provides a job searched by its ID, currently located a specific queue.
 |:------------|:--------| 
 |URL|`/jobs/getById/{queue}/{jobid}`|
 |Method|GET|
-|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be **input**, **running**, **output**, **routing**<br>**jobid** parameter is mandatory and specified teh job id to search|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be **input**, **running**, **output**, **routing**<br>**jobid** parameter is mandatory and specified the job id to search|
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|

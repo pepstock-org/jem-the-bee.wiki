@@ -96,3 +96,28 @@ Provides a collection with all JCL types available and configured on JEM cluster
 |200|OK - Returns a list of string which represent the JCL types.<br>The JSON format is:<br>`["type1", ... "typeN"]`|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
+
+###Holding a job###
+
+You can hold a job by its ID, currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/hold/{queue}/{jobid}`|
+|Method|GET|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns true if it was able to hold the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|

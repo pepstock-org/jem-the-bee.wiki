@@ -9,9 +9,9 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 ######Request######
 |**Parameter**|**Value**|
 |:------------|:--------| 
-|URL|`/jobs/list/{queue}`|
+|URL|`/jobs/list/{queue}?filter=`|
 |Method|GET|
-|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs.<br> The valid values could be **input**, **running**, **output**, **routing**,|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs.<br> The valid values could be **input**, **running**, **output**, **routing**|
 |Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is *|
 |Content-Type|application/json|
 |Accept-Type|application/json|
@@ -22,6 +22,7 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |Status code|Description|
 |:----------|:----------| 
 |[200](#jobs)|OK - Returns a list of jobs|
+|400|Bad Request - The queue passed as path parameter is not correct|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
@@ -32,7 +33,7 @@ Provides the information where jobs (searched by job id or job name) is located,
 ######Request######
 |**Parameter**|**Value**|
 |:------------|:--------| 
-|URL|`/jobs/status`|
+|URL|`/jobs/status?filter=`|
 |Method|GET|
 |Path|none|
 |Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is *|
@@ -48,3 +49,28 @@ Provides the information where jobs (searched by job id or job name) is located,
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
+###Getting a job by id###
+
+Provides a job searched by its ID, currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/getById/{queue}/{jobid}`|
+|Method|GET|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be **input**, **running**, **output**, **routing**<br>
+**jobid** parameter is mandatory and specified teh job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|application/json|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|[200](#job)|OK - Returns a job|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|

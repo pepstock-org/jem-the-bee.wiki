@@ -11,7 +11,7 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |:------------|:--------| 
 |URL|`/jobs/list/{queue}?filter=`|
 |Method|GET|
-|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs.<br> The valid values could be **input**, **running**, **output**, **routing**|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs.<br> The valid values could be _input_, _running_, _output_, _routing_|
 |Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is *|
 |Content-Type|application/json|
 |Accept-Type|application/json|
@@ -58,7 +58,7 @@ Provides a job searched by its ID, currently located a specific queue.
 |:------------|:--------| 
 |URL|`/jobs/getById/{queue}/{jobid}`|
 |Method|GET|
-|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be **input**, **running**, **output**, **routing**<br>**jobid** parameter is mandatory and specified the job id to search|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|

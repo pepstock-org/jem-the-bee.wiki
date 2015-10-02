@@ -174,7 +174,7 @@ You can cancel a job by its ID, which it's running.
 
 ###Purging a job###
 
-You can purge a job by its ID, currently located a specific queue. Purging you can remove teh job from queue and also its output will be removed from file system.
+You can purge a job by its ID, currently located a specific queue. Purging you can remove the job from queue and also its output will be removed from file system.
 
 ######Request######
 |**Parameter**|**Value**|
@@ -232,10 +232,10 @@ You can submit, passing JCL (by content or JEM URL), JCL type and runtime proper
 |URL|`/jobs/submit`|
 |Method|PUT|
 |Path|none|
-|Query|**type** parameter is optional and defined JCL type. <br>**url** parameter is optional (it's a JEM URL) and locates the JCL to submit reading it from GFS<br>*properties* parameter is optional and sets the properties (key/value, comma separated) which can used at runtime|
+|Query|**type** parameter is optional and defined JCL type. <br>**url** parameter is optional (it's a JEM URL) and locates the JCL to submit reading it from GFS<br>**properties** parameter is optional and sets the properties (key/value, comma separated) which can used at runtime|
 |Content-Type|text/plain|
 |Accept-Type|text/plain|
-|Body|JCL to be submitted, in text formatg. It's optional because you can use _url_ query parameter to locate this content from GFS|
+|Body|JCL to be submitted, in text format. It's optional because you can use _url_ query parameter to locate this content from GFS|
 
 ######Response######
 
@@ -244,3 +244,4 @@ You can submit, passing JCL (by content or JEM URL), JCL type and runtime proper
 |200|OK - Returns the ID of submitted job|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
+

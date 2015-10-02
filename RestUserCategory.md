@@ -21,7 +21,7 @@ Provides the current user if logged on JEM by this http session.
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](NewRest#account)|OK - Returns the logged user info|
+|[200](#user-info)|OK - Returns the logged user info|
 |404|Not Found - The session doesn't have any logged user|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
@@ -44,7 +44,7 @@ Allows to login (by userid and password) to the JEM and sets the authenticated u
 ######Response
 |Status code|Description|
 |:----------|:----------| 
-|[200](NewRest#ccount)|OK - Returns the logged user info|
+|[200](#user-info)|OK - Returns the logged user info|
 |401|Unauthorized - The account of user is incorrect|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available|

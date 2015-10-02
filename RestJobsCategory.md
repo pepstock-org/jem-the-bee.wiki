@@ -245,3 +245,102 @@ You can submit, passing JCL (by content or JEM URL), JCL type and runtime proper
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
+###Getting a job file tree with output files links###
+
+Provides a tree with all links to output files creates by job during its execution, currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/outputTree/{queue}/{jobid}`|
+|Method|GET|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|application/json|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|[200](#outputTree)|OK - Returns a output tree object|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Getting the content of a output job###
+
+Provides the content of a output file created by job during its execution, currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/outputFile/{queue}/{jobid}`|
+|Method|POST|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|[Body](#outputListItem)|The output file item with all information to locate it|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns the content of a output file in text format|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Getting JCL of a job###
+
+Provides the JCL of a job, currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/jcl/{queue}/{jobid}`|
+|Method|GET|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns the jcl of a job in text format|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Getting the system activity ofa running job###
+
+Provides the system activity (in terms of memory and cpu consumed) of a job  which is running.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/systemActivity/{jobid}`|
+|Method|GET|
+|Path|**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|application/json|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|[200](#systemActivity)|OK - Returns the system activity|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|

@@ -39,7 +39,7 @@ Allows to login (by userid and password) to the JEM and sets the authenticated u
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|application/json|
-|[Body](NewRest#account)|The account information|
+|[Body](#account)|The account information|
 
 ######Response
 |Status code|Description|

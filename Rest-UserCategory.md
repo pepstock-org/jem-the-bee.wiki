@@ -1,3 +1,7 @@
+## User services category
+
+The user service category gives you the capability to have a stateful connection (by REST) with JEM, getting user info, login and logoff the session and manage the user preferences.
+
 ###Getting user info
 
 Provides the current user if logged on JEM by this http session.

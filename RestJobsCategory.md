@@ -105,7 +105,7 @@ You can hold a job by its ID, currently located a specific queue.
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/hold/{queue}/{jobid}`|
-|Method|GET|
+|Method|PUT|
 |Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
 |Query|none|
 |Content-Type|application/json|
@@ -117,6 +117,81 @@ You can hold a job by its ID, currently located a specific queue.
 |Status code|Description|
 |:----------|:----------| 
 |200|OK - Returns true if it was able to hold the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Releasing a job###
+
+You can release a job by its ID (previously put in hold), currently located a specific queue.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/release/{queue}/{jobid}`|
+|Method|PUT|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns true if it was able to release the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Cancelling a job###
+
+You can cancel a job by its ID, which it's running.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/cancel/{jobid}/{force}`|
+|Method|PUT|
+|Path|**jobid** parameter is mandatory and specified the job id to search.<br>**force** is a boolean and mandatory and specified if the job must be cancelled in force mode|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns true if it was able to cancel the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
+|400|Bad Request - The job id passed as path parameters is not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Purging a job###
+
+You can purge a job by its ID, currently located a specific queue. Purging you can remove teh job from queue and also its output will be removed from file system.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/purge/{queue}/{jobid}`|
+|Method|PUT|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|Body|none|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns true if it was able to purge the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
 |400|Bad Request - The queue or job id passed as path parameters are not correct|
 |401|Not Found - The job id passed as path parameters is not related to any job|
 |500|Internal Server Error - The service had an exception|

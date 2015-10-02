@@ -196,3 +196,51 @@ You can purge a job by its ID, currently located a specific queue. Purging you c
 |401|Not Found - The job id passed as path parameters is not related to any job|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
+
+###Updating a job###
+
+You can update attributes a job by its ID, currently located a specific queue. not all attributes can be changed, only its affinity, domain, environment to be executed and needed memory and its input queue priority.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/update/{queue}/{jobid}`|
+|Method|PUT|
+|Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs. The valid values could be _input_, _running_, _output_, _routing_<br>**jobid** parameter is mandatory and specified the job id to search|
+|Query|none|
+|Content-Type|application/json|
+|Accept-Type|text/plain|
+|[Body](#updatejob)|A set of attributes (affinity, domain, environment, memory and priority) that you can change of a job|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns true if it was able to purge the job, otherwise false.<br>The TEXT format is:<br>`"true"` or `"false"`|
+|400|Bad Request - The queue or job id passed as path parameters are not correct|
+|401|Not Found - The job id passed as path parameters is not related to any job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|
+
+###Submitting a job###
+
+You can submit, passing JCL (by content or JEM URL), JCL type and runtime properties.
+
+######Request######
+|**Parameter**|**Value**|
+|:------------|:--------| 
+|URL|`/jobs/submit`|
+|Method|PUT|
+|Path|none|
+|Query|**type** parameter is optional and defined JCL type. <br>**url** parameter is optional (it's a JEM URL) and locates the JCL to submit reading it from GFS<br>*properties* parameter is optional and sets the properties (key/value, comma separated) which can used at runtime|
+|Content-Type|text/plain|
+|Accept-Type|text/plain|
+|Body|JCL to be submitted, in text formatg. It's optional because you can use _url_ query parameter to locate this content from GFS|
+
+######Response######
+
+|Status code|Description|
+|:----------|:----------| 
+|200|OK - Returns the ID of submitted job|
+|500|Internal Server Error - The service had an exception|
+|503|Service Unavailable - JEM cluster is not available.|

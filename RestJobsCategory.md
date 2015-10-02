@@ -12,7 +12,7 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |URL|`/jobs/list/{queue}`|
 |Method|GET|
 |Path|**queue** parameter is mandatory and defined on which queue you are seaching the jobs.<br> The valid values could be **input**, **running**, **output**, **routing**,|
-|Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is ** * **|
+|Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is *|
 |Content-Type|application/json|
 |Accept-Type|application/json|
 |Body|none|
@@ -25,7 +25,7 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job status###
+###Getting job status###
 
 Provides the information where jobs (searched by job id or job name) is located, in which queue.
 
@@ -35,7 +35,7 @@ Provides the information where jobs (searched by job id or job name) is located,
 |URL|`/jobs/status`|
 |Method|GET|
 |Path|none|
-|Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is ** * **|
+|Query|**filter** parameter is optional and conatins the filter string toaplly to get what you are searching. Default is *|
 |Content-Type|application/json|
 |Accept-Type|application/json|
 |Body|none|

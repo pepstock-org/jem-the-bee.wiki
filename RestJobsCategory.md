@@ -93,6 +93,6 @@ Provides a collection with all JCL types available and configured on JEM cluster
 
 |Status code|Description|
 |:----------|:----------| 
-|200|OK - Returns a list of string which represent the JCL types<br> teh JSON format is:<br>`["type1", ... "typeN"]`|
+|200|OK - Returns a list of string which represent the JCL types.<br>The JSON format is:<br>`["type1", ... "typeN"]`|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|

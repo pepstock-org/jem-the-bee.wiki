@@ -35,7 +35,7 @@
   * [Security](Security)
   * REST api
     * [Overview](REST)
-    * [Users/Login/Logoff](RestUsersCategory)
+    * [Users/Login/Logoff](RestUserCategory)
     * [Jobs](RestJobsCategory)
     * [Nodes](RestNodesCategory)
     * [Swarm](RestSwarmCategory)

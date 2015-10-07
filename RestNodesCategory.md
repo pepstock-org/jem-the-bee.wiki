@@ -290,7 +290,7 @@ You can check the affinity policy of a node, if correct and to get the value tha
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#check-affinity)|OK - Returns values which will be use if applied|
+|[200](#result-of-affinity-check)|OK - Returns values which will be use if applied|
 |204| No Content - if the request doesn't have any content|
 |400|Bad Request - The node key passed as path parameters is not correct|
 |401|Not Found - The node key passed as path parameters is not related to any node|
@@ -316,7 +316,7 @@ You can apply a new affinity policy to JEM node.
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#check-affinity)|OK - Returns the affinity policy file, in text format|
+|200|OK - Returns the affinity policy file, in text format|
 |204| No Content - if the request doesn't have any content|
 |400|Bad Request - The node key passed as path parameters is not correct|
 |401|Not Found - The node key passed as path parameters is not related to any node|
@@ -372,3 +372,28 @@ A node is described by the following JSON format:
   "operational" : if it's operational (Boolean)
 }
 ``` 
+
+######Update Node
+
+A set of attributes that you can change and described by the following JSON format:
+
+```
+{
+  "domain" : "domain name",
+  "affinity" : "list of affinities, comma separated",
+  "memory" : amount of memory available for node (Integer),
+  "parallelJobs" : amount of jobs which can be executed in parallel by node (Integer)
+}
+``` 
+
+######Result of affinity check
+
+A set of attributes that node will use if you apply teh affinity policy file and described by the following JSON format:
+
+```
+{
+  "affinity" : [ "collection of affinities" ],
+  "memory" : amount of memory available for node (Integer),
+  "parallelJobs" : amount of jobs which can be executed in parallel by node (Integer)
+}
+```

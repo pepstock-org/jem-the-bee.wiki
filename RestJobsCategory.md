@@ -474,14 +474,14 @@ The job system activity when the job is running is described by the following JS
 ```
 {
   "active" : true is job is really ruunning (Boolean),
-  "cpu" : amount of comsumed CPU in seconds (Integer),
+  "cpu" : amount of consumed CPU in seconds (Integer),
   "cpuPerc" : percent of CPU consumed in the interval (Double),
-  "memory" : amount of comsumed Memory in byte (Integer),
+  "memory" : amount of consumed Memory in byte (Integer),
   "process" : {
     "pid" : process id (Integer),
     "command" : "OS command executed",
-    "cpu" :  amount of comsumed CPU in seconds (Integer),
-    "memory" : amount of comsumed Memory in byte (Integer),
+    "cpu" :  amount of consumed CPU in seconds (Integer),
+    "memory" : amount of consumed Memory in byte (Integer),
     "children" : [ process1,... processN ]
   }
 }

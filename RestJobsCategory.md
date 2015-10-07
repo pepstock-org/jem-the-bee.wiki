@@ -416,3 +416,15 @@ A job is described by the following JSON format:
   "userSurrogated" : if the jobs muste be executed with surrogated user (Boolean)
 }
 ``` 
+######Job Status
+
+A job status is described by the following JSON format:
+
+```json
+{
+  "jobsInput" : [job1,..., jobN ],
+  "jobsRunning" : [job1,..., jobN ],
+  "jobsOutput" : [job1,..., jobN ],
+  "jobsRouting" : [job1,..., jobN ],
+}
+```

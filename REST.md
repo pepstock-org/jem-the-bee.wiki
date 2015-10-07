@@ -86,4 +86,9 @@ The path of JEM services are composed by 3 main parts:
  1. the first part of the path is the category of the service (i.e. jobs, nodes,)
  1. the second part is the service itself.
  1. the rest of the path (if there is) contains all parameters (defined as part of the path) passed to the service
+
+Here is the list of available services:
+
+ * [Users](RestUserCategory)
+
  

@@ -21,7 +21,7 @@ Provides a collection of certificates, already published.
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#certicates)|OK - Returns a list of certificate entries in JEM|
+|[200](#certificates)|OK - Returns a list of certificate entries in JEM|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 

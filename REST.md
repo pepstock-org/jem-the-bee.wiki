@@ -88,14 +88,13 @@ The path of JEM services are composed by 3 main parts:
  1. the rest of the path (if there is) contains all parameters (defined as part of the path) passed to the service
 
 Here is the list of available services:
-
-    * [Users/Login/Logoff](RestUserCategory)
-    * [Jobs](RestJobsCategory)
-    * [Nodes](RestNodesCategory)
-    * [Swarm](RestSwarmCategory)
-    * [GFS](RestGFSCategory)
-    * [Statistics](RestStatsCategory)
-    * [Certificates](RestCertificatesCategory)
+ * [Users/Login/Logoff](RestUserCategory)
+ * [Jobs](RestJobsCategory)
+ * [Nodes](RestNodesCategory)
+ * [Swarm](RestSwarmCategory)
+ * [GFS](RestGFSCategory)
+ * [Statistics](RestStatsCategory)
+ * [Certificates](RestCertificatesCategory)
 
 
  

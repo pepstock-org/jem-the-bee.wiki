@@ -33,6 +33,15 @@
     * [Eclipse Plugin User Guide](EclipsePlugin)
     * [Command Line Tools (Scripts)](Scripts)
   * [Security](Security)
+  * REST api
+    * [Overview](REST)
+    * [Users/Login/Logoff](RestUsersCategory)
+    * [Jobs](RestJobsCategory)
+    * [Nodes](RestNodesCategory)
+    * [Swarm](RestSwarmCategory)
+    * [GFS](RestGFSCategory)
+    * [Statistics](RestStatsCategory)
+    * [Certificates](RestCertificatesCategory)
   * Features
     * [GDG](GDG)
     * [GRS](GRS)
@@ -42,7 +51,6 @@
     * [Resources](Resources)
     * [Annotations](Annotations)
     * [Quartz integration](Quartz_integration)
-    * [REST api](REST)
     * [Deployment on JEM](Deployment)
   * [Log Messages](Messages)
   * Sandbox

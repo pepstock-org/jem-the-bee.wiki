@@ -74,7 +74,7 @@ Provides a job searched by its ID, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job by ID, knowinf the queue###
+###Getting a job by ID, on the specific queue###
 
 Provides a job searched by its ID, currently located a specific queue.
 

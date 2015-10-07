@@ -21,7 +21,7 @@ Provides a collection of files by a filter, currently located a specific folder.
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#gfs-file)|OK - Returns a list of GFS files|
+|[200](#files)|OK - Returns a list of GFS files|
 |400|Bad Request - The type passed as path parameter is not correct or the item is not valid|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
@@ -103,7 +103,7 @@ You can delete a file on GFS.
 
 This section described teh JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Collection of file
+######Files
 
 It's a collection of [GFS files](#gfs-file) information:
 
@@ -113,60 +113,15 @@ It's a collection of [GFS files](#gfs-file) information:
 
 ######GFS file
 
-A job is described by the following JSON format:
+A GFS file is described by the following JSON format:
 
 ```
 {
-  "id" : "job id",
-  "name" : "job name",
-  "user" : "user who submit the job",
-  "orgUnit" : "group of user",
-  "submittedTime" : submitted time in UTC (Long),
-  "startedTime" : started time in UTC (Long),
-  "endedTime" : ended time in UTC (Long),
-  "jcl" : {
-    "environment" : "environment of JEM",
-    "domain" : "domain",
-    "jobName" : "job name, read  by JCL",
-    "affinity" : "affinity",
-    "memory" : memory needed (Integer),
-    "priority" : input priority (Integer),
-    "hold" : if it's in hold (Boolean),
-    "emailNotificationAddresses" : "mail addresses to notify the end of job",
-    "user" : "user to use to executed the job",
-    "mode" : "JCL format",
-    "type" : "JCL type",
-    "classPath" : "classpath to use to execute the job",
-    "priorClassPath" : "classpath to use to execute the job to put before of standard classpath set by JEM",
-    "java" : "which java runtime to use to execute the job",
-    "properties" : "JCL properties",
-    "content" : ALWAYS NULL,
-    "contentToBeExecuted" : ALWAYS NULL
-  },
-  "memberId" : "Unique ID of JEM node where the job has been executed",
-  "memberLabel" : "IP address and port of JEM node where the job has been executed",
-  "processId" : "process ID of job execution",
-  "result" : {
-    "returnCode" : JOB exit code (Integer),
-    "exceptionMessage" : "exception if ended not correctly"
-  },
-  "runningStatus" : if job in execution is waiting for resources or not (Integer),
-  "routingInfo" : {
-    "id" : "job id of routed job",
-    "routedTime" : when job has been routed in UTC (Long),
-    "submittedTime" : submitted time in UTC (Long),
-    "environment" : "enviroment where the job has been routed for execution",
-    "routingCommitted" : "if routing is committed",
-    "outputCommitted" : if output has been committed (Boolean)
-  },
-  "nowait" : if has been submitted waitning the end or not (Boolean),
-  "inputArguments" : [ "properties -D set during submitting job"],
-  "currentStep" : {
-    "name" : "name of step",
-    "description" : "descritpion of step",
-    "returnCode" : exit code of step (Integer),
-    "exception" : "exception if ended not correctly"
-  },
-  "userSurrogated" : if the jobs muste be executed with surrogated user (Boolean)
+  "name" : "name of file",
+  "longName" : "relative path of file, with name of file",
+  "dataPathName" : "data path name",
+  "length" : length of file (Integer),
+  "lastModified" : last modified UTC (Long),
+  "directory" : if the file represents a directory (Boolean)
 }
 ``` 

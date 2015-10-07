@@ -89,6 +89,13 @@ The path of JEM services are composed by 3 main parts:
 
 Here is the list of available services:
 
- * [Users](RestUserCategory)
+    * [Users/Login/Logoff](RestUserCategory)
+    * [Jobs](RestJobsCategory)
+    * [Nodes](RestNodesCategory)
+    * [Swarm](RestSwarmCategory)
+    * [GFS](RestGFSCategory)
+    * [Statistics](RestStatsCategory)
+    * [Certificates](RestCertificatesCategory)
+
 
  

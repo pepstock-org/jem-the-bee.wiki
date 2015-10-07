@@ -45,7 +45,7 @@ Provides the information where jobs (searched by job id or job name) is located,
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#status)|OK - Returns a list of jobs|
+|[200](#job-status)|OK - Returns a list of jobs|
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
@@ -210,7 +210,7 @@ You can update attributes a job by its ID, currently located a specific queue. n
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|text/plain|
-|[Body](#updatejob)|A set of attributes (affinity, domain, environment, memory and priority) that you can change of a job|
+|[Body](#update-job)|A set of attributes (affinity, domain, environment, memory and priority) that you can change of a job|
 
 ######Response######
 
@@ -264,7 +264,7 @@ Provides a tree with all links to output files creates by job during its executi
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#outputTree)|OK - Returns a output tree object|
+|[200](#output-tree)|OK - Returns a output tree object|
 |400|Bad Request - The queue or job id passed as path parameters are not correct|
 |401|Not Found - The job id passed as path parameters is not related to any job|
 |500|Internal Server Error - The service had an exception|
@@ -283,7 +283,7 @@ Provides the content of a output file created by job during its execution, curre
 |Query|none|
 |Content-Type|application/json|
 |Accept-Type|text/plain|
-|[Body](#outputListItem)|The output file item with all information to locate it|
+|[Body](#output-item)|The output file item with all information to locate it|
 
 ######Response######
 
@@ -320,7 +320,7 @@ Provides the JCL of a job, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the system activity ofa running job###
+###Getting the system activity of a running job###
 
 Provides the system activity (in terms of memory and cpu consumed) of a job  which is running.
 
@@ -339,7 +339,7 @@ Provides the system activity (in terms of memory and cpu consumed) of a job  whi
 
 |Status code|Description|
 |:----------|:----------| 
-|[200](#systemActivity)|OK - Returns the system activity|
+|[200](#system-activity)|OK - Returns the system activity|
 |400|Bad Request - The queue or job id passed as path parameters are not correct|
 |401|Not Found - The job id passed as path parameters is not related to any job|
 |500|Internal Server Error - The service had an exception|
@@ -420,11 +420,69 @@ A job is described by the following JSON format:
 
 A job status is described by the following JSON format:
 
-```json
+```
 {
   "jobsInput" : [job1,..., jobN ],
   "jobsRunning" : [job1,..., jobN ],
   "jobsOutput" : [job1,..., jobN ],
   "jobsRouting" : [job1,..., jobN ],
+}
+```
+
+######Update job
+
+Updating a job, you should provide the following JSON format:
+
+```
+{
+  "affinity" : "list of affinity tags, comma separeted",
+  "memory" : amount of requested memory (Integer),
+  "priority" : priority to use in INPUT queue (Integer),
+  "environment" : "environment where the job must be executed",
+  "domain" : "environment where the job must be executed",
+}
+```
+
+######Output Tree
+
+Tree of output file produced by job is described by the following JSON format:
+
+```
+{
+  "jclContent" : "JCL content",
+  "firstLevelItems" : [ outputl item 1, ..., output itemN ],
+  "secondLevelItems" : [ [outputl item 1, ..., output itemN] ]
+}
+```
+
+######Output Item
+
+The single requested item (to get the content) is described by the following JSON format:
+
+```
+{
+  "label" : "name of output file",
+  "parent" : "null if is the first level otherwise in which subfolfer the output file is present",
+  "fileRelativePath" : "relatie path of the file on GFS"
+}
+```
+
+######System Activity
+
+The job system activity when the job is running is described by the following JSON format:
+
+```
+{
+  "active" : true is job is really ruunning (Boolean),
+  "cpu" : amount of comsumed CPU in seconds (Integer),
+  "cpuPerc" : percent of CPU consumed in the interval (Double),
+  "memory" : amount of comsumed Memory in byte (Integer),
+  "process" : {
+    "pid" : process id (Integer),
+    "command" : "OS command executed",
+    "cpu" :  amount of comsumed CPU in seconds (Integer),
+    "memory" : amount of comsumed Memory in byte (Integer),
+    "children" : [ process1,... processN ]
+  }
 }
 ```

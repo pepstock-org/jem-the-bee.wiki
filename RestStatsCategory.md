@@ -94,29 +94,6 @@ Provides the list of REDO statements inside of JEM, created when the data base i
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting REDO statements###
-
-Provides the list of REDO statements inside of JEM, created when the data base is not available.
-
-######Request######
-|**Parameter**|**Value**|
-|:------------|:--------| 
-|URL|`/stats/redoStatements`|
-|Method|GET|
-|Path|none|
-|Query|none|
-|Content-Type|application/json|
-|Accept-Type|application/json|
-|Body|none|
-
-######Response######
-
-|Status code|Description|
-|:----------|:----------| 
-|200|OK - Returns a list of REDO statements if there are|
-|500|Internal Server Error - The service had an exception|
-|503|Service Unavailable - JEM cluster is not available.|
-
 ###Getting JEM about###
 
 Provides the about of JEM.

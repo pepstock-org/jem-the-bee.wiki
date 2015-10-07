@@ -82,7 +82,7 @@ You can delete a file on GFS.
 ######Request######
 |**Parameter**|**Value**|
 |:------------|:--------| 
-|URL|`/gfs/get/{type}?item=&pathName=`|
+|URL|`/gfs/delete/{type}?item=&pathName=`|
 |Method|DELETE|
 |Path|**type** parameter is mandatory and defined on which file system you are seaching the files.<br> The valid values could be _data_, _library_, _source_, _class_, _binary_|
 |Query|**item** parameter is mandatory and contains the relative path of the folder.<br>**pathName** parameter is optional and the path name when you have more than 1 file systems for DATA.|

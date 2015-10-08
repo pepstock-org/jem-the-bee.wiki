@@ -372,7 +372,7 @@ Provides the system activity (in terms of memory and cpu consumed) of a job  whi
 
 ###Body format
 
-This section described teh JSON format of the BODY parameters to use in the requests and the BODY responses.
+This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
 ######Jobs
 

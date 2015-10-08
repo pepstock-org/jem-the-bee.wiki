@@ -349,7 +349,7 @@ To avoid any risk to loose data, due to crash machine, [Hazelcast](http://www.ha
 
 Next section is about network: it is mandatory to manage the cluster. [Hazelcast](http://www.hazelcast.com/) gives several ways to create the connections among members but the most helpful network configuration for a Cloud Computing approach is the use of _multicast_.
 
-Evaluate also teh usage of interface mapping to avoid to use different IP stack.
+Evaluate also the usage of interface mapping to avoid to use different IP stack.
 
 ```
 <network>

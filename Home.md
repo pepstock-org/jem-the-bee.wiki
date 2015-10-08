@@ -15,9 +15,6 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [Overview](Overview)
     * [License](License)
     * [FAQ](FAQ)
-  * Sandbox
-    * [SandBox StandAlone](SandBoxStandAlone)
-    * [SandBox GlusterFs Integration](GlusterFSIintegration)
   * Installation
     * [Requirements & Supported platforms](SystemRequirementsSupportedPlatforms)
     * [Installation Guide](Installation)

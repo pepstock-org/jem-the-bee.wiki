@@ -28,7 +28,7 @@ Creating a immutable date object, there is the problem that a custom serializati
 
 There is this issue because in JEM beans we are using the `java.util.Date` and its _get_ method return the object itself. One of the suggestion is to clone the object in _get_ method. But this way, we are creating a lot of objects and this is not good for the performance perspective.
 
-Creating a immutable date object, there is the problem that a custom serialization is mandatory and Hazelcast (in teh version 2.6.6 that we are using) doesn't support custom serialization for `java.util.Date`. In the Hazelcast version 3, there is this feature.
+Creating a immutable date object, there is the problem that a custom serialization is mandatory and Hazelcast (in the version 2.6.6 that we are using) doesn't support custom serialization for `java.util.Date`. In the Hazelcast version 3, there is this feature.
 
 # `SonarQube` analysis #
 

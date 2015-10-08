@@ -58,7 +58,7 @@ Some information are requested to configure the connection to JEM environmen:
 
   * **Host**: is a mandatory attribute which represents the HTTP url to connect JEM enviroment.
   * **REST context**: is mandatory attribute which represents the REST web context, used to publish REST engine. Default is **rest**.
-  * **Name**: is optional attribute which is the name of JEM environment. If set, it will check with the real name of JEM environment. If it doesn't match, a message error will be showed. If teh connection is not available (web part of JEM environment is not reachable) the inserted name won't be checked and maintained as JEM environment name.
+  * **Name**: is optional attribute which is the name of JEM environment. If set, it will check with the real name of JEM environment. If it doesn't match, a message error will be showed. If the connection is not available (web part of JEM environment is not reachable) the inserted name won't be checked and maintained as JEM environment name.
   * **Userid**: is optional attribute which represents the userid to connect to JEM.
   * **Password**: is optional attribute which represents the password of userid to connect to JEM.
   * **Default**: is optional attribute which, is checked, defines the coordinate as default. This will do that when you ask to open JEM view, automatically it will try to connect to _default_ JEM enviroment.
@@ -99,7 +99,7 @@ When connected, you can search your jobs, using the filters (the same used for w
 
 ![http://www.pepstock.org/wiki/eclipse-plugin/JEM-Plugin-Jobs-Search.png](http://www.pepstock.org/wiki/eclipse-plugin/JEM-Plugin-Jobs-Search.png)
 
-In the example, teh search use _name_ and _returnCode_ filters on Output queue.
+In the example, the search use _name_ and _returnCode_ filters on Output queue.
 
 The total amount of jobs found are reported on bottom.
 

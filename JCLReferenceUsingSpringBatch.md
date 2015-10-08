@@ -546,7 +546,7 @@ public class MyBean {
 
 _`MainLauncherTasklet`_ is a [Spring Batch](http://static.springsource.org/spring-batch/) tasklet that is able to executes java main class (classes with method `public static void main(String[] args)`).
 
-The tasklet is able to use a custom classloader, separated from the system one. To be compliant with JEM and use datasources or datasets, add at the end of your classpath teh system property ` ${java.class.path} `.
+The tasklet is able to use a custom classloader, separated from the system one. To be compliant with JEM and use datasources or datasets, add at the end of your classpath the system property ` ${java.class.path} `.
 
 _`MainLauncherTasklet`_ accepts the following attribute:
 
@@ -800,7 +800,7 @@ With the extensible XML authoring, a new XML tag has been created and you can us
 The main launcher tasklet usually use datadescriptions (and then datasets), locks and datasources.
 The nested elements are:
 
-  * **arguments** which are teh list of arguments topass to the `main` method as array
+  * **arguments** which are the list of arguments topass to the `main` method as array
   * **classPath** which contains all path element with the all jars or folder to load to run the JAVA main classes.
 
 With the extensible XML authoring, new XML tags have been created for all the entities. These tags must be nested inside of `main-launcher` tag, as following:
@@ -886,7 +886,7 @@ To activate it, you should change the jem_env.xml configuration file, where the 
 </factories>
 ```
 
-The SpringBatch JCL factory needs to have specific properties set to define teh data source to use for restartibility:
+The SpringBatch JCL factory needs to have specific properties set to define the data source to use for restartibility:
 
    * **jem.jdbc.url**: the JDBC url of datasource
    * **jem.jdbc.driver**: the java JDBC driver of datasource. Put all jars of /lib/ext of JEM
@@ -909,7 +909,7 @@ The data structures will be created automatically, if missing.
  
 ### JemTransactionManager ###
 
-JemTransactionManager is a custom PlatfromTransactionmanager of SpringBatch, which will use the information provided to configure teh JCL factory to create the datasource.
+JemTransactionManager is a custom PlatfromTransactionmanager of SpringBatch, which will use the information provided to configure the JCL factory to create the datasource.
 This transaction manager doesn't need aby additional parameters to be configured.
 It could be added on SpringBatch JCL as a specific transaction manager (not the main one, with the ID "transactionManager"), if you need more than one transaction managers.
 
@@ -940,7 +940,7 @@ This bean doesn't need aby additional parameters to be configured.
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobExplorer" id="jobExplorer"> </beans:bean>
 ```
 
-Putting all together, here is an example how to write your SpringBatch JCL leveraging on teh restartability of JEM:
+Putting all together, here is an example how to write your SpringBatch JCL leveraging on the restartability of JEM:
 
 ```
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemTransactionManager" id="jemtransactionManager"/>
@@ -961,8 +961,8 @@ Putting all together, here is an example how to write your SpringBatch JCL lever
 ## How to force the restart ##
 
 JEM uses the [command line job executor](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/launch/support/CommandLineJobRunner.html) of SpringBatch to execute jobs.
-To restart a job in JEM, you should submit again teh job with the parameter *-restart*.
-To do that you must specify teh restart option on the JemBean of your SpringBatch, as following:
+To restart a job in JEM, you should submit again the job with the parameter *-restart*.
+To do that you must specify the restart option on the JemBean of your SpringBatch, as following:
 
 ```
 <beans:bean class="org.pepstock.jem.springbatch.JemBean" id="jem.bean">
@@ -972,7 +972,7 @@ To do that you must specify teh restart option on the JemBean of your SpringBatc
 </beans:bean>
 ```
 
-To restart a SpringBatch, you need teh execution ID to be restarted. You can find this number on the job output log of previous execution, as following:
+To restart a SpringBatch, you need the execution ID to be restarted. You can find this number on the job output log of previous execution, as following:
 
 ```
 date time INFO   [main] JEMS0022 Job "NAME" is using "job" locking scope.

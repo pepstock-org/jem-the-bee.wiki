@@ -74,7 +74,7 @@ Allows to logoff from JEM and removing the authenticated user from the current H
 
 ###Body format
 
-This section described teh JSON format of the BODY parameters to use in the requests and the BODY responses.
+This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
 ######Account 
 
@@ -89,7 +89,7 @@ To login into JEM, you need to provide the userid and password, using the follow
 
 ######User Info
 
-JEM provides some information about a user logged into JEM, using teh following format:
+JEM provides some information about a user logged into JEM, using the following format:
 
 ```
 {

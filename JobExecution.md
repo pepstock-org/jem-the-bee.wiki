@@ -19,7 +19,7 @@ Here is the table of JEM return codes:
 |:----------------|:----------------|
 |O |Execution successful|
 |1 |Execution ended with errors: an exception occurred|
-|12|When a node is crashed and a job was executing. The coordinator move the job in output queue setting return code to 12. Check teh execution of job and possible inconsistent data|
+|12|When a node is crashed and a job was executing. The coordinator move the job in output queue setting return code to 12. Check the execution of job and possible inconsistent data|
 |16|When an exception occurs during the job creation by JCLFactory, usually for some mistakes inside the JCL (syntax error during the validation phase)|
 |222|Job execution has been cancelled by operator|
 

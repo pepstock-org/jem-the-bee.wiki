@@ -312,7 +312,7 @@ securityManager.cacheManager = $cacheManager
 
 This example is the configuration OOTB of [Apache Shiro](http://shiro.apache.org/), the file is **jem-node-shiro.ini**.
 
-In the `.users` properties, you're defining the list of possible users who can login in the web application. It's mandatory to have `grantor` because for the first installation phase, `NullAuthenticatorRealm` defines that user as first user. After `grantor` connected, defined at least one administrator and logged off, teh user is automatically removed from grantor role.
+In the `.users` properties, you're defining the list of possible users who can login in the web application. It's mandatory to have `grantor` because for the first installation phase, `NullAuthenticatorRealm` defines that user as first user. After `grantor` connected, defined at least one administrator and logged off, the user is automatically removed from grantor role.
 
 Nonetheless JEM provides a helpful LDAP authentication (extending the Apache Shiro one) and internal authorization engine. The file is **jem-node-ldap-shiro.ini**.
 

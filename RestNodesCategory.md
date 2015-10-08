@@ -325,7 +325,7 @@ You can apply a new affinity policy to JEM node.
 
 ###Body format
 
-This section described teh JSON format of the BODY parameters to use in the requests and the BODY responses.
+This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
 ######Nodes
 
@@ -388,7 +388,7 @@ A set of attributes that you can change and described by the following JSON form
 
 ######Result of affinity check
 
-A set of attributes that node will use if you apply teh affinity policy file and described by the following JSON format:
+A set of attributes that node will use if you apply the affinity policy file and described by the following JSON format:
 
 ```
 {

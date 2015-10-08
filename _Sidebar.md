@@ -5,9 +5,6 @@
     * [Overview](Overview)
     * [License](License)
     * [FAQ](FAQ)
-  * Sandbox
-    * [SandBox StandAlone](SandBoxStandAlone)
-    * [SandBox GlusterFs Integration](GlusterFSIintegration)
   * Installation
     * [Requirements & Supported platforms](SystemRequirementsSupportedPlatforms)
     * [Installation Guide](Installation)

@@ -320,7 +320,7 @@ public class Test{
 
 JEM provides an annotation, **`@ToBeExecuted`** that you could put in your code to specify which method of your class must be executed.
 This annotation allows you do not specify the method name in your JCL (ONLY class name).
-Pay attention that you you speficy the method name in the JCL, teh annotation in your code will be ignored.
+Pay attention that you you speficy the method name in the JCL, the annotation in your code will be ignored.
 Furthermore, if you put more than one `@ToBeExecuted` annotation in your code, JEM will take the first one.
 
 Be aware that the method must be signed as described on the [previous section](JBossJBPM_as_JCL#Calling_a_method).

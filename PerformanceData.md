@@ -34,7 +34,7 @@ Let's have a look about the data:
 | jem\_submit\_js | NodeJS | **343** ms | **~19** MB |
 
 where
-  * time is the average time spent to put teh job into JEM queue in milliseconds
+  * time is the average time spent to put the job into JEM queue in milliseconds
   * memory is the average of [resident set size](http://en.wikipedia.org/wiki/Resident_set_size) used by the submit process
 
 # Executing a job (2,3,4) #

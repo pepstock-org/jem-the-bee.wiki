@@ -1,5 +1,3 @@
-
-
 # Spring Batch as JCL #
 
 Many applications within the enterprise domain require bulk processing to perform business operations in mission critical environments. These business operations include automated, complex processing of large volumes of information that is most efficiently processed without user interaction. These operations typically include time based events (for instance month-end calculations, notices or correspondence), periodic application of complex business rules processed repetitively across very large data sets (or instance insurance benefit determination or rate adjustments), or the integration of information that is received from internal and external systems
@@ -13,9 +11,9 @@ that typically requires formatting, validation and processing in a transactional
 
 # Installation of JEM-SpringBatch module #
 
-[Spring Batch](http://static.springsource.org/spring-batch/) intergation in JEM is provided out of the box inside of JEM distribution and installation file.
+[Spring Batch](http://static.springsource.org/spring-batch/) integration in JEM is provided out of the box inside of JEM distribution and installation file.
 
-See [here](ConfiguringJEMCluster#jem-env.xml) how [Spring Batch](http://static.springsource.org/spring-batch/) is configured.
+See [here](ConfiguringJEMCluster#jem-envxml) how [Spring Batch](http://static.springsource.org/spring-batch/) is configured.
 
 # Properties definition #
 
@@ -50,7 +48,7 @@ occurs.
 
 A example usage of `org.pepstock.jem.springbatch.JemBean` is following:
 
-```
+```xml
 <beans:bean id="jem.bean" class="org.pepstock.jem.springbatch.JemBean">
    <beans:property name="jobName" value="JOB1"/>
    <beans:property name="environment" value="ENV1"/>
@@ -70,31 +68,14 @@ A example usage of `org.pepstock.jem.springbatch.JemBean` is following:
 </beans:bean>
 ```
 
-To work correctly inside JEM (it works anyway but without some JEM job management features), it's mandatory to inherit your job element to `jem.baseJob` job one and the steps to `jem.baseStep`, both defined as abstract.
+To work correctly inside JEM (it works anyway but without some JEM job management features), it's mandatory to have the JemBean defined inside of SprngBatch JCL.
+This is mandatory because this bean will perform all necessary customazation to integrate SpringBatch and JEM. 
 
-This is mandatory because it's mandatory to add `org.pepstock.jem.springbatch.StepListener` to listen job and steps start and end, so JEM is aware about the status of executed job. If the listener is not defined, the job is executed anyway but without all details about steps execution. The id `jem.listener` is
-suggested, to avoid overriding with other step listener.
+The job name is extracted from JCL reading the id attribute of `<job>` element and MUST be equals to property of `org.pepstock.jem.springbatch.JemBean`, as following:
 
-```
-<job id="jem.baseJob" abstract="true">
-   <listeners>
-      <listener ref="jem.listener"></listener>
-   </listeners>
-</job>
-<step id="jem.baseStep" abstract="true">
-   <tasklet>
-      <listeners>
-         <listener ref="jem.listener"></listener>
-      </listeners>
-   </tasklet>
-</step>
-```
-
-The job name is extracted from JCL reading the id attribute of `<job>` element and must be equals to property of `org.pepstock.jem.springbatch.JemBean`, as following:
-
-```
-<job id="JOB1" parent="jem.baseJob">
-   <step id="step0" parent="jem.baseStep">
+```xml
+<job id="JOB1">
+   <step id="step0">
       <tasklet ref="test"></tasklet>
    </step>
 </job>
@@ -104,7 +85,7 @@ The job name is extracted from JCL reading the id attribute of `<job>` element a
 
 Data descriptions and datasets are implemented by specific beans. Because of all in [Spring](http://www.springsource.org/) is a bean, data descriptions could be defined using `org.pepstock.jem.springbatch.tasks.DataDescription` bean as following:
 
-```
+```xml
 <beans:bean id="id-data-description" class="org.pepstock.jem.springbatch.tasks.DataDescription">
    <beans:property name="name" value="name-data-description"/>
    <beans:property name="sysout" value="true/false"/>
@@ -125,7 +106,7 @@ The disposition property is optional and must be a valid value, one of the follo
 
 Datasets are children of a data description definition and identifies a file or data necessary for business logic. Datasets could be defined as following:
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.DataSet">
    <beans:property name="name" value="file-name"/>
    <beans:property name="datasource" value="datasource-name"/>
@@ -152,7 +133,7 @@ The `reference` dataset is not implemented in [Spring Batch](http://static.sprin
 
 Data sources are implemented by specific tags. They could be defined as following:
 
-```
+```xml
 <!-- DB datasource reference -->
 <beans:bean id="my-db" class="org.pepstock.jem.springbatch.tasks.DataSource">
    <beans:property name="name" value="my-db"></beans:property>
@@ -175,15 +156,9 @@ Data sources are implemented by specific tags. They could be defined as followin
 
 The `id` attribute of bean is used only by [Spring Batch](http://static.springsource.org/spring-batch/) but necessary to relate data sources to tasks and or beans.
 
-Data source needs a mandatory `name` attribute. This name is used inside the business logic to access to data source (for every kind of data source, as jdbc or ftp) by JNDI so this name must be unique in the task definition.
-
-Data source needs a mandatory `resource` attribute. This name is used to locate the common-resource, defined previously in JEM. If resource is not defined, an
-exception occurs.
+Data source could have `name` attribute. This name is used inside the business logic to access to data source (for every kind of data source, as jdbc or ftp) by JNDI so this name must be unique in the task definition. If missing, the name of data source, to use inside of business logic or in dataset definition, is the same of resource name, defined in JEM.
+Data source needs a mandatory `resource` attribute. This name is used to locate the common-resource, defined previously in JEM. If resource is not defined, an exception occurs.
 Data source element can contain one or more `property` element to override at runtime the value of some properties defined to create a data source. The property element needs a mandatory `name` attribute. An exception could occur if you try to override a property created in JEM with `override="true"` typically used for password, user-id or URL.
-
-_(from version 2.1)_
-
-`name` attribute is not longer mandatory. If missing, the name of data source, to use inside of business logic or in dataset defintion, is the same of resource name, defined in JEM.
 
 ## Jdbc-Template of Spring ##
 
@@ -191,7 +166,7 @@ For datasources of **jdbc** type, it is possibile to use the datasource directly
 
 Here is an example:
 
-```
+```xml
 <!-- JdbcTemplate Definition -->
 <beans:bean class="org.springframework.jdbc.core.JdbcTemplate" id="jdbcTemplate">  
     <beans:property name="dataSource" ref="jem-db" />  
@@ -208,7 +183,7 @@ Here is an example:
 
 Locks are implemented by specific tags. They could be defined as following:
 
-```
+```xml
 <beans:bean id="id-lock" class="org.pepstock.jem.springbatch.tasks.Lock">
    <beans:property name="name" value="unique-name-for-env" />
 </beans:bean>
@@ -219,12 +194,11 @@ Lock needs a mandatory `name` attribute. This name is used to create a lock insi
 
 # Tasklets #
 
-The tasklet is a simple interface that has one method, execute , which will be a called repeatedly by the `TaskletStep` until it either returns `RepeatStatus.FINISHED` or throws an exception to signal a failure. Each call to the `Tasklet` is wrapped in a transaction. Tasklet
-implementers might call a stored procedure, a script, or a simple SQL update statement.
+The tasklet is a simple interface that has one method, execute , which will be a called repeatedly by the `TaskletStep` until it either returns `RepeatStatus.FINISHED` or throws an exception to signal a failure. Each call to the `Tasklet` is wrapped in a transaction. Tasklet implementers might call a stored procedure, a script, or a simple SQL update statement.
 
 JEM prepared a own tasklet implementation, `org.pepstock.jem.springbatch.tasks.JemTasklet` which implements the execute method in final way and it calls another method that the developer must implement. The method looks like as following:
 
-```
+```java
 /**
 * Is abstract method to implement with business logic, where it's possible
 * to access to resources by JNDI.
@@ -239,7 +213,7 @@ public abstract RepeatStatus run(StepContribution stepContribution, ChunkContext
 
 A sample how to define a onw tasklet with data descriptions is following:
 
-```
+```xml
 <beans:bean id="my-tasklet" class="org.pepstock.test.springbatch.MyTaskLet">
    <beans:property name="dataDescriptionList">
       <beans:list>
@@ -251,7 +225,7 @@ A sample how to define a onw tasklet with data descriptions is following:
 
 Here is java code of tasklet sample:
 
-```
+```java
 public RepeatStatus run(StepContribution stepContribution, ChunkContext chuckContext) throws Exception {
    Hashtable<String, String> env = new Hashtable<String, String>();
    env.put(Context.INITIAL_CONTEXT_FACTORY, "org.pepstock.jem.node.tasks.jndi.JemContextFactory");
@@ -291,7 +265,7 @@ Data sources and locks concepts are not available with chuck approach.
 
 A sample how to use chunk with data description is following:
 
-```
+```xml
 <!-- Item reader and item writer definition -->
 <beans:bean id="delegateItemReader" class="org.pepstock.jem.springbatch.items.SimpleFileItemReader">
 </beans:bean>
@@ -316,9 +290,9 @@ A sample how to use chunk with data description is following:
 
 A sample how to use configure chuck in the step element is following:
 
-```
-<job id="JOB1" parent="jem.baseJob">
-   <step id="step0" parent="jem.baseStep">
+```xml
+<job id="JOB1">
+   <step id="step0">
       <tasklet>
          <chunk reader="itemReader" writer="itemWriter"></chunk>
       </tasklet>
@@ -344,7 +318,7 @@ _`NullTasklet`_ is a [Spring Batch](http://static.springsource.org/spring-batch/
 
 Here is a sample:
 
-```
+```xml
 <!--
 Tasklet Defintion
 -->
@@ -352,8 +326,8 @@ Tasklet Defintion
 <!--
 null: does nothing
 -->
-<job id="NULL" parent="jem.baseJob">
-   <step id="nothing" parent="jem.baseStep">
+<job id="NULL">
+   <step id="nothing">
       <tasklet ref="null"></tasklet>
    </step>
 </job>
@@ -365,7 +339,7 @@ _`WaitTasklet`_ is a [Spring Batch](http://static.springsource.org/spring-batch/
 
 Here is a sample:
 
-```
+```xml
 <!--
 Tasklet Defintion
 -->
@@ -375,8 +349,8 @@ Tasklet Defintion
 <!--
 wait: wait for 60 seconds
 -->
-<job id="WAIT" parent="jem.baseJob">
-   <step id="waiting" parent="jem.baseStep">
+<job id="WAIT">
+   <step id="waiting">
       <tasklet ref="wait"></tasklet>
    </step>
 </job>
@@ -388,7 +362,7 @@ _`CopyTasklet`_ is a [Spring Batch](http://static.springsource.org/spring-batch/
 
 Here is a sample:
 
-```
+```xml
 <!--
 Tasklet Defintion
 -->
@@ -440,8 +414,8 @@ OUTPUT file
 <!--
 copy: copy a GDG generation 0 in a new one
 -->
-<job id="ICEGENER" parent="jem.baseJob">
-   <step id="copy" parent="jem.baseStep" next="step2">
+<job id="ICEGENER">
+   <step id="copy" next="step2">
       <tasklet ref="icegener"></tasklet>
    </step>
 </job>
@@ -475,8 +449,7 @@ If the Stepcontribution and ChunkContext are necessary, you can also use 2 speci
 
 Here is a sample of application context of SpringBatch how to configure the execution of a bean:
 
-```
-
+```xml
 <beans:bean id="run1" class="org.pepstock.jem.junit.test.springbatch.java.RestRunnable"/>
 
 <beans:bean id="step1" class="org.pepstock.jem.springbatch.tasks.utilities.LauncherTasklet">
@@ -499,7 +472,7 @@ Here are some samples how to write a bean to executable inside of launcher:
 
 **RUNNABLE**
 
-```
+```java
 public class MyRunnable implements Runnable {
 	
 	@AssignStepContribution
@@ -516,7 +489,7 @@ public class MyRunnable implements Runnable {
 
 **BEAN with annotations**
 
-```
+```java
 public class MyBean {
 	
 	@AssignStepContribution
@@ -533,7 +506,7 @@ public class MyBean {
 
 **BEAN without annotations, but specific method**
 
-```
+```java
 public class MyBean {
 	
 	@ToBeExecuted
@@ -561,7 +534,7 @@ If you don't use the classpath, you can use inside of your code the annotations 
 
 Here is a sample how to configure the tasklet, with a specific classPath:
 
-```
+```xml
 <beans:bean id="null" class="org.pepstock.jem.springbatch.tasks.utilities.MainLauncherTasklet">
 	<beans:property name="className" value="org.pepstock.jem.junit.test.springbatch.java.DataSourceConnMain" />
 	<beans:property name="arguments">
@@ -592,18 +565,17 @@ Here is a sample how to configure the tasklet, with a specific classPath:
 
 ```
 
-Remember that you can use the classPath attribute of JemBean (see [here](JCLReferenceUsingSpringBatch#Properties_definition) more details);
+Remember that you can use the classPath attribute of JemBean (see [here](JCLReferenceUsingSpringBatch#properties-definition) more details);
 
 
 # Extensible XML authoring by JEM #
-_(from version 2.1)_
 
 Since version 2.0, Spring has featured a mechanism for schema-based extensions to the basic Spring XML format for defining and configuring beans.
 
 JEM uses this feature of Spring adding XML elements to define own entities, like data description, data sets, tasklets.
 To activate this feature, you must add JEM name space, as following:
 
-```
+```xml
 <beans:beans ....
         xmlns:jem="http://www.pepstock.org/schema/jem" 
         ...
@@ -633,7 +605,7 @@ To use [Spring Batch](http://static.springsource.org/spring-batch/) inside JEM, 
 
 With the extensible XML authoring, a new XML tag has been created and you can use as following:
 
-```
+```xml
   <jem:configuration jobName="ICEGENER-2" environment="TEST-Env" />
 ```
 
@@ -648,7 +620,7 @@ JEM prepared a own tasklet implementation, `org.pepstock.jem.springbatch.tasks.J
 
 With the extensible XML authoring, a new XML tag has been created and you can use as following:
 
-```
+```xml
 <!-- Tasklet Defintion -->
 <jem:tasklet id="icegener"
                 class="org.pepstock.jem.springbatch.tasks.utilities.CopyTasklet">
@@ -661,7 +633,7 @@ Tasklets usually use datadescriptions (and then datasets), locks and datasources
 
 With the extensible XML authoring, new XML tags have been created for all the entities. These tags must be nested inside of `tasklet` tag, as following:
 
-```
+```xml
 <!-- Tasklet Defintion -->
 <jem:tasklet id="icegener"
                 class="org.pepstock.jem.springbatch.tasks.utilities.CopyTasklet">
@@ -715,7 +687,7 @@ JEM prepared a own items implementation, `org.pepstock.jem.springbatch.item.Data
 
 With the extensible XML authoring, a new XML tag has been created and you can use as following:
 
-```
+```xml
 <jem:itemReader id="reader"	delegate="org.pepstock.jem.springbatch.items.SimpleFileItemReader">
 	...
 </jem:itemReader>
@@ -729,7 +701,7 @@ Items reader and writer usually use datadescriptions (and then datasets), locks 
 
 With the extensible XML authoring, new XML tags have been created for all the entities. These tags must be nested inside of `itemReader` or `itemWriter` tag, as following:
 
-```
+```xml
 <jem:itemReader id="reader"
 	delegate="org.pepstock.jem.springbatch.items.SimpleFileItemReader">
 	<jem:dataDescription name="INPUT" disposition="SHR">
@@ -757,7 +729,7 @@ JEM prepared a launcher tasklet implementation, `org.pepstock.jem.springbatch.ta
 
 With the extensible XML authoring, a new XML tag has been created and you can use as following:
 
-```
+```xml
 <jem:launcher id="step1" object="bean_reference">
 ...
 </jem:launcher>
@@ -767,7 +739,7 @@ The launcher tasklet usually use datadescriptions (and then datasets), locks and
 
 With the extensible XML authoring, new XML tags have been created for all the entities. These tags must be nested inside of `launcher` tag, as following:
 
-```
+```xml
 <beans:bean id="run1" class="org.pepstock.jem.junit.test.springbatch.java.RestRunnable"/>
 
 <jem:launcher id="step1" object="run1">
@@ -781,7 +753,7 @@ JEM prepared a launcher tasklet implementation, `org.pepstock.jem.springbatch.ta
 
 With the extensible XML authoring, a new XML tag has been created and you can use as following:
 
-```
+```xml
 <jem:main-launcher id="null" className="my.MainClass">
   ...
   <jem:arguments>
@@ -805,7 +777,7 @@ The nested elements are:
 
 With the extensible XML authoring, new XML tags have been created for all the entities. These tags must be nested inside of `main-launcher` tag, as following:
 
-```
+```xml
 <jem:main-launcher id="null" className="my.MainClass">
    <jem:dataSource name="JUNIT-REST-RESOURCE" resource="JUNIT-REST-RESOURCE"/>
    <jem:arguments>
@@ -823,7 +795,7 @@ With the extensible XML authoring, new XML tags have been created for all the en
 Spring provides a [property place holder configurer](http://docs.spring.io/spring/docs/3.1.4.RELEASE/javadoc-api/org/springframework/beans/factory/config/PropertyPlaceholderConfigurer.html), `org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`, that resolves ${...} placeholders against local properties and/or system properties and environment variables.
 
 Here is an example:
-
+xml
 ```
 <beans:bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
     <beans:property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE"/>
@@ -841,7 +813,7 @@ For this reason, JEM provides an own property place holder, `org.pepstock.jem.sp
 
 Here is an example how to use it inside of Spring application context (JEM JCL):
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.PropertyPlaceholder">
     <beans:property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE"/>
     <beans:property name="ignoreUnresolvablePlaceholders" value="true"/>
@@ -870,7 +842,7 @@ JEM provides 3 specific implementations of the previous beans to use the OOTB re
 This features is not activated on the standard JEM configuration.
 To activate it, you should change the jem_env.xml configuration file, where the SpringBatch JCL factory is defined, as following:  
 
-```
+```xml
 <factories>
 	...
 	<factory className="org.pepstock.jem.springbatch.SpringBatchFactory">
@@ -915,7 +887,7 @@ It could be added on SpringBatch JCL as a specific transaction manager (not the 
 
 Here is how to configure in your JCL:
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemTransactionManager" id="jemtransactionManager"/>
 ```
 
@@ -926,7 +898,7 @@ It is able to receive a transaction manager as parameter but this transaction ma
 
 Here is how to configure in your JCL:
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobRepository" id="jobRepository">
     <beans:property ref="jemtransactionManager" name="transactionManager"/>
 </beans:bean>
@@ -936,13 +908,13 @@ Here is how to configure in your JCL:
 JemJobExplorer is a bean which extends a standard JobExplorerFactoryBean.
 This bean doesn't need aby additional parameters to be configured.
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemJobExplorer" id="jobExplorer"> </beans:bean>
 ```
 
 Putting all together, here is an example how to write your SpringBatch JCL leveraging on the restartability of JEM:
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.tasks.JemTransactionManager" id="jemtransactionManager"/>
 
 <beans:bean class="org.springframework.batch.support.transaction.ResourcelessTransactionManager" id="transactionManager"/>
@@ -964,7 +936,7 @@ JEM uses the [command line job executor](http://docs.spring.io/spring-batch/apid
 To restart a job in JEM, you should submit again the job with the parameter *-restart*.
 To do that you must specify the restart option on the JemBean of your SpringBatch, as following:
 
-```
+```xml
 <beans:bean class="org.pepstock.jem.springbatch.JemBean" id="jem.bean">
 	<beans:property name="jobName" value="NAME"/>
 	<beans:property name="environment" value="TEST-Env"/>

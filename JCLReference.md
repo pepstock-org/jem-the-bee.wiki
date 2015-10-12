@@ -1,5 +1,3 @@
-
-
 # What's JCL? #
 
 Job Control Language (JCL) is a scripting language to instruct the system on how to run a batch job. The modern JCL are XML slang, as ANT or SpringBatch that we'll analyze on next chapters.

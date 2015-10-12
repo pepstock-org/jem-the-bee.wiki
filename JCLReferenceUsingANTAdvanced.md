@@ -1,5 +1,3 @@
-
-
 # ANT advanced utilities #
 
 JEM provides a set of utilities to manage internal entities using a batch, with a great benefit to perform many statements and then handle massive changes with a unique step.
@@ -53,7 +51,7 @@ DEFINE GDG  [gdg-ddname]          ;
 
 A complete sample is following:
 
-```
+```xml
 <project name="CREATEGDG" default="step1" basedir=".">
    <description>
    CREATEGDG
@@ -103,7 +101,7 @@ The `REBUILD` command will align the data deciding what master data source to us
 
 A complete sample is following:
 
-```
+```xml
 <project name="REBUILDGDG" default="step1" basedir=".">
    <description>
    REBUILDGDG
@@ -152,7 +150,7 @@ For example, using the number '2' it removes the oldest generations, leaving onl
 
 A complete sample is following:
 
-```
+```xml
 <project name="CLEANUPGDG" default="step1" basedir=".">
    <description>
       CLEANUPGDG
@@ -194,7 +192,7 @@ For example, using the generation `00002` it removes generation 00002, both from
 
 A complete sample is following:
 
-```
+```xml
 <project name="DELETEGDG" default="step1" basedir=".">
    <description>
       DELETEGDG
@@ -238,7 +236,7 @@ For example, using the generation `00002` and new file name `00002.V1` it rename
 
 A complete sample is following:
 
-```
+```xml
 <project name="GDG-RENAME" default="gdg-rename" basedir=".">
         <description>
                 RENAME GDGs
@@ -295,7 +293,7 @@ The task parses a list of commands (separated by semicolons `;`) found inside a 
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="NODES" default="step1" basedir=".">
    <description>
    NODES action
@@ -370,7 +368,7 @@ If you try to add or delete user to nonexistent role, an exception occurs.
 
 Here is the complete JCL sample:
 
-```
+```xml
 <project name="ROLES" default="step1" basedir=".">
    <property name="jem.job.name" value="ROLES"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -398,7 +396,7 @@ Here is the complete JCL sample:
 This utility is able to manage common resources which are used by data sources in JCL for java program.
 The common resources are defined and reported by a XML language as following:
 
-```
+```xml
 <resources>
    <resource name="FTPlocalhost" type="ftp">
       <property name="url" visible="true" override="false">
@@ -452,7 +450,7 @@ By default (if `FILE` command is missing), the common resources definition is re
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="RES" default="step1" basedir=".">
    <property name="jem.job.name" value="RES"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -492,7 +490,7 @@ By default (if `FILE` command is missing), the common resources definitions are 
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="RES" default="step1" basedir=".">
    <property name="jem.job.name" value="RES"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -543,7 +541,7 @@ REMOVE [resource-name] ;
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="RES" default="step1" basedir=".">
    <property name="jem.job.name" value="RES"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -576,7 +574,7 @@ By default (if `SOURCE` command is missing), the common resources definitions mu
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="RES" default="step1" basedir=".">
    <property name="jem.job.name" value="RES"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -666,9 +664,9 @@ Java object, read by utility, is `org.pepstock.jem.node.stats.Sample` and , usin
 
 | **Field** | **Type** | **Scope** | **Description** |
 |:----------|:---------|:----------|:----------------|
-|Key|String| `General` |Unique key of sample, built on timestamp. A sample is taken EVERY minute. Format is â€œyyyy-MM-dd HH:mm"|
-|Date|String| `General` | Date when sample has been created. Format is â€œyyyy-MM-dd".|
-|Time|String| `General` | Time when sample has been created. Format is â€œHH:mm".|
+|Key|String| `General` |Unique key of sample, built on timestamp. A sample is taken EVERY minute. Format is "yyyy-MM-dd HH:mm"|
+|Date|String| `General` | Date when sample has been created. Format is "yyyy-MM-dd".|
+|Time|String| `General` | Time when sample has been created. Format is "HH:mm".|
 |Environment|String| `General` |JEM environment where the node is in|
 |Member-Key|String| `Node` |Unique key for JEM node. This is a UUID representation.|
 |Member-Label|String| `Node` |Name of JEM node, composed by ipaddress and listening port.|
@@ -710,7 +708,7 @@ Java object, read by utility, is `org.pepstock.jem.node.stats.Sample` and , usin
 When the utility is able to read a sample object, it calls a class which must implement `org.pepstock.jem.node.stats.TransformAndLoader`.
 This interface is called when a statistics file is open and when it is close, when a sample is created correctly and when an error occurs reading a record to create a sample.
 
-```
+```java
 /**
 */
 public void fileStarted(File file) throws Exception;
@@ -737,7 +735,7 @@ The utility accepts 3 arguments, using the arg element:
 
 Here is a JCL sample:
 
-```
+```xml
 <project name="STATS" default="step1" basedir=".">
    <property name="jem.job.name" value="STATS"/>
    <property name="jem.job.environment" value="ENV-1"/>
@@ -773,7 +771,7 @@ JEM doesn't have any goal to maintain and do this kind of work, so an external i
 When the utility is able to have the jobs collection, it calls a class which must implement `org.pepstock.jem.node.archive.JobOutputArchive`.
 This interface is called when for every job object, extracted from output queue.
 
-```
+```java
 public interface JobOutputArchive {
 	
 	/**
@@ -826,7 +824,7 @@ Here is the list of field that you can use to filter:
 
 Here is JCL example:
 
-```
+```xml
 <project name="JobOutputArchive" default="step1" basedir=".">
     <description>
         Clean up JOB
@@ -863,7 +861,7 @@ Here is JCL example:
 
 A job life cycle listener can listen the change status of a job. The `org.pepstock.jem.listeners.JobOutputArchiveListener` implements the method when the job is ended. It must be configured in JEM XML configuration node file, as following:
 
-```
+```xml
     <listeners>
         <listener className="org.pepstock.jem.listeners.JobOutputArchiveListener">
             <properties>

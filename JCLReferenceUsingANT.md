@@ -1,5 +1,3 @@
-
-
 # Apache ANT as JCL #
 
 [Apache Ant](http://ant.apache.org/) is a Java library and command-line tool whose mission is to drive processes described in build files as targets and extension points dependent upon each other. The main known usage of [Apache Ant](http://ant.apache.org/) is the build of Java applications. [Apache Ant](http://ant.apache.org/) supplies a number of built-in tasks allowing to compile, assemble, test and run Java applications. [Apache Ant](http://ant.apache.org/) can also be used effectively to build non Java applications, for instance C or C++ applications. More generally, Ant can be used to pilot any type of process which can be described in terms of targets and tasks.
@@ -11,15 +9,15 @@ JEM uses [Apache Ant](http://ant.apache.org/) as main job control language, deve
 
 # Installation of JEM-ANT module #
 
-[Apache Ant](http://ant.apache.org/) intergation in JEM is provided out of the box inside of JEM distribution and installation file.
+[Apache Ant](http://ant.apache.org/) integration in JEM is provided out of the box inside of JEM distribution and installation file.
 
-See [here](ConfiguringJEMCluster#jem-env.xml) how [Apache Ant](http://ant.apache.org/) is configured.
+See [here](ConfiguringJEMCluster#jem-envxml) how [Apache Ant](http://ant.apache.org/) is configured.
 
 ## Apache Ant Factory, additional configuration ##
 
-The Ant factory, before the job execution, goes through a pre-process phase to validate the content of the Jcl. This phase, is customizable by the user adding a custom validator that uses xslt.
+The Ant factory, before the job execution, goes through a pre-process phase to validate the content of the JCL. This phase, is customizable by the user adding a custom validator that uses XSLT.
 To activate the validator add a property to the factory.
-```
+```xml
     <factories>
         <factory className="org.pepstock.jem.ant.AntFactory">
             <!-- if needed you can set property here and call them on JCL as ${property.name} -->
@@ -31,8 +29,8 @@ To activate the validator add a property to the factory.
     </factories>
 ```
 
-This is an example of a xslt validator document:
-```
+This is an example of a XSLT validator document:
+```xml
 <xsl:stylesheet version="2.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
@@ -58,20 +56,20 @@ This is an example of a xslt validator document:
 </xsl:stylesheet>
 ```
 
-To enable xslt to raise exception, you must declare the following namespace and the extension prefixes:
+To enable XSLT to raise exception, you must declare the following namespace and the extension prefixes:
 ```
 xmlns:exception="org.pepstock.jem.ant.validator.transformer.ValidationExceptionThrower"
 extension-element-prefixes="exception"
 ```
 
-To enable xslt to reporting the text coordinates, you must declare the following namespace:
+To enable XSLT to reporting the text coordinates, you must declare the following namespace:
 ```
 xmlns:info="xalan://org.apache.xalan.lib.NodeInfo"
 ```
 
-In the xslt you may reference all the jem properties as xsl param. This may be usefull to implement some logic.
+In the XSLT you may reference all JEM properties as XSL parameter. This may be useful to implement some logic.
 
-Finally, to analayze your Jcl, you may use xpath and, if there are some inconsistencies, rise an exception:
+Finally, to analyze your JCL, you may use XPath and, if there are some inconsistencies, rise an exception:
 ```
 <xsl:value-of select="exception:throwValidateException('my custom description', info:lineNumber( ), info:columnNumber( ))" />
 ```
@@ -97,7 +95,7 @@ To use [Apache Ant](http://ant.apache.org/) inside JEM, ANT XML JCL file must co
 
 Here is the sample about the ANT properties definition:
 
-```
+```xml
 <property name="jem.job.name" value="JOB1"></property>
 <property name="jem.job.environment" value="ENV1"></property>
 <property name="jem.job.domain" value="domain"></property>
@@ -117,7 +115,7 @@ Here is the sample about the ANT properties definition:
 
 Data descriptions and datasets are implemented by specific tags. Data descriptions could be defined as following:
 
-```
+```xml
 <dataDescription name="name-of-data-description"
                  sysout="true/false"
                  disposition="NEW/MOD/OLD/SHR">
@@ -129,8 +127,8 @@ The `disposition` attribute is optional and must be a valid value, one of the fo
 
 Datasets are children of a data description definition and identifies a file or data necessary for business logic. Datasets could be defined as following:
 
-```
-<dataSet name="file-name" resource="datasurce-name">
+```xml
+<dataSet name="file-name" resource="datasource-name">
 .......
 </dataSet>
 ```
@@ -149,7 +147,7 @@ Datasets could have the `resource` attribute which could represent a relation wi
 
 Data sources are implemented by specific tags. They could be defined as following:
 
-```
+```xml
 <!-- DB datasource reference -->
 <dataSource name="my-db" resource="resource-db"></dataSource>
 <!-- FTP datasource reference -->
@@ -166,7 +164,7 @@ Data source element can contain one or more property element to override at run-
 
 Locks are implemented by specific tags. They could be defined as following:
 
-```
+```xml
 <lock name="lock-name"/>
 ```
 
@@ -180,13 +178,13 @@ JEM extends ANT providing some custom tasks that you could use to benefit of spe
 
 To defined all JEM ANT tasks in your ANT file, you can insert the taskdef related to the properties file with all tasks, as following:
 
-```
+```xml
  <taskdef resource="org/pepstock/jem/ant/tasks/JemAntTasks.properties"/>
 ```
 
 With this taskdef, you define the JEM tasks with the following names:
 
-```
+```properties
 step-java=org.pepstock.jem.ant.tasks.StepJava
 step-exec=org.pepstock.jem.ant.tasks.StepExec
 wrapper=org.pepstock.jem.ant.tasks.WrapperTask
@@ -201,14 +199,20 @@ bash=org.pepstock.jem.ant.tasks.utilities.scripts.BashScriptTask
 win-cmd=org.pepstock.jem.ant.tasks.utilities.scripts.WindowsScriptTask
 perl=org.pepstock.jem.ant.tasks.utilities.scripts.PerlScriptTask
 python=org.pepstock.jem.ant.tasks.utilities.scripts.PythonScriptTask
+ps=org.pepstock.jem.ant.tasks.utilities.scripts.PowerShellScriptTask
+resources=org.pepstock.jem.ant.tasks.utilities.CommonResourcesTask
+gdg=org.pepstock.jem.ant.tasks.utilities.GDGTask
+nodes=org.pepstock.jem.ant.tasks.utilities.NodesTask
+roles=org.pepstock.jem.ant.tasks.utilities.RolesTask
+stats=org.pepstock.jem.ant.tasks.utilities.StatsCollectTask
+archive=org.pepstock.jem.ant.tasks.utilities.JobOutputArchiveTask
 ```
-
 
 ## STEP-JAVA task ##
 
 `<step-java>` is a custom Ant task (extends [Java Task](http://ant.apache.org/manual/Tasks/java.html)) adding a set of data descriptions, data sources and locks functions. Using this way, the programmer is able to develop own job batch programs, avoiding strong references with physical files but logical ones, by JNDI context.
 
-```
+```xml
 <taskdef name="step-java" classname="org.pepstock.jem.ant.tasks.StepJava"/>
 ... ...
 <step-java classname="org.pepstock.test.Main">
@@ -220,7 +224,7 @@ Inside of `<step-java>` task you could add all data descriptions, data sources o
 
 Here is a JCL sample:
 
-```
+```xml
 <taskdef name="step-java" classname="org.pepstock.jem.ant.tasks.StepJava"/>
 
 <step-java classname="org.pepstock.test.Main">
@@ -233,7 +237,7 @@ Here is a JCL sample:
 
 and the java main program which can read and display the file content:
 
-```
+```java
 Hashtable<String, String> env = new Hashtable<String, String>();
 env.put(Context.INITIAL_CONTEXT_FACTORY, "org.pepstock.jem.node.tasks.jndi.JemContextFactory");
 
@@ -260,7 +264,7 @@ try {
 Here is the complete sample with many possible implementation (JCL and java main program):
 
 **JCL**
-```
+```xml
 <step-java classname="org.pepstock.test.Main">
     <classpath>
         <pathelement path="${java.class.path}"></pathelement>
@@ -314,7 +318,7 @@ Here is the complete sample with many possible implementation (JCL and java main
 ```
 
 **MAIN program**
-```
+```java
 Hashtable<String, String> env = new Hashtable<String, String>();
 env.put(Context.INITIAL_CONTEXT_FACTORY, "org.pepstock.jem.node.tasks.jndi.JemContextFactory");
 
@@ -377,7 +381,7 @@ As sample explains, to use the JNDI context, you should set as context factory a
 Here is a simple sample how to execute a COBOL program which can read a data description copying records to another data description:
 
 **JCL**
-```
+```xml
 <taskdef name="step-exec" classname="org.pepstock.jem.ant.tasks.StepExec"></taskdef>
 
 <step-exec executable="cmd" dir="CobolDirectory">
@@ -395,7 +399,7 @@ Here is a simple sample how to execute a COBOL program which can read a data des
 ```
 
 **COBOL main program**
-```
+```cobol
 IDENTIFICATION DIVISION.
 PROGRAM-ID. MYCOBOL.
 AUTHOR.
@@ -459,7 +463,7 @@ but logical ones, by _local ANT properties_. To reduce the risk to use propertie
 Here is a simple sample how to execute ANT task COPY to copy a file into antoher:
 
 **JCL**
-```
+```xml
 <taskdef name="wrapper" classname="org.pepstock.jem.ant.tasks.WrapperTask" />
 
 <target name="copyFile">
@@ -501,7 +505,7 @@ _`NullTask`_ is a ANT task that doesn't do anything, without any statement in it
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -520,7 +524,7 @@ _`WaitTask`_ is a ANT task that wait for some seconds before to end in return co
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -541,7 +545,7 @@ _`CopyTask`_ is a ANT task that copies one or more datasets into another one. Th
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -568,7 +572,7 @@ _`SortTask`_ is a ANT task that sorts the content of one or more datasets coping
 
 The utility can accept `class` parameter to indicate a `Comparator<String>` implementation to use to sort the data. If `class` misses, it uses the default comparator which can parse a list of order-by statements, found inside a data description called **COMMAND** (be careful because is case sensitive). The format is:
 
-```
+```xml
 ( start [, length] [, ASC|DESC] ),...
 ```
 
@@ -592,7 +596,7 @@ If **COMMAND** misses or there is any error parsing order-by statements, it uses
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -634,7 +638,7 @@ _`ShellScript`_ is a ANT task that is able to execute code in script language, p
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -656,7 +660,7 @@ _`Windows`_ is a ANT task that is able to execute Windows scripting code, put in
 
 Here is a sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -704,7 +708,7 @@ _`Procedure`_ is a ANT task that is related to a `Procedure Definition` (by `nam
 
 Here is a sample of Procedure Definition:
 
-```
+```xml
 <!--
 ANT task definition
 -->
@@ -751,7 +755,7 @@ Windows task
 
 Here is a sample of Procedure, which is related to previous sample:
 
-```
+```xml
 <!--
 ANT task definition
 -->

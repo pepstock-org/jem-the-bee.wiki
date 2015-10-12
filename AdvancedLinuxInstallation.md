@@ -11,8 +11,8 @@ Following are the command to use:
 ```
   * Create a jem user with home under /opt folder and assigne it to the jem group
 ```
-	# groupadd –f jem
-	# useradd –m –d /opt/jem –g jem jem
+	# groupadd -f jem
+	# useradd -m -d /opt/jem -g jem jem
 ```
   * Create the jemhome and add it to the environment variable
 ```
@@ -43,11 +43,11 @@ Following are the command to use:
 	unzip jem.zip
 ```
 ```
-	# chmod –R 770 jemhome
+	# chmod -R 770 jemhome
 ```
 ```
-	# chmod –R 777 jemhome/bin
-	# find jemhome –type d –exec chmod 775 {} \;
+	# chmod -R 777 jemhome/bin
+	# find jemhome -type d -exec chmod 775 {} \;
 ```
 > customize the /opt/jem/jemhome/config/create\_node.properties
 > install an environment:
@@ -55,11 +55,11 @@ Following are the command to use:
 	# cd /opt/jem/jemhome/bin
 ```
 ```
-	# jem_create_node.sh –properties ../config/create_nodes.properties
+	# jem_create_node.sh -properties ../config/create_nodes.properties
 ```
 > give only to the jem user the possibility to inspect environment:
 ```
-	# chmod –R 700 jemhome/[ENV_NAME]
+	# chmod -R 700 jemhome/[ENV_NAME]
 ```
 > now you should be able to start the jem node:
 ```
@@ -81,9 +81,9 @@ The following considarion are valid if you choose to esecute the JEM not as a ro
 ## Global File System (GFS) security ##
 If the GFS is rapresented by a NAS (and this could be most of the case), in which is possible to set up access security level, the most effective security configuration will be the following:
 ```
-    # chown –R jem:jem ${path_to_gfs}
-    # chmod –R 770 ${path_to_gfs}
-    # chmod –R 700 ${path_to_gfs_persistence}
+    # chown -R jem:jem ${path_to_gfs}
+    # chmod -R 770 ${path_to_gfs}
+    # chmod -R 700 ${path_to_gfs_persistence}
 ```
 > The persistence folder should be set to 700 because there you will find security information like keystores (environment and users certificates one).
 
@@ -105,7 +105,7 @@ On Unix-like systems, the JEM can be configured at the node level in order to us
 > In this way, for each user who should be able to submit a job, you need to edit the sudoers. Of course, you can enter groups or lists of users, in accordance with the level of security that you want to apply to the platform.
 > At the time of the job execution, the JEM node will execute the following command:
 ```
-    sudo –n –u ${user} –i ${command}
+    sudo -n -u ${user} -i ${command}
 ```
 > where ${command} is the start command of the job (ANT, SpringBatch, etc...)
 > In addition, it is also necessary that each user authorized to perform jobs on the node is also a member of the same group to which the jem user belong. This is because the job reads from (and writes to) GFS.

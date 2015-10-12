@@ -1,5 +1,3 @@
-
-
 # Business Process Model and Notation (BPMN) #
 
 
@@ -55,10 +53,10 @@ The JEM-jBPM module is not provided inside the JEM distribution. This is a speci
 To install and configure the module, have a look to the following statements:
 
   1. Download the JEM-jBPM module from [here](http://www.pepstock.org/download.htm) the distribution zip file. The module already contains all libraries of jBPM, version 6.1. Therefore no additional download are necessary.
-  1. Extract the zip file in folder (name as you like). PAY ATTENTION that jBPM must be visible and accessible to all JEM nodes and, to avoid to installl it on all nodes, we kindly suggest to extract the module on GFS of JEM, maybe on `libray` folder.
-  1. Configure JEM environment (inside of [jem-env.xml](ConfiguringJEMCluster#JCL_factories) configuration file) adding the following XML in `factories` element, assuming your extracted the module on JEM GFS library folder:
+  1. Extract the zip file in folder (name as you like). PAY ATTENTION that jBPM must be visible and accessible to all JEM nodes and, to avoid to install it on all nodes, we kindly suggest to extract the module on GFS of JEM, maybe on `library` folder.
+  1. Configure JEM environment (inside of [jem-env.xml](ConfiguringJEMCluster#jcl-factories) configuration file) adding the following XML in `factories` element, assuming your extracted the module on JEM GFS library folder:
 
-```
+```xml
    <factory className="org.pepstock.jem.jbpm.JBpmFactory">
       <properties></properties>
       <classpath>
@@ -88,7 +86,7 @@ To use BPMN2 inside JEM, BPMN2 XML JCL file must contain the mandatory and optio
 
 All these properties must be defined in BPMN2 `extensionElements` and jBPM `metaData` elements, as following:
 
-```
+```xml
 <!-- Metadata inside of PROCESS element-->
 <extensionElements>
 	<tns:metaData name="jem.job.name">
@@ -136,9 +134,9 @@ In the sample, `tns` is the name assigned to XML namespace for Drools, `metaData
 
 To use JEM features in BPMN2, it's mandatory to use a special task which implements the work item handler, BPMN2 extension provided by jBPM.
 The work item handler class is `org.pepstock.jem.jbpm.tasks.JemWorkItemHandler` and it is not necessary to define it because JEM provides that out-of-the-box.
-This handler is defined a fixed name, **Jem**, and this label must be used in the task defintion inside the BPMN2 file, as following:
+This handler is defined a fixed name, **Jem**, and this label must be used in the task definition inside the BPMN2 file, as following:
 
-```
+```xml
   <task id="_taskID" tns:taskName="Jem" name="task name">
 ```
 
@@ -149,7 +147,7 @@ The java class to execute is defined by a a input parameter, with the key `jem.w
 
 Here is the sample how to configure a JEM work item task with an custom class to execute:
 
-```
+```xml
 <task id="_2" tns:taskName="Jem" name="null">
    <ioSpecification id="InputOutputSpecification_1">
       <dataInput id="_2_className" name="jem.workItem.className" />
@@ -180,28 +178,21 @@ The class container must in the classpath, both in JEM classpath or in a specifi
 
 To execute own business logic you can implement a interface, `org.pepstock.jem.jbpm.tasks.JemWorkItem`, with a unique method which the entry point to the business logic.
 
-```
+```java
 /**
- * Is a standard interface that you should extend to use the JEM work item.<br>
- * The instance of this interface will be created by workitem and the <code>execute</code> mthod will be performed.
- *
- * @author Andrea "Stock" Stocchero
- * @version 2.2
+ * Is a standard interface that you should extend to use the JEM work item.
+ * The instance of this interface will be created by workitem and the 'execute' method will be performed.
  */
 public interface JemWorkItem {
        
         /**
          * This method is called by workitem, passing the parameters defined in BPMN file
-         * @param parameters parameters defined for this task in BPMN file
-         * @return return code
-         * @throws Exception if any error occurs
          */
         int execute(Map<String, Object> parameters) throws Exception;
-
 }
 ```
 
-The method has got as arguments a map of parameters defined in the task (key-value approch), defined in `ioSpecification/dataInput` elements of BPMN2. The mothod returns a return code about the result of execution.
+The method has got as arguments a map of parameters defined in the task (key-value approach), defined in `ioSpecification/dataInput` elements of BPMN2. The method returns a return code about the result of execution.
 If return code is not equals to 0, don't stop the workflow execution. The return code will create a output variable (usable in other tasks) with the key
 `jem.workItem.result`.
 If the custom class has a failure and wants to stop the workflow execution, it's enough to throw an exception.
@@ -214,7 +205,7 @@ in key=value format. The value is the string representation of parameters (`toSt
 
 Here is a sample:
 
-```
+```xml
 <task id="_2" tns:taskName="Jem" name="null">
    <ioSpecification id="InputOutputSpecification_1">
       <dataInput id="_2_className" name="jem.workItem.className" />
@@ -244,7 +235,7 @@ Here is a sample:
 
 Here is the java class:
 
-```
+```java
 package org.pepstock.jem;
 public class Test{
 	public static void main(String[] args){
@@ -260,9 +251,9 @@ public class Test{
 To execute own business logic you can create a java class with a method with one of the following signature:
 
   * `void method-name()`: this method doesn't receive any argument and doesn't return any return code. The return code is always 0.
-  * `void method-name(Map<String, Object> parameters)`: this method receives  map of parameters defined in the task (key-value approch), defined in `ioSpecification/dataInput` elements of BPMN2 and doesn't return any return code.
+  * `void method-name(Map<String, Object> parameters)`: this method receives  map of parameters defined in the task (key-value approach), defined in `ioSpecification/dataInput` elements of BPMN2 and doesn't return any return code.
   * `int method-name()`: this method doesn't receive any argument and returns a return code.
-  * `int method-name(Map<String, Object> parameters)`: this method receives  map of parameters defined in the task (key-value approch), defined in `ioSpecification/dataInput` elements of BPMN2 and return a return code.
+  * `int method-name(Map<String, Object> parameters)`: this method receives  map of parameters defined in the task (key-value approach), defined in `ioSpecification/dataInput` elements of BPMN2 and return a return code.
 
 If any failure will happen during the business logic and you want to stop the execution, an exception must be thrown.
 
@@ -270,7 +261,7 @@ It's mandatory to indicate which method JEM must call, adding the method to the 
 
 Here is a sample:
 
-```
+```xml
 <task id="_2" tns:taskName="Jem" name="null">
    <ioSpecification id="InputOutputSpecification_1">
       <dataInput id="_2_className" name="jem.workItem.className" />
@@ -300,7 +291,7 @@ Here is a sample:
 
 Here is the java class:
 
-```
+```java
 package org.pepstock.jem;
 public class Test{
 
@@ -327,7 +318,7 @@ Be aware that the method must be signed as described on the [previous section](J
 
 Here is a sample:
 
-```
+```xml
 <task id="_2" tns:taskName="Jem" name="null">
    <ioSpecification id="InputOutputSpecification_1">
       <dataInput id="_2_className" name="jem.workItem.className" />
@@ -357,13 +348,13 @@ Here is a sample:
 
 Here is the java class:
 
-```
+```java
 package org.pepstock.jem;
 public class Test{
 
 	private boolean error = false;
 
-        @ToBeExecuted
+    @ToBeExecuted
 	public int execute(Map<String, Object> args){
 		System.out.println(rags.get("my.parameter")); // will show "This is the VALUE"
 		if (error){
@@ -374,8 +365,6 @@ public class Test{
 }
 ```
 
-
-
 # Data descriptions and datasets #
 
 Data descriptions are implemented by specific data input (inside of IOSpecification element) for task of **Jem** type (means which will execute JemWorkItemHandler).
@@ -384,7 +373,7 @@ The name of data description, is mandatory, is the string after the prefix.
 
 Here is a sample:
 
-```
+```xml
 <ioSpecification id="InputOutputSpecification_2_1">
 	...
 	<dataInput id="_2_input" name="jem.dataDescription.INPUT" />
@@ -412,7 +401,7 @@ Datasets and SYSOUT data description are defined using a special syntax as value
 
 
 A `sysout` token must be used if you need a sysout data description. Only disposition NEW must be used
-The `DISP` tokne defines which mode you wnat to use on the datasets and must be a valid value, one of the following string enumeration: NEW, MOD, OLD or SHR.
+The `DISP` tokne defines which mode you want to use on the datasets and must be a valid value, one of the following string enumeration: NEW, MOD, OLD or SHR.
 
 Datasets name (identified by `DSN`) could be related to:
   * a single resource.
@@ -429,7 +418,7 @@ Datasets could have the `DATASOURCE` token which could represent a relation with
 
 Here is a sample where a custom class copy all the content from a data description (named **INPUT**) to another one (named **OUTPUT**):
 
-```
+```xml
 <!-- Copy task -->
 <task id="_2" tns:taskName="Jem" name="Copy Task">
 	<ioSpecification id="InputOutputSpecification_1">
@@ -468,12 +457,9 @@ Here is a sample where a custom class copy all the content from a data descripti
 
 Here is the java code, which performs the copy:
 
-```
+```java
 /**
  * JEM work item that copies a file or list of files (data description named INPUT) on other one (data description named OUTPUT).
- *
- * @author Andrea "Stock" Stocchero
- * @version 2.2
  */
 public class Copy implements JemWorkItem {
        
@@ -488,7 +474,6 @@ public class Copy implements JemWorkItem {
         private static final String OUTPUT_DATA_DESCRIPTION_NAME = "OUTPUT";
 
         /* (non-Javadoc)
-         * @see org.pepstock.jem.jbpm.JemWorkItem#execute(java.util.Map)
          */
         @Override
         public int execute(Map<String, Object> parameters) throws Exception {
@@ -544,7 +529,7 @@ The name of data source, is mandatory, is the string after the prefix.
 
 Here is a sample:
 
-```
+```xml
 <ioSpecification id="InputOutputSpecification_2_1">
 	...
 	<dataInput id="_2_ds" name="jem.dataSource.FTPlocalhost" />
@@ -570,7 +555,7 @@ For many datasources, you can override some properties (for instance binary prop
 of the properties (in key=value format) inside brackets, semicolon separated.
 
 Here is a sample how you can copy a file from a FTP connection (name is FTPlocalhost), where this resource is already defined inside JEM:
-```
+```xml
 <!-- Copy task -->
 <task id="_2" tns:taskName="Jem" name="Copy Task">
 	<ioSpecification id="InputOutputSpecification_1">
@@ -623,7 +608,7 @@ The locks are defined using a specific name of a data input, called **`jem.locks
 
 Here is a sample:
 
-```
+```xml
 <ioSpecification id="InputOutputSpecification_2_1">
 	...
 	<dataInput id="_2_locks" name="jem.locks" />

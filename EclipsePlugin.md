@@ -1,5 +1,3 @@
-
-
 # JEM Eclipse Plugin #
 
 Many developers use [Eclipse](http://www.eclipse.org/) as IDE to develop their applications. Some of those applications are batch applications and can be better developed by capability to test them directly from IDE.
@@ -45,8 +43,8 @@ You can see all defined JEM environments, with all necessary attributes to conne
 From this panel, you can
 
   * **Add** new JEM environment
-  * **Edit** a defined JEM enviromment, only if is not currently in use. If yes, a message error will be showed
-  * **Remove** a defined JEM enviromment, only if is not currently in use. If yes, a message error will be showed
+  * **Edit** a defined JEM environment, only if is not currently in use. If yes, a message error will be showed
+  * **Remove** a defined JEM environment, only if is not currently in use. If yes, a message error will be showed
 
 #### Adding new environments ####
 
@@ -142,7 +140,7 @@ The **Explorer** views allows you to navigate inside of global file systems, see
 
 GFS is composed by specific file system for different type of files.
 
-When you decide to open Explorer view, if a JEM environment is defined as _Default_, plugin tries to conntect to JEM automatically. If userid and/or password are missing, a form will popup asking for account to connect to JEM:
+When you decide to open Explorer view, if a JEM environment is defined as _Default_, plugin tries to connect to JEM automatically. If userid and/or password are missing, a form will pop-up asking for account to connect to JEM:
 
 ![http://www.pepstock.org/wiki/eclipse-plugin/JEM-Plugin-Login.png](http://www.pepstock.org/wiki/eclipse-plugin/JEM-Plugin-Login.png)
 
@@ -173,8 +171,7 @@ For this reason a special [ANT](http://ant.apache.org/) task to deploy object on
 The task is implemented by `org.pepstock.jem.ant.tasks.utilities.Upload` which uses REST interface to upload the files.
 Here is an example:
 
-```
-<?xml version="1.0"?>
+```xml
 <project name="DEPLOY" default="main" basedir=".">
 	<description>
         test
@@ -188,7 +185,6 @@ Here is an example:
 			<fileset dir="../../../lib">
 				<filename name="**/*.jar"/>
 			</fileset>
-			
 		</classpath>
 	</taskdef>
 
@@ -209,7 +205,7 @@ These are the attributes of task:
 
 | **Attribute** | **Description** | **Required** |
 |:--------------|:----------------|:-------------|
-| url | necessary to set the REST URL, published inside of web part of JEM. The URL must contain the web URL and the web context where REST applicaton is published on. | yes |
+| url | necessary to set the REST URL, published inside of web part of JEM. The URL must contain the web URL and the web context where REST application is published on. | yes |
 | userid | necessary to set the user to use in the REST interface. | yes |
 | password | necessary to set the password of he user, put in the _userid_ attribute. | yes |
 

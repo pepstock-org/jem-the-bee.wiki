@@ -5,13 +5,13 @@
 ## Install JEM the BEE ##
 Here is the list of actions you must do to install JEM node:
 
-  1. Check if your environment can fit JEM requirements (OS must in the list of system requeirements, Java runtime - or developement kit - 6 or higher) must be installed).
+  1. Check if your environment can fit JEM requirements (OS must in the list of system requirements, Java runtime - or development kit - 6 or higher) must be installed).
   1. [Download](http://www.pepstock.org/download.htm) JEM distribution file.
   1. Unzip it where you want.
-  1. Assign to **`${jem_home}`** variable the value of folder you choosed to unzip JEM and add **`jemhome`** to that name. Here an example: if you unzip on `/opt/jem` folder, **`jem_home`**`=/opt/jem/jemhome`.
+  1. Assign to **`${jem_home}`** variable the value of folder you chosen to unzip JEM and add **`jemhome`** to that name. Here an example: if you unzip on `/opt/jem` folder, **`jem_home`**`=/opt/jem/jemhome`.
   1. Go inside the `config` folder
   1. Fill `create_node.properties` file. See more detail in the relative paragraph.
-  1. Go inside `bin` folder and execute `jem_createNode.cmd` or `jem_createNode.sh` with the following sintax:
+  1. Go inside `bin` folder and execute `jem_createNode.cmd` or `jem_createNode.sh` with the following syntax:
 > for Windows:
 ```
 jem_create_node.cmd -properties ../config/create_node.properties
@@ -20,8 +20,8 @@ jem_create_node.cmd -properties ../config/create_node.properties
 ```
 jem_create_node.sh -properties ../config/create_node.properties
 ```
-> After the script execution, you'll have a new enviroment folder and a node defition ready to start.
-  1. go inside of enviroment and node folder.
+> After the script execution, you'll have a new environment folder and a node definition ready to start.
+  1. go inside of environment and node folder.
   1. if you want to add other nodes to your environment just execute the `jem_createNode.cmd` or `jem_createNode.sh` another time and you will see other node folders inside your environment. Or you can install the same environment in a new machine repeating the above steps.
   1. go inside `bin` folder of each node and execute `jem.cmd` or `jem.sh` with **console** parameter and JEM nodes will start and join together to form your environment. Here an example:
 > for Windows:
@@ -39,8 +39,8 @@ For JEM web application, inside of enviroment folder you could find the whole we
   1. depoly war file on a servlet container.
   1. go inside of war installed path, going  to **WEB-INF/config**.
   1. configure if necessary the [Apache Shiro](http://shiro.apache.org/) configuration file, called `jem-node-shiro.ini`.
-  1. start web application. For example if you run the web application inside tomcat, just put the war file inside apache-tomcat\webapps and start tomcat then open a browser and go to url http://localhost:8080/jem_gwt/JEM_gwt.html
-  1. If you don't have changed shiro configuration
+  1. start web application. For example if you run the web application inside Tomcat, just put the war file inside apache-tomcat\webapps and start Tomcat then open a browser and go to URL http://localhost:8080/jem_gwt/JEM_gwt.html
+  1. If you don't have changed Shiro configuration
     * for the first time type in **grantor** in the User ID field and any string in Password field
 
 > ![http://www.pepstock.org/resources/installing1.png](http://www.pepstock.org/resources/installing1.png)
@@ -60,31 +60,31 @@ For JEM web application, inside of enviroment folder you could find the whole we
 The create\_node.properties as you can imagine, is the file that contains all the necessary properties to set up a new environment/node.
 Below you find the create\_node.properties that comes with the JEM distribution. Each property is well commented to explain first of all if it is mandatory or optional and than to explain its purpose.
 In this paragraph we will explain in detail the mandatory properties and the one advised by JEM the BEE so that you can proceed with a default installation.
-Note that create\_node.propertis comes with most of these properties preconfigured so to make it easier.
+Note that create\_node.propertis comes with most of these properties pre-configured so to make it easier.
 
   * **Mandatory properties**
     * **jem.environment.name**, is used for creating the environment folder if does not exist and for configuring the hazelcast cluster and the jem node
     * **jem.environment.password**, is the password needed to connect to the cluster.
     * Properties relative to the JEM [GFS (Global File System)](Overview#File-systems)
-      * **jem.output** the path where the stored all output files of job execution. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.output}
-      * **jem.data** the path where the datasets and files should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.data}
-      * **jem.source** the path where all the sources file should be placed. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.source}
-      * **jem.binary** the path where all the executable files, like .exe, .cmd, .sh ..., that are called at runtime should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.binary}
-      * **jem.classpath** the path where all the library (jars, zip, etc...) relative to an execution of a JCL should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.classpath}
-      * **jem.library** the path where all the native system libraries (like .dll, .so), that are needed by the executable files present in the binary path, should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes. In Ant JCL can be referenced as ${jem.library}
-      * **jem.persistence** the persistence path where the database files for the persistence of the jem clustered maps should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all jem nodes
+      * **jem.output** the path where the stored all output files of job execution. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.output}
+      * **jem.data** the path where the datasets and files should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.data}
+      * **jem.source** the path where all the sources file should be placed. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.source}
+      * **jem.binary** the path where all the executable files, like .exe, .cmd, .sh ..., that are called at runtime should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.binary}
+      * **jem.classpath** the path where all the library (jars, zip, etc...) relative to an execution of a JCL should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.classpath}
+      * **jem.library** the path where all the native system libraries (like .dll, .so), that are needed by the executable files present in the binary path, should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes. In Ant JCL can be referenced as ${jem.library}
+      * **jem.persistence** the persistence path where the database files for the persistence of the jem clustered maps should be stored. Note that it must exist in the file system and should be mount in a shared file system accessible from all JEM nodes
     * Persistence properties. JEM cannot work without configuring a database where to persist [JEM Queues](Overview#Queues_and_job_life-cycle)
       * **jem.db.driver** the jdbc driver relative to the database where persistence is configured. Example for mysql: com.mysql.jdbc.Driver
       * **jem.db.url** the db url for this cluster. Note that each cluster must have different url. Example for mysql: jdbc:mysql://127.0.0.1/JEM
       * **jem.db.user** the user of the db
       * **jem.db.password** the password for the db
     * Keystores info
-      * **jem.keystore.name** Is the prefix of the name of the keystore   file containing the symmetric key for login phase porpouse. The complete name will be [jem.keystore.name][jem.environemnt.name].keystore. The file will be placed in the persistence path
-      * **jem.keystore.pwd** is the password for the keystores. The environment keystore and the user certificates keystores both used when switching on the security module. See [security](Security#Cluster_Security) for more detail.
+      * **jem.keystore.name** Is the prefix of the name of the keystore file containing the symmetric key for login phase purpose. The complete name will be [jem.keystore.name][jem.environemnt.name].keystore. The file will be placed in the persistence path
+      * **jem.keystore.pwd** is the password for the keystores. The environment keystore and the user certificates keystores both used when switching on the security module. See [security](Security#cluster-security) for more detail.
       * **jem.crypt.key.pwd** is the password to access the symmetric encryption key inside the environment keystore
   * **Advised security properties**
     * **jem.login.protocol.enable** set it to true permit to accept only nodes that share a common symmetric key and clients launched by user with a known X509 certificate
-```
+```properties
 #----------------------------------------------
 # Node configuration properties
 #----------------------------------------------
@@ -203,12 +203,12 @@ jem.crypt.key.pwd=jem_password
 
 Now that you have set up your cluster and the web application to handle the cluster, it's time for the Hello word !
 JEM the BEE it's a Job Entry Manager for a Batch Execution Environment so guess what we are going to do ? Submitting a job that say Hello World and monitoring the execution inside the web application.
-To submit a job inside JEM the BEE we first have to define a [JCL](JCL_Reference#What's_JCL?). JEM the BEE actually have 2 JCL type, [Ant](JCL_Reference_Using_ANT#Apache_ANT_as_JCL)
-and [Spring Batch](JCL_Reference_Using_SpringBatch#Spring_Batch_as_JCL). In this example we will make use of Ant type.
+To submit a job inside JEM the BEE we first have to define a [JCL](JCL_Reference#whats-jcl). JEM the BEE actually have 2 JCL type, [Ant](JCL_Reference_Using_ANT)
+and [Spring Batch](JCL_Reference_Using_SpringBatch). In this example we will make use of Ant type.
 
   * Create the JCL and save it in a file. For example: C:/tmp/HelloWorld.xml
 
-```
+```xml
 <?xml version="1.0"?>
 <project name="HELLO_WORLD" default="HelloWord" basedir=".">
    <description>

@@ -13,7 +13,6 @@
     * [Configuring JEM Cluster](ConfiguringJEMCluster)
       * [Persistence details](Persistence)
     * [Configuring JEM node](ConfiguringJEMNode)
-    * [Apache & Log4j](ConfiguringJEMNodeApacheLog4j)
     * [Configuring Web Application](ConfiguringWebApplication)
   * [Job Execution](JobExecution)
   * JCL

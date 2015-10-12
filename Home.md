@@ -4,7 +4,7 @@
 
 Welcome to JEM Wiki pages!
 
-Here you can find some pages that exaplain in details what is and how to use JEM, the BEE.
+Here you can find some pages which explain in details what is and how to use JEM, the BEE.
 
 You can use the sidebar on left side to navigate, if you're a beginner you should start with [Concepts](Concepts) and [Overview](Overview).
 
@@ -23,7 +23,6 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [Configuring JEM Cluster](ConfiguringJEMCluster)
       * [Persistence details](Persistence)
     * [Configuring JEM node](ConfiguringJEMNode)
-    * [Apache & Log4j](ConfiguringJEMNodeApacheLog4j)
     * [Configuring Web Application](ConfiguringWebApplication)
   * [Job Execution](JobExecution)
   * JCL

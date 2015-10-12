@@ -1,4 +1,3 @@
-
 # Frequently asked questions #
 
 ## Do you still need batch? ##

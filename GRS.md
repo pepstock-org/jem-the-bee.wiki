@@ -1,4 +1,3 @@
-
 # What's a GRS? #
 
 Global Resource System (GRS) is a JEM component responsible for enabling fair access to serially reusable computing resources, such as datasets or custom virtual locks.
@@ -20,7 +19,7 @@ JEM uses [Hazelcast](http://www.hazelcast.com/) capabilities to map all resource
 To activate GRS, you should configure a specific JEM node inside [JEM environment configuration file](ConfiguringJEMCluster), because all JEM nodes must use GRS node to be consistent.
 It's enough to change the OOTB configuration, setting at node element, the class <code>org.pepstock.jem.grs.GrsNode</code>.
 
-All resources are defined and locked before to call program which needs resources, (at job or step or task level). All files are candidated out-of-the-box for locking, by a specific syntax to use in the JCL language (all OOTB JCL languages implement this feature, by [data descriptors](JCLReference)).
+All resources are defined and locked before to call program which needs resources, (at job or step or task level). All files are candidated out-of-the-box for locking, by a specific syntax to use in the JCL language (all OOTB JCL languages implement this feature, by [data descriptors](JCLReference#datasets-and-data-descriptions)).
 
 GRS works in **READ** (shared access) and/or **WRITE** (exclusive access) modes, so the following table explains how JEM manages different dispositions on files translating in only 2 types (read and write):
 

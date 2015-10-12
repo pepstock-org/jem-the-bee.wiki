@@ -1,8 +1,6 @@
-
-
 # Deploying artifacts #
 
-JEM provides an utility based on [Apache Ant](http://ant.apache.org/) to deploy artifacts and files on the [global file system](Overview#File-systems) of JEM, to be executed from jobs on JEM.
+JEM provides an utility based on [Apache Ant](http://ant.apache.org/) to deploy artifacts and files on the [global file system](Overview#file-systems) of JEM, to be executed from jobs on JEM.
 
 The [Apache Ant](http://ant.apache.org/) task uses a [REST JEM API](REST) to load files on JEM.
 
@@ -12,7 +10,7 @@ The task has been implemented in `org.pepstock.jem.ant.tasks.utilities.Upload`.
 
 Here is an example how to add the [Apache Ant](http://ant.apache.org/) task in your build file, remembering to link to JEM jars:
 
-```
+```xml
 <taskdef name="upload" classname="org.pepstock.jem.ant.tasks.utilities.Upload">
 	<classpath>
 		<pathelement location="../../../classes" />
@@ -29,7 +27,7 @@ The first, `upload`, configures the REST connection to upload the artifacts. It 
 
 Here is the example:
 
-```
+```xml
 <property name="userid" value="root"/>
 
 <target name="main">
@@ -55,8 +53,7 @@ The elements uses the [fileset](https://ant.apache.org/manual/Types/fileset.html
 
 Here is the example:
 
-```
-
+```xml
 <property name="userid" value="root"/>
 
 <taskdef name="upload" classname="org.pepstock.jem.ant.tasks.utilities.Upload">

@@ -12,14 +12,14 @@ The main configuration file is `web.xml`, of course. It contains the following s
 
 ## Context Listener ##
 
-JEM starts inside a servlet container as context listener. It uses some properties to initialize the web application. Here are neeeded properties:
+JEM starts inside a servlet container as context listener. It uses some properties to initialize the web application. Here are needed properties:
 
   * **hazelcast.config**: sets [Hazelcast](http://www.hazelcast.com/) configuration file name, to load to starts it. The configuration file is already explained in _Configuring Hazelcast configuration file_ section.
   * **shiroConfigLocations**: sets [Apache Shiro](http://shiro.apache.org/) configuration file name, to load to starts it. The configuration file will be explained in next section.
 
 Here is a sample of that:
 
-```
+```xml
 <!-- **********************************************************
  | Startup of JEM web app, extending Apache SHIRO for security|
  ********************************************************** -->
@@ -56,7 +56,7 @@ There are some optional properties that you can set for several purposes:
 
 Here is a sample:
 
-```
+```xml
 <context-param>
    <param-name>jem.logo.url</param-name>
    <param-value>http://www.pepstock.org/resources/jem_the_bee-logo.png</param-value>
@@ -79,7 +79,7 @@ In the REST section, you can configure [Jersey](http://jersey.java.net/) startup
 
 Here is a sample of that:
 
-```
+```xml
 <!-- **********************************************************
  | Startup of REST, component of JEM                          |
  ********************************************************** -->
@@ -104,7 +104,7 @@ In the this section, you can configure all RPC managers used by [Google Web Tool
 
 Here is the complete list of services:
 
-```
+```xml
  <!-- **********************************************************
    | List of servlets, both GWT and JEM ones  |
    ********************************************************** -->
@@ -266,7 +266,7 @@ JEM webapp is build using [Google Web Toolkit](https://developers.google.com/web
 
 Here is [Google Web Toolkit](https://developers.google.com/web-toolkit/) main page definition:
 
-```
+```xml
 <!-- **********************************************************
  | Default page to serve      |
  ********************************************************** -->
@@ -297,7 +297,7 @@ In a web context, [Apache Shiro](http://shiro.apache.org/) needs to be activated
 Before the filter start-up, [Apache Shiro](http://shiro.apache.org/) configuration is mandatory, by a properties file and set by the configuration context property.
 Here is a sample configuration file for [Apache Shiro](http://shiro.apache.org/). It's just an example, because the authentication part depends on environment where it runs.
 
-```
+```properties
 #
 #
 # =============================================================================
@@ -318,7 +318,7 @@ Nonetheless JEM provides a helpful LDAP authentication (extending the Apache Shi
 
 Here is a sample configuration file:
 
-```
+```properties
 #
 #
 # =============================================================================

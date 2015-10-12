@@ -51,7 +51,7 @@ In this way, the generation is completely decoupled by the filename which could 
 
 Let's see now a JCL sample to understand how to address the generations:
 
-```
+```xml
 <taskdef name="step-exec" classname="org.pepstock.jem.ant.tasks.StepExec"></taskdef>
  
 <step-exec executable="cmd" dir="CobolDirectory">

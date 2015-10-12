@@ -244,7 +244,7 @@ return
 
 In this way, JEM node can recalculate its own dynamic affinities at runtime, after a command or periodically, at a given interval, without closing JEM node.
 
-```org.pepstock.jem.node.affinity.GroovyPolicyAffinityLoader` is aware when the JS script file is changed and can reload new affinities, removing old ones.
+`org.pepstock.jem.node.affinity.GroovyPolicyAffinityLoader` is aware when the JS script file is changed and can reload new affinities, removing old ones.
 
 ## Paths
 
@@ -268,9 +268,9 @@ It's possible to define more than 1 mount point (and than global file systems) f
 
 To activate this features, you must:
 
- 1 modify JEM node configuration, defining all mount points fo data paths
- 1 modify JEM environment configuration, setting the definition file of all datasets rules
- 1 create or modify data rules files, adding all necessary rules to address the right path, base on file name
+ 1. modify JEM node configuration, defining all mount points fo data paths
+ 1. modify JEM environment configuration, setting the definition file of all datasets rules
+ 1. create or modify data rules files, adding all necessary rules to address the right path, base on file name
 
 #### JEM node configuration
 

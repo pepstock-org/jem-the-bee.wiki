@@ -1,4 +1,4 @@
-## Nodes services category ##
+## Nodes services category ## 
 
 The nodes services give you the capability to manage JEM nodes.
 

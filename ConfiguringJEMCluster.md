@@ -8,8 +8,8 @@ The files are the following:
   * _emailTemplate.xml_ is the template to use in conjunction with the EmailEndJobListener
   * _jem-env.xml_ is the common configuration relative to each node of the cluster, we will see in detail each part of this configuration file
   * _jem-env-hazelcast.xml_ is [Hazelcast](http://www.hazelcast.com/) configuration file
-  * _customResourcesConfiguration.xml is the configuration file used to handle custom resources
-  * _datasetsRules.xml is the configuration file used to configure the multi data paths
+  * _customResourcesConfiguration.xml_ is the configuration file used to handle custom resources
+  * _datasetsRules.xml_ is the configuration file used to configure the multi data paths
   *_log4j.xml_is [Apache Log4J](http://logging.apache.org/log4j/) XML configuration file that will be used by all cluster node. In this way with a single file you will be able to modify the log policy for the entire environment (cluster)._
 
 See the details for configuration files.

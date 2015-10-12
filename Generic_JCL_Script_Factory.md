@@ -127,7 +127,7 @@ Datasets could represent:
   * Temporary prefix file name
   * if the text assigned to the property doesn't match with the abpve description, a INLINE file will be created, with the content of the property
 
-Using data descriptions, the programmer is able to develop own job batch programs, avoiding strong references with physical files but logical ones, by environment variables. To reduce the risk to use variables already used on system, all variables names have _DD**prefix**._
+Using data descriptions, the programmer is able to develop own job batch programs, avoiding strong references with physical files but logical ones, by environment variables. To reduce the risk to use variables already used on system, all variables names have `DD_prefix`.
 
 Here is an example, how to access to data description:
 

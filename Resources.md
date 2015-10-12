@@ -1,3 +1,5 @@
+
+
 # Resources User Guide #
 
 ## Introduction ##
@@ -11,19 +13,20 @@ One of the benefit to use the resources is the developer doesn't know anything a
 
 To have more details how to define a resource forour job and how to be able to use it inside of your code, see the following:
 
-  * [Annotation](Annotations#@assigndatasource) `@AssignDataSource`, callable on all available JCL
+  * [Annotation](Annotations#@AssignDataSource) `@AssignDataSource`, callable on all available JCL
   * JNDI calls in your [JAVA code](JCLReferenceUsingANT#STEP-JAVA_task)
-  * How to use data sources in [Apache ANT](JCLReferenceUsingANT#Data_sources_in_ANT), [SpringBatch](JCLReferenceUsingSpringBatch#data-sources-in-spring-batch) and [JBoss JBPM](JBossJBPM_as_JCL#data-sources)
+  * How to use data sources in [Apache ANT](JCLReferenceUsingANT#Data_sources_in_ANT), [SpringBatch](JCLReferenceUsingSpringBatch#Data_sources_in_Spring_Batch) and [JBoss JBPM](JBossJBPM_as_JCL#Data_sources)
 
-To create new instance of defined resource you can access to [web user interface](WebInterfaceReference#resources-view) or you can define them by [jobs utility](JCLReferenceUsingANTAdvanced#common-resource-utility) in ANT.
+To create new instance of defined resource you can access to [web user interface](WebInterfaceReference#Resources_view) or you can define them by
+[jobs utility](JCLReferenceUsingANTAdvanced#Common-resource_Utility) in ANT.
 
 ## Resources Content ##
 
-Every resource is a set of properties necessary to create a resource. Usually a resource is a client part to connect to another system, like a JDBC or FTP connection.
+Every resource is a set of properties necessary to create a resource. Usually a resource is a client part to connect to antoher system, like a JDBC or FTP connection.
 A resource is composed 2 kind of properties:
 
-  * **Well-known properties** which are identified as mandatory to define a resource. For instance, could be URL of JDBC connection of JDBC driver or userid and password to use.
-  * **Custom properties** which are not well-defined and they depend on specific resource implementation. For instance, the properties used for a JDBC connection. Both keys and values depend on the database that you want to connect.
+  * **Well-known properties** which are identified as mandatory to define a resource. For instance, could be URL of JDBC connection of JDBC driver or useri and password to use.
+  * **Custom proprties** which are not well-defined and they depend on specific resource implementation. For instance, the properties used for a JDBC connection. Both keys and values depend on the database that you want to connect.
 
 The custom properties are completely free, without any content check.
 Both kinds of properties values can use variables to change the value at runtime. To use a variable, you should use the format `${variable-name`} inside the property value. the job, during the execution, will change the value using the environment variables, JAVA system properties and job properties.
@@ -199,7 +202,7 @@ Here are the list of attributes to define a RMI resource:
 
 ## Developing a new custom resource ##
 
-The Out-Of-The-Box resources, previously described, are defined as any other resource that must be customized.
+The Out-Of-The-Box resources, previously described, are defined as any iother resource that must be customized.
 
 All you need to know about creating your own custom resource will be described in this section.
 
@@ -207,7 +210,7 @@ All you need to know about creating your own custom resource will be described i
 
 Each new resource type have to implement the interface `org.pepstock.jem.node.resources.definition.ResourceDefinition` which defines:
 
-```java
+```
 	/**
 	 * This method returns the {@link Reference} associated to the new type of Resource.
 	 * @return the {@link Reference} associated to the new type of Resource.
@@ -269,7 +272,7 @@ It can contain the following attributes:
 **`section`**
 
 This node is child of `resource-template` and identify a group of properties.
-There may be one or more of this node in a template, if more than one is found each section is rendered as a tab of a Tab Panel, otherwise as a simple page.
+There may be one or more of this node in a template, if more than one is found each section is rendered as a tab of a Tab Panel, otherwhise as a simple page.
 If you have more than one section you may want to identify the rendered tab with a name with it's `name` attribute (optional).
 
 | Attribute | Description | Mandatory | Default |
@@ -295,7 +298,7 @@ It can contain the following attributes:
 | mandatory | If true, means that the user _must_ type or select a value for this attribute; false if the user can ignore it  | false | false |
 | defaultValue | useful for pre-select a value for this attribute | false |  |
 | override | means that the attribute value can be overridden inside JCL | false | true |
-| visible | the content of this attribute is visible on the web user interface, otherwise the content is hidden and not editable | false | true |
+| visible | the content of this attribute is visible on the web user interface, otherwhise the content is hidden and not editable | false | true |
 | regExValidator | attribute can contains a [regular expression](http://www.w3schools.com/js/js_regexp.asp) that will be used to validate the typed value | false |  |
 
 ##### `check-box-field` element #####
@@ -308,11 +311,11 @@ It can contain the following attributes:
 |:----------|:------------|:----------|:---------|
 | key | the _main attribute_, is the name that identify the property and must be _unique inside the same resource type_ | true |  |
 | label | short text which explains this attribute, showed on user interface | true |  |
-| description | is a long text which explains in details what this attribute does | false |  |
+| description | is a long text which exaplains in details what this attribute does | false |  |
 | mandatory | If true, means that the user _must_ type or select a value for this attribute; false if the user can ignore it  | false | false |
 | defaultValue | useful for pre-select a value for this attribute | false |  |
 | override | means that the attribute value can be overridden inside JCL | false | true |
-| visible | the content of this attribute is visible on the web user interface, otherwise the content is hidden and not editable | false | true |
+| visible | the content of this attribute is visible on the web user interface, otherwhise the content is hidden and not editable | false | true |
 
 ##### `single-selectable-list-field` element #####
 
@@ -324,12 +327,12 @@ It can contain the following attributes:
 |:----------|:------------|:----------|:---------|
 | key | the _main attribute_, is the name that identify the property and must be _unique inside the same resource type_ | true |  |
 | label | short text which explains this attribute, showed on user interface | true |  |
-| description | is a long text which explains in details what this attribute does | false |  |
+| description | is a long text which exaplains in details what this attribute does | false |  |
 | mandatory | If true, means that the user _must_ type or select a value for this attribute; false if the user can ignore it  | false | false |
 | value | sub-node(s) contains possible values that this attribute can assume | true |  |
 | defaultValue | is used to pre-select a value | false |  |
 | override | means that the attribute value can be overridden inside JCL | false | true |
-| visible | the content of this attribute is visible on the web user interface, otherwise the content is hidden and not editable | false | true |
+| visible | the content of this attribute is visible on the web user interface, otherwhise the content is hidden and not editable | false | true |
 | renderAsRadio | boolean attribute. If set to true, the list of values are represented by a `radioButton` otherwise as `comboBox` | false | false |
 
 ##### `multi-selectable-list-field` element #####
@@ -344,10 +347,10 @@ It can contain the following attributes:
 | label | short text which explains this attribute, showed on user interface | true |  |
 | description | is a long text which exaplains in details what this attribute does | false |  |
 | mandatory | If true, means that the user _must_ type or select a value for this attribute; false if the user can ignore it  | false | false |
-| value | sub-node(s) contains possible values that this attribute can assume.  This value can be set selected (or de-selected) by default specifying true (or false) as the value for it's `selected` attribute | true |  |
+| value | sub-node(s) contains possible values that this attribute can assume.  This value can be set selected (or deselected) by default specifying true (or false) as the value for it's `selected` attribute | true |  |
 | defaultValue | is used to pre-select a value | false |  |
 | override | means that the attribute value can be overridden inside JCL | false | true |
-| visible | the content of this attribute is visible on the web user interface, otherwise the content is hidden and not editable | false | true |
+| visible | the content of this attribute is visible on the web user interface, otherwhise the content is hidden and not editable | false | true |
 
 ##### `list-field` element #####
 
@@ -367,12 +370,12 @@ It can contain the following attributes:
 |:----------|:------------|:----------|:---------|
 | key | the _main attribute_, is the name that identify the property and must be _unique inside the same resource type_ | true |  |
 | label | short text which explains this attribute, showed on user interface | true |  |
-| description | is a long text which explains in details what this attribute does | false |  |
+| description | is a long text which exaplains in details what this attribute does | false |  |
 | mandatory | If true, means that the user _must_ type or select a value for this attribute; false if the user can ignore it  | false | false |
 | override | means that the attribute value can be overridden inside JCL | false | true |
-| visible | the content of this attribute is visible on the web user interface, otherwise the content is hidden and not editable | false | true |
+| visible | the content of this attribute is visible on the web user interface, otherwhise the content is hidden and not editable | false | true |
 
-Here is a simple show-case how the UI could be:
+Here is a simple showcase how the UI could be:
 
 ![http://www.pepstock.org/wiki/custom-resources/SinglePage.png](http://www.pepstock.org/wiki/custom-resources/SinglePage.png)
 
@@ -380,7 +383,7 @@ Here is a simple show-case how the UI could be:
 
 First of all, you need to add your custom resource to JEM configuration (_jem-env.xml_) inside `resource-definitions` node:
 
-```xml
+```
 <resource-definitions>
 	<resource-definition className="org.pepstock.jem.node.resources.impl.jdbc.JdbcResourceDefinition"/>
 	<resource-definition className="org.pepstock.jem.node.resources.impl.ftp.FtpResourceDefinition"/>
@@ -458,7 +461,7 @@ The `properties` element can contain `property` elements, with following attribu
 | Attributes | Description | Mandatory |
 |:-----------|:------------|:----------|
 | name | name of property to be passed to the resource definition | true |
-| value | value of property to be passed to the resource definition | true |
+| value | value of property to be passed to the resource definitiond | true |
 
 The `classpath` element can contain `pathElement` elements. The content of `pathElement` elements represents a list of JARs or folder used to store the code to implement the resource.
 The content of `pathElement` can be:
@@ -466,11 +469,11 @@ The content of `pathElement` can be:
   * **folder**, which contains all java classes
   * **JAR**, which contains all java classes, compressed in a java archive file
   * **folder/`*`**, used to read all JARs files of the folder and defined ad part of custom classpath
-  * **folder/`**`**, used to read all JARs files of the folder and sub-folders (recursively) and defined ad part of custom classpath
+  * **folder/`**`**, used to read all JARs files of the folder and subfolders (recursively) and defined ad part of custom classpath
 
 All previous definitions can be st in a single or more `pathElement` element, semi-colon (`;`) separated, as following example:
 
-```xml
+```
 <classpath>
 	<pathElement>${jem.library}/classes</pathElement>
 	<pathElement>${jem.library}/addons/addons.jar</pathElement>
@@ -502,7 +505,7 @@ Here are the attributes to use:
 
 Here is an example, of JDBC resource:
 
-```java
+```
 @ResourceMetaData(type = "jdbc", description = "Java database connectivity technology is an API....")
 public class JdbcResourceDefinition extends XmlConfigurationResourceDefinition {
 ...
@@ -511,7 +514,7 @@ public class JdbcResourceDefinition extends XmlConfigurationResourceDefinition {
 
 #### `@ResourceTemplate` ####
 
-This annotation, at class level, is used to provide information what and where is the template definition, in XML. It must be used inside of `org.pepstock.jem.node.resources.definition.ResourceDefinition` implementation.
+This annotation, at class level, is used to provide information what and where is the template defintion, in XML. It must be used inside of `org.pepstock.jem.node.resources.definition.ResourceDefinition` implementation.
 
 Here are the attributes to use:
 
@@ -525,7 +528,7 @@ Here are the attributes to use:
 
 Here is an example, of JDBC resource:
 
-```java
+```
 @ResourceTemplate(value="org/pepstock/jem/node/resources/impl/jdbc/JdbcResourcesConfiguration.xml",
 		mode = Mode.FROM_CLASSPATH)
 public class JdbcResourceDefinition extends XmlConfigurationResourceDefinition {
@@ -538,7 +541,7 @@ public class JdbcResourceDefinition extends XmlConfigurationResourceDefinition {
 We are about to create a custom resource, with descriptor based on template XML file.
 
   * Write a class that do what you need, defining the type, description and the XML template link:
-```java
+```
 @ResourceMetaData(type = "MyCustomResource", description = "My resource description")
 @ResourceTemplate(value="my/custom/resource/package/MyCustomResource.xml",
 		mode = Mode.FROM_CLASSPATH)
@@ -556,10 +559,10 @@ public class MyCustomResource extends XmlConfigurationResourceDefinition {
 }
 ```
 
-  * Package the class on a JAR file and put it into JEM _libraries_ directory (see [ConfiguringJEMCluster](ConfiguringJEMCluster#jem-envxml) section).
+  * Package the class on a JAR file and put it into JEM _libraries_ directory (see [ConfiguringJEMCluster](ConfiguringJEMCluster#jem-env.xml) section).
 
   * Add the new custom resource to JEM configuration _jem-env.xml_:
-```xml
+```
 <!-- cut -->
 <resource-definitions>
   <!-- cut -->
@@ -573,7 +576,7 @@ public class MyCustomResource extends XmlConfigurationResourceDefinition {
 ```
 
   * Write the XML template in order to let user define instance property values, adding it into your jar (in the sample, _addons.jar_):
-```xml
+```
 <resource-template type="MyCustomResource">
 	<section name="Section 1">
 		<text-field key="text" 
@@ -619,7 +622,7 @@ In this template example a new custom resource with type `MyCustomResource` is d
 The first section contains 3 different attribute types:
 
 **Text field**
-```xml
+```
 <text-field key="text" 
 		label="Text Property" 
 		description="Description" 
@@ -635,7 +638,7 @@ If you try save the resource with attributes that doesn't match the validator, t
 ![http://www.pepstock.org/wiki/custom-resources/Ex-ValidationError.png](http://www.pepstock.org/wiki/custom-resources/Ex-ValidationError.png)
 
 **Password field**
-```xml
+```
 <password-field key="password"
 		label="Password"
 		description="Type the password"
@@ -646,7 +649,7 @@ If you try save the resource with attributes that doesn't match the validator, t
 Very similar to Text field, this one is rendered hiding the typed charachters.
 
 **Check box field**
-```xml
+```
 <check-box-field key="check"
 		label="Autocommit?"
 		description="Check the box if you want Autocommit feature enabled" 
@@ -657,7 +660,7 @@ Very similar to Text field, this one is rendered hiding the typed charachters.
 A simple true/false (enabled/disabled) field, rendered as a checkbox.
 
 **Radio field**
-```xml
+```
 <single-selectable-list-field key="radio"
 		label="Single Property"
 		description="Description"
@@ -674,7 +677,7 @@ A simple true/false (enabled/disabled) field, rendered as a checkbox.
 This field is composed by 3 radio buttons (_comboValue1_, _comboValue2_ and _comboValue3_), with _comboValue2_ selected by default as the _defaultValue_ attribute says. It's optional.
 
 **Checks Field**
-```xml
+```
 <multi-selectable-list-field key="checks" 
 		label="Multi Property"
 		description="Description"
@@ -690,14 +693,14 @@ This field is composed by 3 radio buttons (_comboValue1_, _comboValue2_ and _com
 This attribute is composed by 4 checkboxes, with the last one _checkValue4_ selected by default. It's optional.
 
 **List field**
-```xml
+```
 <list-field key="list" regExValidator=".*" label="Free values" />
 ```
 ![http://www.pepstock.org/wiki/custom-resources/Ex-List.png](http://www.pepstock.org/wiki/custom-resources/Ex-List.png)
 
 **section with properties editor**
 
-```xml
+```
 <section  propertyEditor="true" />
 ```
 ![http://www.pepstock.org/wiki/custom-resources/CustomProperties.png](http://www.pepstock.org/wiki/custom-resources/CustomProperties.png)

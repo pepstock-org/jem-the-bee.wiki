@@ -10,7 +10,7 @@ To address specific customization necessary when the OOTB factories are not able
 A generic JCl script factory must be configured inside of JEM environment configuration file where all JCL factories are defined.
 To add a custom JCL factory you should add the following configuration:
 
-```
+```xml
 <factory className="org.pepstock.jem.ant.GenericScriptFactory">
 	<properties>
 		<property name="jem.generic.jcl.type" value="myps"/>

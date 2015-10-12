@@ -1,12 +1,10 @@
-
-
 # Windows Powershell as JCL #
 
 (quoted from [Windows Powershell](https://en.wikipedia.org/wiki/Windows_PowerShell) definition in Wikipedia)
 
 Windows PowerShell is a task automation and configuration management framework from Microsoft, consisting of a command-line shell and associated scripting language built on the .NET Framework. PowerShell provides full access to COM and WMI, enabling administrators to perform administrative tasks on both local and remote Windows systems as well as WS-Management and CIM enabling management of remote Linux systems and network devices.
 
-# Special Token #
+# Special Tokens #
 
 All necessary information, which must be read by JEM to execute the script, are passed by comments inside the script. But JEM needs to be aware that what is managing is a [Windows Powershell](https://technet.microsoft.com/en-us/scriptcenter/dd742419.aspx) file.
 For this reason, all metadata written as comment must be included in 2 token (XML like):
@@ -23,7 +21,7 @@ rem
 ...
 ```
 
-JEM is able to read all comments, reading and using all information between `<JEM-PS>` and `</JEM-PS>` token. All properties are managed at row level, that means the JEM reads and interpret every line (not multi line properties).
+JEM is able to read all comments, reading and using all information between `<JEM-PS>` and `</JEM-PS>` token. All properties are managed at row level, that means the JEM reads and interpret every line (not multi-line properties).
 BE aware that [Windows Powershell](https://technet.microsoft.com/en-us/scriptcenter/dd742419.aspx) file will be executed inside of [ANT](JCLReferenceUsingANT#Windows_task.md) file.
 
 # Properties definition #

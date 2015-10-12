@@ -1,4 +1,3 @@
-
 # System requirements #
 
 JEM is a Java application: it runs on Java Runtime Environment (JRE) version 6 or 7. It has been tested on [Oracle Java SE](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 6 and 7 and on [OpenJDK](http://openjdk.java.net/) 6.

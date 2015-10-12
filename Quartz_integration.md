@@ -1,5 +1,3 @@
-
-
 # What's Quartz #
 
 (quoted from [Quartz](http://quartz-scheduler.org/) site)
@@ -17,10 +15,10 @@ There are 3 Quartz jobs implementation and these jobs are using the 3 possible m
 
 ## `JobDetail` preparation ##
 
-Let's see how to build a Quartz `JobDetail`, ready to be scheduled, for all 3 Quartz jobs. For all parameters of JEM submit commands, please see [here](Scripts#Submitting_jobs).
+Let's see how to build a Quartz `JobDetail`, ready to be scheduled, for all 3 Quartz jobs. For all parameters of JEM submit commands, please see [here](Scripts#submitting-jobs).
 
 ### `JobLocalHostSubmit` ###
-```
+```java
 JobDetail jobLocalHostSubmit = JobBuilder.newJob(JobLocalHostSubmit.class)
                                                                .withIdentity("job1", "group1")
                                                                .usingJobData("jemEnv", "TEST-Env")
@@ -32,14 +30,14 @@ JobDetail jobLocalHostSubmit = JobBuilder.newJob(JobLocalHostSubmit.class)
 ```
 
 The parameters are the following meaning:
-  * `jemEnv` is th JEM environment, where submit the job
+  * `jemEnv` is the JEM environment, where submit the job
   * `jclUrl` is the URL representing JCL to submit
   * `jemPort` is the port used by JEM node
   * `password` is the password used to access to JEM cluster
   * `jclType` is the JCL type, i.e **ant** for Apache ANT or **sb** for SpringBatch
 
 ### `JobSubmit` ###
-```
+```java
 JobDetail jobSubmit = JobBuilder.newJob(JobSubmit.class).withIdentity("job2", "group2")
                                                         .usingJobData("jclUrl", "file:/home/jem/workspace/TestOOM/ECHO.xml")
                                                         .usingJobData("jclType", "ant")
@@ -55,7 +53,7 @@ The parameters are the following meaning:
   * `jclType` is the JCL type, i.e **ant** for Apache ANT or **sb** for SpringBatch
 
 ### `JobHttpSubmit` ###
-```
+```java
  JobDetail jobHttpSubmit = JobBuilder.newJob(JobHttpSubmit.class).withIdentity("job3", "group3")
                                                                  .usingJobData("jclUrl", "file:/home/jem/workspace/TestOOM/ECHO.xml")
                                                                  .usingJobData("jclType", "ant")

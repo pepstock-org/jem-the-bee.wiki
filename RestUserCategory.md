@@ -80,7 +80,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 To login into JEM, you need to provide the userid and password, using the following format:
 
-```
+```json
 {
   "userid" : "userid",
   "password" : "password"
@@ -91,7 +91,7 @@ To login into JEM, you need to provide the userid and password, using the follow
 
 JEM provides some information about a user logged into JEM, using the following format:
 
-```
+```json
 {
   "id" : "userid",
   "name" : "name of user",

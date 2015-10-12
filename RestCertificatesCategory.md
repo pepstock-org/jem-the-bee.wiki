@@ -83,7 +83,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 It's a collection of [certificates](#certificate) information:
 
-```
+```json
 [ cert1,..., certN]
 ``` 
 
@@ -91,7 +91,7 @@ It's a collection of [certificates](#certificate) information:
 
 A certificate is described by the following JSON format:
 
-```
+```json
 {
   "alias" : "alias name",
   "issuer" : "C=http, ST=jem, L=pepstock, O=org, CN=cn",

@@ -1,4 +1,3 @@
-
 # Parallel Computing #
 
 (quoted from [Parallel Computing](http://en.wikipedia.org/wiki/Parallel_computing) definition in Wikipedia)
@@ -9,7 +8,7 @@ Parallel computing is a form of computation in which many calculations are carri
 
 Traditionally, computer software has been written for serial computation.
 To solve a problem, an algorithm is constructed and implemented as a serial stream of instructions.
-These instructions are executed on a central processing unit on one computer. Only one instruction may execute at a time—after that instruction is finished, the next is executed.
+These instructions are executed on a central processing unit on one computer. Only one instruction may execute at a time, after that instruction is finished, the next is executed.
 
 
 Parallel computing, on the other hand, uses multiple processing elements simultaneously to solve a problem. This is accomplished by breaking the problem into independent parts so that each processing element can execute its part of the algorithm simultaneously with the others.
@@ -64,19 +63,19 @@ An exception is when a data description is defined together with a datasource (i
 All other resources (JDBC, HTTP, JMS, FTP) will be used from grid, connecting directly to resources.
 
 
-To access to JNDI context from task, it is _mandatory_ to use the static method `UniqueInitialContext.getContext()`, which can get safe the intial context cross threads (because JPPF server is a multithreading framework).
+To access to JNDI context from task, it is _mandatory_ to use the static method `UniqueInitialContext.getContext()`, which can get safe the initial context cross threads (because JPPF server is a multi-threading framework).
 
 
 Standard output and error streams, produced by task, are redirected to job in execution on JEM node and stored on output of job.
 
 ### Data Description usage ###
 
-Dependeing on business use cases, a task can do many things. JEM and [JPPF](http://www.jppf.org/) try to help the business logic execution on grid, providing some features.
+Depending on business use cases, a task can do many things. JEM and [JPPF](http://www.jppf.org/) try to help the business logic execution on grid, providing some features.
 Usually a task needs data to perform own business logic.
 
-In a parallel environment you should split all data that you needs in several pieces (or chunks) that every task can read and use. JEM can providie this feature, creating several piece of a file, assigning one to every task. This works only with data
-descritpions that represent a single file, because a random access file is used.
-But usually it's not enough to split in parts with the same lenght because data often are different length. Passing to JEM a delimiter char, JEM can split the file using this delimiter so the reading from task is always consistent.
+In a parallel environment you should split all data that you needs in several pieces (or chunks) that every task can read and use. JEM can provide this feature, creating several piece of a file, assigning one to every task. This works only with data
+descriptions that represent a single file, because a random access file is used.
+But usually it's not enough to split in parts with the same length because data often are different length. Passing to JEM a delimiter char, JEM can split the file using this delimiter so the reading from task is always consistent.
 
 Because parallel tasks are anyway seen as a unique unit of work, and because usually a task writes data for further computings, JEM provides the features to split a output stream in different pieces to gie to tasks, and their ending to merge all results in the data description defined for that.
 
@@ -96,27 +95,25 @@ This task accepts 3 attributes:
     * _`java escape char`_: for example `\r` says to use LF as delimiter for chunks
     * _`hexadecimal byte`_: for example `0x00` says to use x'00' as delimiter for chunks
   * **`delimiterString`**: is optional attribute that represent the string to use to split file in chunks.
-  * **`chunckableDataDescription`**: is optional attribute that represent the name of data description to be splitted in several pieces for tasks. Data dscription must exist and indicates a single file. To calculate the lenght of chunks, it divides the length of file for number of parallel task (argument of [Apache ANT](http://ant.apache.org/) task) and searches the delimititer to have the consistent chunks. This calculation can reduce the number of tasks to execute, overriding the value passed by [Apache ANT](http://ant.apache.org/) task.
+  * **`chunckableDataDescription`**: is optional attribute that represent the name of data description to be splitted in several pieces for tasks. Data description must exist and indicates a single file. To calculate the length of chunks, it divides the length of file for number of parallel task (argument of [Apache ANT](http://ant.apache.org/) task) and searches the delimiter to have the consistent chunks. This calculation can reduce the number of tasks to execute, overriding the value passed by [Apache ANT](http://ant.apache.org/) task.
   * **`mergedDataDescription`**: is optional attribute that represent the name of data description to be used where it will merge the result of all tasks, after their execution. It merges only if all tasks end correctly, without any exception.
 
 
 Following some examples which explain HOW-TO.
 
 ### How to use datasource attribute ###
-```
+```xml
 <taskdef name="jppf" classname="org.pepstock.jem.jppf.StepJPPF"/>
               
 <target name="execute">
      <jppf runnable="test.MyJPPFTask" parallelTaskNumber="5" datasource="jppf">
-<dataSource name="jppf" resource="JPPFLocalhost"/>
-         ….
-         ….
+		<dataSource name="jppf" resource="JPPFLocalhost"/>
      </jppf>
 </target>
 ```
 
 ### How to use address attribute ###
-```
+```xml
 <taskdef name="jppf" classname="org.pepstock.jem.jppf.StepJPPF"/>
               
 <target name="execute">
@@ -127,7 +124,7 @@ Following some examples which explain HOW-TO.
 
 ### How to load configuration as properties file ###
 
-```
+```xml
 <taskdef name="jppf" classname="org.pepstock.jem.jppf.StepJPPF"/>
             
 <target name="execute">
@@ -146,7 +143,7 @@ main.jppf.server.host=localhost
 ```
 
 ### How to split a file for parallel tasks ###
-```
+```xml
 <taskdef name="jppf" classname="org.pepstock.jem.jppf.StepJPPF"/>
 		
 <target name="execute">
@@ -165,7 +162,7 @@ main.jppf.server.host=localhost
 ```
 
 Here is java source code of task:
-```
+```java
 /* (non-Javadoc)
  * @see java.lang.Runnable#run()
  */
@@ -192,7 +189,7 @@ public void run() {
 
 ### How to merge into a file results of parallel tasks ###
 
-```
+```xml
 <taskdef name="jppf" classname="org.pepstock.jem.jppf.StepJPPF"/>
 		
 <target name="execute">
@@ -211,7 +208,7 @@ public void run() {
 ```
 
 Here is java source code of task:
-```
+```java
 /* (non-Javadoc)
  * @see java.lang.Runnable#run()
  */
@@ -234,11 +231,10 @@ public void run() {
 
 ## JEM meets JPPF by Spring Batch ##
 
-
 To use [JPPF](http://www.jppf.org/) in [SpringBatch](http://static.springsource.org/spring-batch/) on JEM environment, there is a specific [SpringBatch](http://static.springsource.org/spring-batch/) tasklet **`org.pepstock.jem.jppf.JPPFTasklet`**.
 
 
-The tasklet accepts all data descriptions (as a nornal JEM tasklet) and a specific bean **`org.pepstock.jem.jppf.JPPFBean`**, with the following information:
+The tasklet accepts all data descriptions (as a normal JEM tasklet) and a specific bean **`org.pepstock.jem.jppf.JPPFBean`**, with the following information:
 
 
   * **`runnable`**: is mandatory attribute that represents fully class name to execute on [JPPF](http://www.jppf.org/) grid. Could be both `java.lang.Runnable` or `org.jppf.server.protocol.JPPFTask`.
@@ -249,14 +245,14 @@ The tasklet accepts all data descriptions (as a nornal JEM tasklet) and a specif
     * _`java escape char`_: for example `\r` says to use LF as delimiter for chunks
     * _`hexadecimal byte`_: for example `0x00` says to use x'00' as delimiter for chunks
   * **`delimiterString`**: is optional attribute that represent the string to use to split file in chunks.
-  * **`chunckableDataDescription`**: is optional attribute that represent the name of data description to be splitted in several pieces for tasks. Data dscription must exist and indicates a single file. To calculate the lenght of chunks, it divides the length of file for number of parallel task (argument of [Apache ANT](http://ant.apache.org/) task) and searches the delimititer to have the consistent chunks. This calculation can reduce the number of tasks to execute, overriding the value passed by [Apache ANT](http://ant.apache.org/) task.
+  * **`chunckableDataDescription`**: is optional attribute that represent the name of data description to be splitted in several pieces for tasks. Data description must exist and indicates a single file. To calculate the length of chunks, it divides the length of file for number of parallel task (argument of [Apache ANT](http://ant.apache.org/) task) and searches the delimiter to have the consistent chunks. This calculation can reduce the number of tasks to execute, overriding the value passed by [Apache ANT](http://ant.apache.org/) task.
   * **`mergedDataDescription`**: is optional attribute that represent the name of data description to be used where it will merge the result of all tasks, after their execution. It merges only if all tasks end correctly, without any exception.
 
 
 Following some examples which explain HOW-TO.
 
 ### How to use datasource attribute ###
-```
+```xml
 <beans:bean id="jppf" class="org.pepstock.jem.jppf.JPPFTasklet">
 	<beans:property name="bean" ref="jppf.bean" />
 	<beans:property name="dataSourceList">
@@ -280,7 +276,7 @@ Following some examples which explain HOW-TO.
 ```
 
 ### How to use address attribute ###
-```
+```xml
 <beans:bean id="jppf" class="org.pepstock.jem.jppf.JPPFTasklet">
 	<beans:property name="bean" ref="jppf.bean" />
 	<beans:property name="dataDescriptionList">
@@ -299,7 +295,7 @@ Following some examples which explain HOW-TO.
 ```
 
 ### How to split a file for parallel tasks ###
-```
+```xml
 <beans:bean id="jppf" class="org.pepstock.jem.jppf.JPPFTasklet">
 	<beans:property name="bean" ref="jppf.bean" />
 	<beans:property name="dataSourceList">
@@ -336,7 +332,7 @@ Following some examples which explain HOW-TO.
 ```
 
 Here is java source code of task (the same task used for [Apache ANT](http://ant.apache.org/)):
-```
+```java
 /* (non-Javadoc)
  * @see java.lang.Runnable#run()
  */
@@ -363,7 +359,7 @@ public void run() {
 
 ### How to merge into a file results of parallel tasks ###
 
-```
+```xml
 <beans:bean id="jppf" class="org.pepstock.jem.jppf.JPPFTasklet">
 	<beans:property name="bean" ref="jppf.bean" />
 	<beans:property name="dataSourceList">
@@ -399,7 +395,7 @@ public void run() {
 ```
 
 Here is java source code of task (the same task used for [Apache ANT](http://ant.apache.org/)):
-```
+```java
 /* (non-Javadoc)
  * @see java.lang.Runnable#run()
  */
@@ -424,9 +420,9 @@ public void run() {
 
 To use [JPPF](http://www.jppf.org/) in [SpringBatch](http://static.springsource.org/spring-batch/) on JEM environment, there is a specific [SpringBatch](http://static.springsource.org/spring-batch/) tasklet **`org.pepstock.jem.jppf.JPPFTasklet`**.
 
-With the extensible XML authoring (for all detailed information please see [here](http://code.google.com/p/jem-the-bee/wiki/JCLReferenceUsingSpringBatch#Extensible_XML_authoring_by_JEM)), a new XML tag has been created and you can use as following:
+With the extensible XML authoring (for all detailed information please see [here](http://code.google.com/p/jem-the-bee/wiki/JCLReferenceUsingSpringBatch#extensible-xml-authoring-by-jem)), a new XML tag has been created and you can use as following:
 
-```
+```xml
 <jem:jppf-tasklet id="test">
      <jem:jppf-configuration runnable="org.pepstock.jem.testjppf.SimpleJPPFTask" address="localhost:11111" parallelTaskNumber="5"/>
 </jem:jppf-tasklet>
@@ -434,7 +430,7 @@ With the extensible XML authoring (for all detailed information please see [here
 
 `jppf-configuration` element configures the connection to JPPF grid. It's also possible to use a common resource (for JPPF) as following:
 
-```
+```xml
 <jem:jppf-tasklet id="test">
      <jem:jppf-configuration runnable="org.pepstock.jem.testjppf.SimpleJPPFTask"  parallelTaskNumber="5"/>
      <jem:dataSource name="JPPF" resource="JPPFLocalhost"/>
@@ -443,7 +439,7 @@ With the extensible XML authoring (for all detailed information please see [here
 
 It is also possible to configure JPPF by a properties file (using all properties metioned by JPPF configuration documentation), using datadescription, as following:
 
-```
+```xml
 <jem:jppf-tasklet id="test">
      <jem:jppf-configuration runnable="org.pepstock.jem.testjppf.SimpleJPPFTask" parallelTaskNumber="5"/>
      <jem:dataDescription name="JPPF-CONFIG" disposition="SHR">
@@ -454,7 +450,7 @@ It is also possible to configure JPPF by a properties file (using all properties
 
 Inside of `jppf-tasklet`, you can configure all datadescriptions, datasets, locks and datasources necessary for your business logic, as following:
 
-```
+```xml
 <jem:jppf-tasklet id="test">
      <jem:jppf-configuration runnable="org.pepstock.jem.testjppf.JPPFTaskDatasource" address="localhost:11111"/>
      <jem:dataSource name="JUNIT_JDBC_JEM" resource="JUNIT_JDBC_JEM"/>

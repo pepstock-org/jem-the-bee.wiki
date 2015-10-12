@@ -126,7 +126,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 It's a collection of [nodes](#node) information:
 
-```
+```json
 [ node1,..., nodeN]
 ``` 
 
@@ -134,7 +134,7 @@ It's a collection of [nodes](#node) information:
 
 A node is described by the following JSON format:
 
-```
+```json
 {
   "hostname" : "host name",
   "ipaddress" : "IP address",

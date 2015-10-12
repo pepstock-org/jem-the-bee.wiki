@@ -1,7 +1,7 @@
 
 # Clustering #
 
-JEM clustering is based on [Hazelcast](http://www.hazelcast.com/). Each cluster member (calles _node_) has the same rights and responsibilities of the others (with the exception of the oldest member, that we are going to see in details): this is because [Hazelcast](http://www.hazelcast.com/) implements a peer-to-peer clustering, so that there's no "master" node.
+JEM clustering is based on [Hazelcast](http://www.hazelcast.com/). Each cluster member (called _node_) has the same rights and responsibilities of the others (with the exception of the oldest member, that we are going to see in details): this is because [Hazelcast](http://www.hazelcast.com/) implements a peer-to-peer clustering, so that there's no "master" node.
 
 ![http://www.pepstock.org/resources/01-00-cluster.png](http://www.pepstock.org/resources/01-00-cluster.png)
 
@@ -35,7 +35,7 @@ Here is a diagram of the various nodes' statuses:
 |Status|Description|
 |:-----|:----------|
 | **STARTING** |in start up phase, node registers itself with this status|
-| **INACTIVE** |it’s ready to take JCL to execute|
+| **INACTIVE** |it's ready to take JCL to execute|
 | **ACTIVE** |the job is running and the node is managing it|
 | **DRAINING** |operators perform drain command to node, to block any processing, but the node was ACTIVE and a job is still running|
 | **DRAINED** |operators block any processing of this node|
@@ -90,7 +90,7 @@ When a job is moved into output queue, the _submitter_ will receive a "job ended
 
 # File-systems #
 
-In addition to a memory data sharing, one of most important requirements for JEM is to use a global file system (GFS). The main goal is to be able to store data on a common file system so that all jobs could manage them (reading and writing). Nevertheless a GFS is not mandatory, if you desire to have all data spread on all machines and configuring JEM to have separate Environment, by specific Domains and Affinties.
+In addition to a memory data sharing, one of most important requirements for JEM is to use a global file system (GFS). The main goal is to be able to store data on a common file system so that all jobs could manage them (reading and writing). Nevertheless a GFS is not mandatory, if you desire to have all data spread on all machines and configuring JEM to have separate Environment, by specific Domains and Affinities.
 
 Anyway a GFS is suggested to be used to put the keys and keystores for encryption and licenses used by JEM.
 
@@ -101,7 +101,7 @@ Following folders should be configured:
   * **data** path where all datasets will be stored
   * **output** path where JEM nodes will store all output produced by job, during its execution (see next section about output management)
   * **sources** path where JCL sources are stored. This is necessary for usual import and include statements of JCL
-  * **library** path where all native system libraries (like .dll, .so) that are nedded by the executable files present in the binary folder should be stored
+  * **library** path where all native system libraries (like .dll, .so) that are needed by the executable files present in the binary folder should be stored
   * **binary** path where all the executable files (like .exe, .cmd, .sh ) that are called by the JCL should be stored
   * **classpath** path where all the library (like jar, zip), needed at runtime to accomplished a JCL, should be stored
   * **`persistence`** contains the following directories structure:

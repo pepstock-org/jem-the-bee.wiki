@@ -331,7 +331,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 It's a collection of [nodes](#node) information:
 
-```
+```json
 [ node1,..., nodeN]
 ``` 
 
@@ -339,7 +339,7 @@ It's a collection of [nodes](#node) information:
 
 A node is described by the following JSON format:
 
-```
+```json
 {
   "hostname" : "host name",
   "ipaddress" : "IP address",
@@ -377,7 +377,7 @@ A node is described by the following JSON format:
 
 A set of attributes that you can change and described by the following JSON format:
 
-```
+```json
 {
   "domain" : "domain name",
   "affinity" : "list of affinities, comma separated",
@@ -390,7 +390,7 @@ A set of attributes that you can change and described by the following JSON form
 
 A set of attributes that node will use if you apply the affinity policy file and described by the following JSON format:
 
-```
+```json
 {
   "affinity" : [ "collection of affinities" ],
   "memory" : amount of memory available for node (Integer),

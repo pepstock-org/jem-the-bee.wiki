@@ -1,4 +1,3 @@
-
 # Introduction #
 
 This section wants to show some key performance indicators collecting during the JEM tests (on machine with 4 cores, 4GB of memory, SUN JDK 1.6).

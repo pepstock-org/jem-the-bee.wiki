@@ -1,7 +1,6 @@
-
 # Process building #
 
-JEM node's goal is to execute a job, defined by its JCL, on the machine where the node is running on. Each node can execute  many jobs at a time, using the node configuration property (you can update by web user interface) or with an affintiy loader (if defined). To avoid to have memory leaks or other problems inside the node itself, it creates a new process every time. In this way, it's also possible to cancel the job during its execution.
+JEM node's goal is to execute a job, defined by its JCL, on the machine where the node is running on. Each node can execute  many jobs at a time, using the node configuration property (you can update by web user interface) or with an affinity loader (if defined). To avoid to have memory leaks or other problems inside the node itself, it creates a new process every time. In this way, it's also possible to cancel the job during its execution.
 
 ![http://www.pepstock.org/resources/01-05-processing.png](http://www.pepstock.org/resources/01-05-processing.png)
 
@@ -28,7 +27,7 @@ Due to JEM starts a new process every time, OS can return different return codes
 ## Shells ##
 
 JEM executes a job starting new process. To do that, it must use a shell which is based on OS where JEM is running on.
-Java provides the feature that Process class is able to choose the right shell, based on OS, without any specification by user. But we found some little problem to redirect correctly standard output and error without specifuing any shell.
+Java provides the feature that Process class is able to choose the right shell, based on OS, without any specification by user. But we found some little problem to redirect correctly standard output and error without specifying any shell.
 
 For this reason JEM uses [BASH](http://www.gnu.org/software/bash/) shell to execute job on UNIX like system and uses the usual `cmd.exe` shell on Windows.
 Due to fact that [BASH](http://www.gnu.org/software/bash/) is the default shell in some OS, it's necessary that JEM is able to call it. On Unix system, with the right JCL factories configuration, it is possible to launch jobs with another user, by `sudo`. For more information, have a look to security page how it works.
@@ -41,7 +40,7 @@ JEM node manages all output produced by the job, both standard error and standar
 
 The JCL file contains the code used for that job. Here's an ANT JCL file example:
 
-```
+```xml
 <project name="JEMSTO1" default="run" basedir=".">
     <description>test</description>
 

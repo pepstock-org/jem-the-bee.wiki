@@ -1,8 +1,6 @@
-_How to use JEM, the Bee Stand-Alone Sandbox (JSAS)_
-
 # JEM, the Bee Stand-Alone Sandbox (JSAS) #
 
-We created a Jem, the Bee sanbox to give you an environment already configured and working.
+We created a JEM, the Bee sandbox to give you an environment already configured and working.
 
 You can get it from [download page](http://www.pepstock.org/download/jem-v2.0-centos-x64-sandbox.ova)
 

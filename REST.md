@@ -26,7 +26,7 @@ Anyway HTTP basic authentication approach is implemented. See below different cl
 
 See here part of `web.xml` which configures Jersey:
 
-```
+```xml
  <!-- **********************************************************
   | Startup of REST, component of JEM                          |
   ********************************************************** -->
@@ -70,7 +70,7 @@ The URI to use to access to JEM by REST is the following:
 
 Here are same samples how to instantiate the clients, passing the base URI (`[http|https]://[JEM_web_server][:port]/[JEM context]/[JEM Rest context]`) of REST server:
 
-```
+```java
 RestClient singleClient = new SingleRestCliet("https://jemhost.pepstock.org:8080/jem/rest");
 ...
 RestClient multiClient = new MultiRestCliet("https://jemhost.pepstock.org:8080/jem/rest");
@@ -83,7 +83,7 @@ RestClient basicAuthClient = new HTTPBaseAuthRestClient("https://jemhost.pepstoc
 
 The path of JEM services are composed by 3 main parts:
 
- 1. the first part of the path is the category of the service (i.e. jobs, nodes,)
+ 1. the first part of the path is the category of the service (i.e. jobs, nodes)
  1. the second part is the service itself.
  1. the rest of the path (if there is) contains all parameters (defined as part of the path) passed to the service
 

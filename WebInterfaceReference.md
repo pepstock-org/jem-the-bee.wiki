@@ -1,5 +1,3 @@
-
-
 # JEM, the BEE Web Interface #
 
 JEM provide a web site that is it's main interface.
@@ -39,7 +37,7 @@ After logon, you will see the JEM home page:
   1. This area displays a brief overview of the JEM environment, like the name, the jobs, the nodes count and the uptime of the environment
   1. Contains the current logged user details
   1. _Logoff_ button, this terminate the session and bring you back to login page
-  1. Main tab panel: from this you can access to all JEM functions (note: the number of available panels depends on user rights, see [Roles](WebInterfaceReference#Roles_view) section below)
+  1. Main tab panel: from this you can access to all JEM functions (note: the number of available panels depends on user rights, see [Roles](WebInterfaceReference#roles-view) section below)
   1. Messages history (infos, errors, ...). See [Notifications Area](WebInterfaceReference#Notifications_area) below.
   1. About & Licenses: displays the credits and the currently installed licenses
 
@@ -64,7 +62,7 @@ In some JEM pages you may encounter a searcher, usually with a table and some ac
 ![http://www.pepstock.org/wiki/webui/Searcher-Action-Table.png](http://www.pepstock.org/wiki/webui/Searcher-Action-Table.png)
 
   1. Search bar (with Search button) 1b. History: click here if you want to browse your past search
-  1. Table headers. You can sort table content by the colum value (click, re-click to reverse order) or set a filter on it (see [Search bar / Table headers](WebInterfaceReference#Search_bar_/_Table_headers) below)
+  1. Table headers. You can sort table content by the colum value (click, re-click to reverse order) or set a filter on it (see [Search bar / Table headers](WebInterfaceReference#search-bar--table-headers) below)
   1. Action buttons. Based on the currently active view, you can do some actions on one or more elements in table.
 
 ### Search bar / Table headers ###
@@ -77,7 +75,7 @@ If you want to search something or filter results, you can:
 
 ![http://www.pepstock.org/wiki/webui/Searcher-free-text.png](http://www.pepstock.org/wiki/webui/Searcher-free-text.png)
 
-  * mouse over a table header, if the search can be filtered by the field a popup prompt you for a value. Type what you need, then strike _Enter_ key to put it in the search bar (with right sintax), or _Esc_ key if you want to closes the prompt
+  * mouse over a table header, if the search can be filtered by the field a popup prompt you for a value. Type what you need, then strike _Enter_ key to put it in the search bar (with right syntax), or _Esc_ key if you want to closes the prompt
 
 ![http://www.pepstock.org/wiki/webui/Searcher-header.png](http://www.pepstock.org/wiki/webui/Searcher-header.png)
 
@@ -123,15 +121,15 @@ The UI offer different views:
 ![http://www.pepstock.org/wiki/webui/Views-tabpanel.png](http://www.pepstock.org/wiki/webui/Views-tabpanel.png)
 
   * The home page, with some general concepts
-  * Job life cycle views (_[Input](WebInterfaceReference#INPUT_view)_, _[Running](WebInterfaceReference#RUNNING_view)_, _[Output](WebInterfaceReference#OUTPUT_view)_, _Routing_ queues and job _[Status](WebInterfaceReference#STATUS_view)_)
-  * _[Nodes](WebInterfaceReference#Nodes_view)_ monitoring
-  * _[Swarm](WebInterfaceReference#Swarm_view)_ management
-  * _[Roles](WebInterfaceReference#Roles_view)_ management
-  * Common _[Resource](WebInterfaceReference#Resources_view)_ management
-  * _[Explorer](WebInterfaceReference#Explorer_view)_ let you to view files from Global File System
-  * _[Administration](WebInterfaceReference#Administration_view)_
+  * Job life cycle views (_[Input](WebInterfaceReference#input-view)_, _[Running](WebInterfaceReference#running-view)_, _[Output](WebInterfaceReference#output-view)_, _Routing_ queues and job _[Status](WebInterfaceReference#status-view)_)
+  * _[Nodes](WebInterfaceReference#nodes-view)_ monitoring
+  * _[Swarm](WebInterfaceReference#swarm-view)_ management
+  * _[Roles](WebInterfaceReference#roles-view)_ management
+  * Common _[Resource](WebInterfaceReference#resources-view)_ management
+  * _[Explorer](WebInterfaceReference#explorer-view)_ let you to view files from Global File System
+  * _[Administration](WebInterfaceReference#administration-view)_
 
-Of course, not all user can see all of these beacause they are based on user's authorization.
+Of course, not all user can see all of these because they are based on user's authorization.
 
 ### Job life-cycle views ###
 
@@ -162,7 +160,7 @@ Here is a sample standard error and output of job:
 
 ![http://www.pepstock.org/wiki/webui/Jobs-output.png](http://www.pepstock.org/wiki/webui/Jobs-output.png)
 
-#### Input view ####
+####Input view
 
 In this view you can see all jobs in input queue, waiting for execution.
 
@@ -181,7 +179,7 @@ After searching of jobs, you can see the list of jobs as following:
 In this view, you can see the following attributes of jobs in input queue:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?) type. JEM can manage more than one JCL. In the example is Ant
+  * **Type**: [JCL](Concepts#whats-a-jcl) type. JEM can manage more than one JCL. In the example is Ant
   * **User**: user who submitted the job (or the surrogate one)
   * **Environment**: name of JEM group (always the same in this queue) `*`
   * **Domain**: domain that job needs to be executed `*`
@@ -213,7 +211,7 @@ An additional action is also available:
 
   * **Submit**, you can submit jobs uploading the JCLs directly from web browser
 
-##### Submitting jobs #####
+#####Submitting jobs
 
 In the _Input_ panel, you could also find an action to submit jobs by uploading JCLs. The job will use the User Id and the Organizational Unit of the user that is logged in.
 
@@ -233,7 +231,7 @@ Click _Submit_ button and you will be notified if everything has gone well or if
 
 The multi file drag & drop submitter is not proposed if JEM detect that the web browser you're using doesn't support Ajax upload.
 
-#### Running view ####
+####Running view
 
 In this view you can see all jobs in execution inside the JEM environment.
 After search, you can see the list of currently running jobs as following:
@@ -243,7 +241,7 @@ After search, you can see the list of currently running jobs as following:
 Jobs attributes available in this view are:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?) type. JEM can manage more than one JCL. In the example is ANT
+  * **Type**: [JCL](Concepts#whats-a-jcl) type. JEM can manage more than one JCL. In the example is ANT
   * **User**: user who submitted the job (or the surrogate one)
   * **Step**: job step name currently in execution
   * **Domain**: the domain that job is executing
@@ -258,7 +256,7 @@ After canceling, the job will move in output queue.
 ![http://www.pepstock.org/wiki/webui/warning.png](http://www.pepstock.org/wiki/webui/warning.png)
 **WARNING**: cancel a job execution mean that you kill job process! Pay attention about the files and the other resources used by killed job during execution because they could be corrupted.
 
-#### Output view ####
+####Output view
 
 This view show you the ended jobs. These jobs stay in output queue till one of following events will occurs:
 
@@ -272,7 +270,7 @@ After searching of jobs, you can see the list of jobs as following:
 The following attributes are available for jobs in output queue:
 
   * **Name**: job name
-  * **Type**: [JCL](Concepts#What's_a_JCL?) type
+  * **Type**: [JCL](Concepts#whats-a-jcl) type
   * **User**: user who submitted the job (or the surrogate one)
   * **Environment**: name of JEM group (always the same in this queue)
   * **Domain**: domain that job needed to be executed
@@ -293,7 +291,7 @@ Performing one of these actions, you can:
   * **Hold**, set the job "stocky" so archiving process can't remove it
   * **Release**, remove the hold status so that job can be removed by archiving process
 
-#### Status view ####
+####Status view
 
 In this view you can search for a job for its id or name on all queues (input, running, output, routing). No pattern is allowed. This view is very helpful to search for a job which you do not know its status.
 
@@ -303,7 +301,7 @@ After search, you can see on what queues its instances are, as following:
 
 No action is allowed on this view and you can only inspect the job.
 
-### Nodes view ###
+###Nodes view
 
 Nodes view can show all nodes (except web ones) of JEM cluster and their status.
 
@@ -328,14 +326,14 @@ Nodes can have the following attributes:
 
 `**` = editable property, but a defined [affinity loader](WebInterfaceReference#Affinity_loader) could override this setting
 
-#### Affinity loader ####
+####Affinity loader
 
 Nodes has some properties, called affinities. Several of these property values are computed at runtime, by running a script.
 
 To edit a Groovy or Javascript affinity loader script, you should go to administration view, edit the script and change:
 
 **JavaScript**
-```
+```javascript
 /**
  * Sets maximum number of parallel jobs
  */
@@ -355,7 +353,7 @@ If an Affinity loader is set, it periodically may change the parallel jobs and m
 ![http://www.pepstock.org/wiki/webui/warning.png](http://www.pepstock.org/wiki/webui/warning.png)
 To completely avoid that policies overrides the value set directly from user interface, change the policy setting to a value **less than 0** for parallelJobs and/or memory.
 
-#### Node details ####
+####Node details
 
 You can click on node name to see all details of nodes:
 
@@ -374,9 +372,9 @@ Performing one of these actions, you can:
   * **Start**, change the status of node from _Drained_ to _Active_ (if _Input_ queue contains suitable jobs) or _Inactive_ (if no suitable jobs found)
   * **Drain**, change the status of node from _Active_ (or _Inactive_) to _Drained_, so the node terminates the current job execution, then will stop and no longer execute jobs
 
-### Swarm view ###
+###Swarm view
 
-Swarm view can show the nodes of a particular JEM group that is different from the one you're logged in, but it's used by nodes from other different enviroments to exchange data.
+Swarm view can show the nodes of a particular JEM group that is different from the one you're logged in, but it's used by nodes from other different environments to exchange data.
 
 The typical Swarm use case is the job routing. As an example, a job for `Env-1` can be submitted to `Env-2`. This job, if the swarm is used between `Env-1` and `Env-2` will be routed to `Env-2`. Swarm act as a bridge between JEM environments.
 
@@ -437,9 +435,9 @@ You can remove a previously authorized IP address by clicking on it and then on 
 
 Remember to save configuration: click _Save_ button on bottom left corner.
 
-### Roles view ###
+###Roles view
 
-Roles views can show all roles and their defined permissions and users of JEM cluster. Out-of-the-box JEM creates 4 unremovable roles:
+Roles views can show all roles and their defined permissions and users of JEM cluster. Out-of-the-box JEM creates 4 un-removable roles:
 
   * **administrator**, with all permissions and you can only add or remove users
   * **grantor**, with all permissions to manage roles
@@ -471,22 +469,22 @@ You can choose what search the users can perform because not all users can see a
 
 ![http://www.pepstock.org/wiki/webui/Role-new-searches.png](http://www.pepstock.org/wiki/webui/Role-new-searches.png)
 
-Be carefull that the authorization is a regular expression.
+Be carefully that the authorization is a regular expression.
 
 Going on job execution, you can also define who can use the resources in JCLs:
 
 ![http://www.pepstock.org/wiki/webui/Role-new-datasources.png](http://www.pepstock.org/wiki/webui/Role-new-datasources.png)
 
-Be carefull that the authorization is a regular expression.
+Be carefully that the authorization is a regular expression.
 
 To address the right resource, remember to indicate the kind as well, in the format `[type].[name]`.
-For a complete list of supported resources, see section [Resources](WebInterfaceReference#Resources_view) below.
+For a complete list of supported resources, see section [Resources](WebInterfaceReference#resources-view) below.
 
 The authorization on files must defined here as well:
 
 ![http://www.pepstock.org/wiki/webui/Role-new-files.png](http://www.pepstock.org/wiki/webui/Role-new-files.png)
 
-Be carefull that the authorization is a regular expression.
+Be carefully that the authorization is a regular expression.
 You can decide which kind of access you want to authorized, on the **data** path. This permissions are not used to access to other GFS paths (i.e. library). To grant the access to other GFS paths, please use _Administration GFS_ permissions. The access could be:
 
   * **Read**, for all files that job can read
@@ -515,7 +513,7 @@ The following attributes of roles are available:
   * **Removable**: `true` if role is a custom one and not out-of-the-box ones and you can remove it, `false` otherwise
   * **Permissions**: list of permissions of role
   * **Users**: list of users assigned to role
-  * **Modified**: date and time of last modifiy
+  * **Modified**: date and time of last modify
   * **Modified by**: user that last modify the role
 
 All roles can be checked to perform some actions on them. To do that, you must be authorized.
@@ -530,9 +528,9 @@ Performing one of these actions, you can:
   * **Remove**, remove a existing role, only if the role has removable to _true_. For this action, a confirmation popup will appear
   * **Clone**, clone a existing role and prompt a new name. Role _administrator_ is not clonable
 
-### Resources view ###
+###Resources view
 
-Resorces view can show all common resources that jobs can see and use during their execution.
+Resources view can show all common resources that jobs can see and use during their execution.
 
 In this view you can see all common resources of JEM cluster.
 
@@ -561,7 +559,7 @@ When you create a new resource, you have to decide what type of resource you wan
 
 ![http://www.pepstock.org/wiki/custom-resources/InstanceNameAndType.png](http://www.pepstock.org/wiki/custom-resources/InstanceNameAndType.png)
 
-Each resource type has its own attributes to be defined (descriptions are on its panel), as defined in XML [template](Resources#Template_XML_file).
+Each resource type has its own attributes to be defined (descriptions are on its panel), as defined in XML [template](Resources#template-xml-file).
 
 In this view, you can see the following attributes of resources:
 
@@ -581,14 +579,14 @@ Performing one of these actions, you can:
   * **Remove**, remove a existing resource. For this action, a confirmation popup will appear
   * **Clone**, clone a existing resource, you only need to choose a new unique name
 
-### Explorer view ###
+###Explorer view
 
 Explorer view let you to browse the directories of the JEM _Global File System_ directly from the web browser.
 
 The directories available for browsing are:
 
   * **Data**, contains the data files
-  * **Library**, contails the libraries files
+  * **Library**, contains the libraries files
   * **Sources**, contains the source code files
   * **Class**, contains the class files
   * **Binary**, contains the binary files
@@ -606,9 +604,9 @@ In _Data_ directory, you can also view the file content:
 
 ![http://www.pepstock.org/wiki/webui/Explorer-file_detail.png](http://www.pepstock.org/wiki/webui/Explorer-file_detail.png)
 
-### Administration view ###
+###Administration view
 
-This is the area where you can admin JEM. Usually regular users doesn't see this because it's only for administration purpose.
+This is the area where you can manage JEM. Usually regular users doesn't see this because it's only for administration purpose.
 
 If you think you need to go here and have no access rights, please contact your system administrator.
 
@@ -621,7 +619,7 @@ The administration section is divided into these subsection:
   * **Queues**, give you an overview of JEM queue sizes and some statistics
   * **Security**, manage all security things, like certificates management and encryption utility
 
-#### Cluster administration ####
+####Cluster administration
 
   * Configuration, where you can see and manage cluster configuration
   * Job Workload, where you can see workload statistics
@@ -629,7 +627,7 @@ The administration section is divided into these subsection:
   * Resource contention, if GRS is configured, you can see the current contentions among running jobs in the cluster
   * Redo statements, where you can see the complete list of statements done in cluster but not store in database for being persistent
 
-##### Configuration #####
+#####Configuration
 
 In this section you can edit the two main JEM configuration file directly from web interface, with a powerful, simple and self-explaining editor. Every change on these configuration file will be used only when the nodes will be restarted.
 
@@ -641,7 +639,7 @@ Hazelcast configuration file:
 
 ![http://www.pepstock.org/wiki/webui/Admin-Cluster-Configuration-2.png](http://www.pepstock.org/wiki/webui/Admin-Cluster-Configuration-2.png)
 
-##### Jobs Workload #####
+#####Jobs Workload
 
 This section is designed to have information about job state in time, on a per-minute and per-node basis.
 
@@ -657,13 +655,13 @@ If you click on node name, you can see the details for it:
 
 Note that a _Back_ button is present in upper right corner, to return to cluster overview.
 
-##### GFS usage #####
+#####GFS usage
 
 This view shows the current JEM _Global File System_ usage data, at the current time and over time, on a per-minute basis.
 
 ![http://www.pepstock.org/wiki/webui/Admin-Cluster-GFS.png](http://www.pepstock.org/wiki/webui/Admin-Cluster-GFS.png)
 
-##### Resource contention #####
+#####Resource contention
 
 This shows the flow of common resources contentions between jobs. The resources can be either data sets or locks.
 You can search in top par a resource name pattern to filter results.
@@ -671,32 +669,32 @@ See [GRS](GRS) page for more details.
 
 ![http://www.pepstock.org/wiki/webui/Admin-Cluster-Resource_contention.png](http://www.pepstock.org/wiki/webui/Admin-Cluster-Resource_contention.png)
 
-##### Redo statements #####
+#####Redo statements
 
 Displays the queue of database statements that are on hold because the database is not available.
 See [Persistence](Persistence) page for more details.
 
-#### Nodes ####
+####Nodes
 
   * Configuration, where you can see and manage single node configuration
   * Commands, where you can execute some command on single node and see the result
   * System status, provides a set of system performance indicators, as memory and cpu usage
   * Queues status, provides a set of queues indicators
 
-##### Configuration #####
+#####Configuration
 
 This panel let you to see the configuration files of each node which is part of current environment.
 Usage:
   1. Type a (part of) node name (or wildcard) and click _Search_ button
   1. Select the node you want inspect the configuration
   1. Select a tab between _Jem_ and _Affinity policy_
-  1. The corrisponding file will be shown
+  1. The corresponding file will be shown
 
 ![http://www.pepstock.org/wiki/webui/Admin-Nodes-Configuration.png](http://www.pepstock.org/wiki/webui/Admin-Nodes-Configuration.png)
 
 When the affinity file is changed, JEM node will be reloaded as soon as the file is saved.
 
-##### Commands #####
+#####Commands
 
 You can execute from here a set of remote commands on a node, and see the output directly on web browser.
 
@@ -709,11 +707,11 @@ Usage:
   1. See the results
 
 At the moment, these commands can be performed:
-  * **Get Log**, shows the node log file. The amount of showed rows must be set in Apache Log4j configuration file. See [Apache & Log4j](ConfiguringJEMNodeApacheLog4j) for more details.
+  * **Get Log**, shows the node log file. The amount of showed rows must be set in Apache Log4j configuration file. See [Apache & Log4j](ConfiguringJEMCluster#apache-log4j) for more details.
   * **Exec Top**, execs the OS _top_ command (show the processes in execution on node)
   * **View cluster**, shows the Hazelcast message that summarizes the detected cluster nodes
 
-##### System status #####
+#####System status
 
 This view offer a table where you can see the node that are actually member of environment, with additional system data like:
 
@@ -743,7 +741,7 @@ Three graphs are also available to see the usage trend of:
 
 The _Back_ button in top right corner bring you back to summary.
 
-##### Queue status #####
+#####Queue status
 
 In this table you can see all the nodes and some data about it:
 
@@ -771,11 +769,11 @@ A graph for each queue is available to see the usage trend and the cost of queue
 
 The _Back_ button in top right corner bring you back to summary.
 
-#### Queues ####
+####Queues
 
 This section shows you some information about JEM queues, all based on Hazelcast framework.
 
-##### Current Status #####
+#####Current Status
 
 This view show a chart that give to you a look on JEM job queues and the real-time dimension of them. The job queues are _Input_, _Running_, _Output_ and _Routing_.
 
@@ -783,7 +781,7 @@ A per-node queues details are provided by the table at bottom.
 
 ![http://www.pepstock.org/wiki/webui/Admin-Queues-Status.png](http://www.pepstock.org/wiki/webui/Admin-Queues-Status.png)
 
-##### Statistics #####
+#####Statistics
 
 This panel contains the statistics and history data from the job queues point of view. All indicators are provided by Hazelcast and they give important information about internal use of these queues.
 A chart summarizes the queues sizes (on top) and the table on bottom shows:
@@ -806,7 +804,7 @@ For each queues displayed in the main panel, a detailed one is available and con
 
 The _Back_ button bring you back to main panel.
 
-##### Current Internals #####
+#####Current Internals
 
 This shows the size (in entries) of JEM internal queues:
 
@@ -818,17 +816,17 @@ This shows the size (in entries) of JEM internal queues:
 
 ![http://www.pepstock.org/wiki/webui/Admin-Queues-Current_Internals.png](http://www.pepstock.org/wiki/webui/Admin-Queues-Current_Internals.png)
 
-#### Security ####
+####Security
 
 This section manage everything related to security.
 
-Please see also [Roles](WebInterfaceReference#Roles_view) section for user and roles administration.
+Please see also [Roles](WebInterfaceReference#roles-view) section for user and roles administration.
 
-##### Certificates Manager #####
+#####Certificates Manager
 
 This subsection let you to manage JEM x509 user certificates to let job submission if JEM is configured to use _SocketInterceptor_.
 In this case, the job needs to be submitted with a private key that match a public key stored here. This is used only when the client try to connect to the JEM cluster, because otherwise the connection will be refused.
-See [Submitting jobs](Scripts#Submitting_jobs) & [keystore](Security#Keystores) for more info.
+See [Submitting jobs](Scripts#submitting-jobs) & [keystore](Security#keystores) for more info.
 
 The search bar on top let you to search certificates by alias:
 
@@ -843,10 +841,10 @@ If you want to add a new certificate, you can click on _Add_ button on top right
 
 You can also remove certificates: just select it and then click the _Remove_ button. A confirmation dialog will be displayed.
 
-##### Secret utility #####
+#####Secret utility
 
 This tool simply offer a way to encrypt and hash a secret pass-phrase (password).
-You can use it to crypt a password that is used somewhere you don't want the password to be in clear.
+You can use it to encrypt a password that is used somewhere you don't want the password to be in clear.
 
 Main use case for this features is when you want to define or update a resource by a batch, using the extended ANT utilities.
 

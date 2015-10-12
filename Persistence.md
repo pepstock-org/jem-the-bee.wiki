@@ -1,5 +1,3 @@
-
-
 # Configuration #
 
 The JEM entities persistence must be configured both [Hazelcast](http://www.hazelcast.com/) and _jem-env.xml_ configuration file.
@@ -8,7 +6,7 @@ In [Hazelcast](http://www.hazelcast.com/), it's mandatory to configure the persi
 
 The following sample is used to configure the input queue (see `org.pepstock.jem.node.persistence.InputMapManager` class name).
 
-```
+```xml
 <map-store enabled="true">
     <!-- Name of the class implementing MapLoader and/or MapStore. The class 
          should implement at least of these interfaces and contain no-argument constructor. 
@@ -37,17 +35,17 @@ The database is used to make persistent the following:
 
 A database is shared among cluster's nodes. Each node of the cluster must then have the same database configuration. Here is a sample:
 
-```
-    <database>
-        <driver>com.mysql.jdbc.Driver</driver>
-        <url>jdbc:mysql://10.10.10.10:3306/JEM</url>
-        <user>jem</user>
-        <password>ASKJDPouisadalseioqwe</password>
-        <properties>
-            <property name="key" value="value">
-            </property>
-        </properties>
-    </database>
+```xml
+<database>
+   <driver>com.mysql.jdbc.Driver</driver>
+   <url>jdbc:mysql://10.10.10.10:3306/JEM</url>
+   <user>jem</user>
+   <password>ASKJDPouisadalseioqwe</password>
+   <properties>
+      <property name="key" value="value">
+      </property>
+   </properties>
+</database>
 ```
 
 ![http://www.pepstock.org/resources/warning.png](http://www.pepstock.org/resources/warning.png) Attention that the database (or schema) must be created with the capability to be case sensitive. For example, for MySql, use the following sample:

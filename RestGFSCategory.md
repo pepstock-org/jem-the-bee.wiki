@@ -107,7 +107,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 It's a collection of [GFS files](#gfs-file) information:
 
-```
+```json
 [ file1,..., fileN]
 ``` 
 
@@ -115,7 +115,7 @@ It's a collection of [GFS files](#gfs-file) information:
 
 A GFS file is described by the following JSON format:
 
-```
+```json
 {
   "name" : "name of file",
   "longName" : "relative path of file, with name of file",

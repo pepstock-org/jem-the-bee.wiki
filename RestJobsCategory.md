@@ -378,7 +378,7 @@ This section described the JSON format of the BODY parameters to use in the requ
 
 It's a collection of [job](#job) information:
 
-```
+```json
 [ job1,..., jobN]
 ``` 
 
@@ -386,7 +386,7 @@ It's a collection of [job](#job) information:
 
 A job is described by the following JSON format:
 
-```
+```json
 {
   "id" : "job id",
   "name" : "job name",
@@ -445,7 +445,7 @@ A job is described by the following JSON format:
 
 A job status is described by the following JSON format:
 
-```
+```json
 {
   "jobsInput" : [job1,..., jobN ],
   "jobsRunning" : [job1,..., jobN ],
@@ -458,7 +458,7 @@ A job status is described by the following JSON format:
 
 Updating a job, you should provide the following JSON format:
 
-```
+```json
 {
   "affinity" : "list of affinity tags, comma separeted",
   "memory" : amount of requested memory (Integer),
@@ -472,7 +472,7 @@ Updating a job, you should provide the following JSON format:
 
 Tree of output file produced by job is described by the following JSON format:
 
-```
+```json
 {
   "jclContent" : "JCL content",
   "firstLevelItems" : [ outputl item 1, ..., output itemN ],
@@ -484,7 +484,7 @@ Tree of output file produced by job is described by the following JSON format:
 
 The single requested item (to get the content) is described by the following JSON format:
 
-```
+```json
 {
   "label" : "name of output file",
   "parent" : "null if is the first level otherwise in which subfolfer the output file is present",
@@ -496,7 +496,7 @@ The single requested item (to get the content) is described by the following JSO
 
 The job system activity when the job is running is described by the following JSON format:
 
-```
+```json
 {
   "active" : true is job is really ruunning (Boolean),
   "cpu" : amount of consumed CPU in seconds (Integer),

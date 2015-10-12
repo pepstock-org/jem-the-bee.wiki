@@ -34,6 +34,7 @@ You can use the sidebar on left side to navigate, if you're a beginner you shoul
     * [BASH](BASH_as_JCL)
     * [Windows CMD](CMD_as_JCL)
     * [Windows PowerShell](PS_as_JCL)
+	* [Generic JCL script](Generic_JCL_Script_Factory)    
     * [BPMN2 by jBPM](JBossJBPM_as_JCL)
   * User Interfaces
     * [Web Interface User Guide](WebInterfaceReference)

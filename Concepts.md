@@ -10,7 +10,7 @@ Many batch jobs are run in parallel and JCL is used to control the operation of 
   * During job processing: to control step execution and standardize output
   * After job processing: to free all resources used by the completed jobs, making the resources available to other jobs.
 
-Have a look about how a [BEE](FAQ#What_are_components_of_batch_execution_enviroment?.md) should be built.
+Have a look about how a [BEE](FAQ##what-are-components-of-batch-execution-enviroment) should be built.
 
 
 # What's a JOB? #
@@ -58,4 +58,4 @@ In JCL, there is a "card" to identify the job. Defines how the job as a whole is
   1. providing GDG implementation
   1. collecting all outputs produced by job
 
-Have a look to additional details about [JEM, the BEE](FAQ#What's_JEM,_the_BEE?.md)!
+Have a look to additional details about [JEM, the BEE](FAQ#whats-jem-the-bee)!

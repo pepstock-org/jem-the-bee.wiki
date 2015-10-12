@@ -111,7 +111,7 @@ On Unix-like systems, the JEM can be configured at the node level in order to us
 > In addition, it is also necessary that each user authorized to perform jobs on the node is also a member of the same group to which the jem user belong. This is because the job reads from (and writes to) GFS.
 Be carefull that if you want to run job execution with "su" functionality you must tell it to JEM via configuration. In detail you must set in the jem-env.xml (under the GFS/persistence/TEST-Env/config folder) the following (that means you want to perform su command):
 
-```
+```xml
         <factories>
                 <factory className="org.pepstock.jem.ant.AntFactory">
                         <!-- if needed you can set property here and call them on JCL as ${property.name} -->

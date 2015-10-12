@@ -392,14 +392,13 @@ The jem\_create\_node command as we have already seen, update the ${jem.home} fo
     * **`web`**
       * **jem\_gwt.war (the war relative to the web application used to manage the TEST-env environment.)**
 
-For any detail about cluster configuration files see [Cluster configuration](Configuring_JEM_Cluster). For any detail about keystores see [Security](Security). For any detail about global file system see[GFS](Overview#File-systems)
+For any detail about cluster configuration files see [Cluster configuration](Configuring_JEM_Cluster). For any detail about keystores see [Security](Security#cluster-security). For any detail about global file system see[GFS](Overview#file-systems)
 
 # Access Maint #
 
 For debug or maintainance purposes it's possible to start JEM node in **access maint**, setting a boolean system property, as following:
 
 ```
-
 java org.pepstock.jem.node.Main ... -Djem.access.maint=true ....
 
 ```
@@ -415,7 +414,6 @@ When debug or maintance is ended, restart node without the system property.
 JEM group can work with different versions of JEM on nodes but it's suggested to have the same level of version and release inside the group. JEM node checks during the startup if the version od node is the same of others. By default, the check generates a WARNING if there is a disalignment between versions. It's possible to block JEM node startup, setting a boolean system property, as following:
 
 ```
-
 java org.pepstock.jem.node.Main ... -Djem.check.version=true ....
 
 ```

@@ -7,11 +7,11 @@ Annotations, a form of metadata, provide data about a program that is not part o
 
 Annotations have a number of uses, among them:
 
-  * Information for the compiler — Annotations can be used by the compiler to detect errors or suppress warnings.
-  * Compile-time and deployment-time processing — Software tools can process annotation information to generate code, XML files, and so forth.
-  * Runtime processing — Some annotations are available to be examined at runtime.
+  * Information for the compiler - Annotations can be used by the compiler to detect errors or suppress warnings.
+  * Compile-time and deployment-time processing - Software tools can process annotation information to generate code, XML files, and so forth.
+  * Runtime processing - Some annotations are available to be examined at runtime.
 
-This lesson explains where annotations can be used, how to apply annotations, what predefined annotation types are available in the Java Platform, Standard Edition (Java SE API), how type annnotations can be used in conjunction with pluggable type systems to write code with stronger type checking, and how to implement repeating annotations.
+This lesson explains where annotations can be used, how to apply annotations, what predefined annotation types are available in the Java Platform, Standard Edition (Java SE API), how type annotations can be used in conjunction with pluggable type systems to write code with stronger type checking, and how to implement repeating annotations.
 
 # JEM annotations implementation #
 
@@ -29,69 +29,63 @@ This annotation can assign a stream (input or output, depends on the data descri
 
 Here is an example:
 
-```
-        @AssignDataDescription("INPUT")
-        private InputStream istream = null;
+```java
+   @AssignDataDescription("INPUT")
+   private InputStream istream = null;
        
-        @AssignDataDescription("OUTPUT")
-        private OutputStream ostream = null;
-
+   @AssignDataDescription("OUTPUT")
+   private OutputStream ostream = null;
 ```
 
 In the above example, JEM can assign to the fields the InputStream and OutputStream defined in the JCL, as following (ANT sample):
 
-```
+```xml
+   <dataDescription name="OUTPUT" disposition="NEW">
+      <dataSet name="gdg/jemtest(1)"/>
+   </dataDescription>
 
-        <dataDescription name="OUTPUT" disposition="NEW">
-            <dataSet name="gdg/jemtest(1)"/>
-        </dataDescription>
-
-        <dataDescription name="INPUT" disposition="SHR">
-            <dataSet name="gdg/jemtest(0)"/>
-        </dataDescription>
-
+   <dataDescription name="INPUT" disposition="SHR">
+      <dataSet name="gdg/jemtest(0)"/>
+   </dataDescription>
 ```
 
 Here is a SpringBatch sample:
 
-```
-        <!--
-                Data description list
-                INPUT-1 file
-         -->
-        <beans:bean id="INPUT-1" class="org.pepstock.jem.springbatch.tasks.DataDescription">
-           <beans:property name="name" value="INPUT" />
-           <beans:property name="disposition" value="SHR" />
-           <beans:property name="datasets">
-              <beans:list>
-                 <beans:bean class="org.pepstock.jem.springbatch.tasks.DataSet">
-                    <beans:property name="name" value="gdg/jemtest(0)" />
-                 </beans:bean>
-              </beans:list>
-           </beans:property>
-        </beans:bean>
+```xml
+   <!--
+    Data description list INPUT-1 file
+   -->
+   <beans:bean id="INPUT-1" class="org.pepstock.jem.springbatch.tasks.DataDescription">
+      <beans:property name="name" value="INPUT" />
+      <beans:property name="disposition" value="SHR" />
+      <beans:property name="datasets">
+         <beans:list>
+            <beans:bean class="org.pepstock.jem.springbatch.tasks.DataSet">
+               <beans:property name="name" value="gdg/jemtest(0)" />
+            </beans:bean>
+         </beans:list>
+      </beans:property>
+   </beans:bean>
 
-        <!--
-                Data description list
-                OUTPUT-1 file
-         -->
-        <beans:bean id="OUTPUT-1" class="org.pepstock.jem.springbatch.tasks.DataDescription">
-           <beans:property name="name" value="OUTPUT" />
-           <beans:property name="disposition" value="NEW" />
-           <beans:property name="datasets">
-              <beans:list>
-                 <beans:bean class="org.pepstock.jem.springbatch.tasks.DataSet">
-                    <beans:property name="name" value="gdg/jemtest(1)" />
-                 </beans:bean>
-              </beans:list>
-           </beans:property>
-        </beans:bean>
-
+   <!--
+    Data description list OUTPUT-1 file
+   -->
+   <beans:bean id="OUTPUT-1" class="org.pepstock.jem.springbatch.tasks.DataDescription">
+      <beans:property name="name" value="OUTPUT" />
+      <beans:property name="disposition" value="NEW" />
+      <beans:property name="datasets">
+         <beans:list>
+            <beans:bean class="org.pepstock.jem.springbatch.tasks.DataSet">
+               <beans:property name="name" value="gdg/jemtest(1)" />
+            </beans:bean>
+         </beans:list>
+      </beans:property>
+   </beans:bean>
 ```
 
 Here is a JBoss JBPM sample:
 
-```
+```xml
 	<ioSpecification id="InputOutputSpecification_1">
 		<dataInput id="_2_input" name="jem.dataDescription.INPUT" />
 		<dataInput id="_2_output" name="jem.dataDescription.OUTPUT" />
@@ -130,32 +124,30 @@ This annotation can assign a common resource object (the object type depends on 
 
 Here is an example:
 
-```
-        @AssignDataSource("MYSQL_PRODUCTION")
-        private Datasource datasource = null;
+```java
+    @AssignDataSource("MYSQL_PRODUCTION")
+    private Datasource datasource = null;
 ```
 
 In the above example, JEM can assign to the field a Datasource instance, as defined in the JCL, as following (ANT sample):
 
-```
-
-        <dataSource name="MYSQL_PRODUCTION" resource="MYSQL_JEM_DEFINTION">
-
+```xml
+    <dataSource name="MYSQL_PRODUCTION" resource="MYSQL_JEM_DEFINTION">
 ```
 
 
 Here is a SpringBatch sample:
 
-```
-        <beans:bean id="datasource" class="org.pepstock.jem.springbatch.tasks.DataSource">
-                <beans:property name="name" value="MYSQL_PRODUCTION" />
-                <beans:property name="resource" value="MYSQL_JEM_DEFINTION" />
-        </beans:bean>
+```xml
+    <beans:bean id="datasource" class="org.pepstock.jem.springbatch.tasks.DataSource">
+       <beans:property name="name" value="MYSQL_PRODUCTION" />
+       <beans:property name="resource" value="MYSQL_JEM_DEFINTION" />
+    </beans:bean>
 ```
 
 Here is a JBoss JBPM sample:
 
-```
+```xml
 	<ioSpecification id="InputOutputSpecification_1">
 		<dataInput id="_2_ds" name="jem.dataSource.MYSQL_PRODUCTION" />
 		<inputSet id="InputSet_1">

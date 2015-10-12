@@ -112,20 +112,18 @@ On Unix-like systems, the JEM can be configured at the node level in order to us
 Be carefull that if you want to run job execution with "su" functionality you must tell it to JEM via configuration. In detail you must set in the jem-env.xml (under the GFS/persistence/TEST-Env/config folder) the following (that means you want to perform su command):
 
 ```xml
-        <factories>
-                <factory className="org.pepstock.jem.ant.AntFactory">
-                        <!-- if needed you can set property here and call them on JCL as ${property.name} -->
-                        <properties>
-								<!-- abilitate su functionality -->
-                                <property name="jem.switch.user" value="true"/>
-                        </properties>
-                </factory>
-                <factory className="org.pepstock.jem.springbatch.SpringBatchFactory">
-                        <!-- if needed you can set property here and call them on JCL as ${property.name} -->
-                        <properties>
-								<!-- abilitate su functionality -->
-                                <property name="jem.switch.user" value="true"/>
-                        </properties>
-                </factory>
-        </factories>
+ <factories>
+    <factory className="org.pepstock.jem.ant.AntFactory">
+       <properties>
+          <!-- abilitate su functionality -->
+          <property name="jem.switch.user" value="true"/>
+       </properties>
+    </factory>
+    <factory className="org.pepstock.jem.springbatch.SpringBatchFactory">
+       <properties>
+          <!-- abilitate su functionality -->
+          <property name="jem.switch.user" value="true"/>
+       </properties>
+    </factory>
+</factories>
 ```

@@ -108,7 +108,7 @@ Following folders should be configured:
     * **`Jem Licence file`** for enterprise edition only
     * **`[ENV-NAME]`** is the folder containing all the information relative to a specific environment
       * **`config`** path containing the configuration files relative to the environment. See [Configuring Jem Cluster](ConfiguringJEMCluster)
-      * **`keystores`** pqth where keystores, used by jem when running in secure mode, are stored. For more information see [JEM cluster security](Security#Cluster_Security)
+      * **`keystores`** pqth where keystores, used by jem when running in secure mode, are stored. For more information see [JEM cluster security](Security#cluster-security)
       * **`policy`** path where is present the standard policy file provide by JEM installation (policy.js). This file can be modify to reach custom needs.
 Each of these paths should be mount in a shared file system (may be different shared file systems, one for each parh if needed) so that all the nodes in the cluster will refers to files in the same way, will avoid redundancy and will always be up to date relative to the libraries versions, binary versions etc...
 

@@ -5,7 +5,7 @@
 (quoted from [Bash](http://en.wikipedia.org/wiki/Bash_(Unix_shell)) definition in Wikipedia)
 
 [Bash](http://www.gnu.org/software/bash/) is a command processor that typically runs in a text window, where the user types commands that cause actions.
-[Bash](http://www.gnu.org/software/bash/) can also read commands from a file, called a script. Like all Unix shells, it supports filename wildcarding, piping,
+[Bash](http://www.gnu.org/software/bash/) can also read commands from a file, called a script. Like all Unix shells, it supports filename wild-carding, piping,
 here documents, command substitution, variables and control structures for condition-testing and iteration. The keywords, syntax and other basic features of the language were all copied from sh. Other features, e.g., history, were copied from csh and ksh.
 [Bash](http://www.gnu.org/software/bash/) is a POSIX shell, but with a number of extensions.
 
@@ -17,7 +17,7 @@ The name is also descriptive of what it did, bashing together the features of sh
 [Bash](http://www.gnu.org/software/bash/) file can be used as JEM JCL, adding metadata like comments to the script. The metadata could be the JEM properties,
 data descriptions and locks.
 
-# Special Token #
+# Special Tokens #
 
 All necessary information, which must be read by JEM to execute the script, are passed by comments inside the script. But JEM needs to be aware that what is managing is a [Bash](http://www.gnu.org/software/bash/) file.
 For this reason, all metadata written as comment must be included in 2 token (XML like):

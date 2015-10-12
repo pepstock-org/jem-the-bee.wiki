@@ -14,7 +14,7 @@ console. This allows it to take advantage of features available to native progra
 [Windows CMD](http://www.microsoft.com/resources/documentation/windows/xp/all/proddocs/en-us/cmd.mspx?mfr=true) file can be used as JEM JCL, adding metadata like comments to the script. The metadata could be the JEM properties,
 data descriptions and locks.
 
-# Special Token #
+# Special Tokens #
 
 All necessary information, which must be read by JEM to execute the script, are passed by comments inside the script. But JEM needs to be aware that what is managing is a [Windows CMD](http://www.microsoft.com/resources/documentation/windows/xp/all/proddocs/en-us/cmd.mspx?mfr=true) file.
 For this reason, all metadata written as comment must be included in 2 token (XML like):

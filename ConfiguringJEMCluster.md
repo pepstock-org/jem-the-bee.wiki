@@ -1,14 +1,15 @@
 
 # Configuration #
 
-The config folder of the environment present in the persistence folder of the GFS (global file system) contains all configuration relative to a specific JEM environment (cluster).
+The configuration folder of the environment is present in the persistence folder of the GFS (global file system) contains all configuration relative to a specific JEM environment (cluster).
 
 The files are the following:
 
   * _emailTemplate.xml_ is the template to use in conjunction with the EmailEndJobListener
   * _jem-env.xml_ is the common configuration relative to each node of the cluster, we will see in detail each part of this configuration file
-  * _jem-node-hazelcast.xml_ is [Hazelcast](http://www.hazelcast.com/) configuration file
+  * _jem-env-hazelcast.xml_ is [Hazelcast](http://www.hazelcast.com/) configuration file
   * _customResourcesConfiguration.xml is the configuration file used to handle custom resources
+  * _datasetsRules.xml is the configuration file used to configure the multi data paths
   *_log4j.xml_is [Apache Log4J](http://logging.apache.org/log4j/) XML configuration file that will be used by all cluster node. In this way with a single file you will be able to modify the log policy for the entire environment (cluster)._
 
 See the details for configuration files.
@@ -24,11 +25,10 @@ JEM environment configuration file is an XML file which contains the following i
 
 Here is a configuration file sample:
 
-```
+```xml
 <configuration>
- 
 
-    <database>
+     <database>
         <driver>com.mysql.jdbc.Driver</driver>
         <url>jdbc:mysql://192.168.127.27:3306/JEM</url>
         <user>jem</user>
@@ -76,8 +76,8 @@ Here is a configuration file sample:
 
 JEM provides a standard node implementation which is not able to manage locks.
 
-Everybody can implement own node extending the class `org.pepstock.jem.node.NodeInfo` and ovveridding methods. It's possible to prodive a set of properties to configure correctly the node implmentation, by properties tag.
-The GRS node (which is bale to do it) is provided by Enterprise edition of JEM and need a license.
+Everybody can implement own node extending the class `org.pepstock.jem.node.NodeInfo` and overriding methods. It's possible to provide a set of properties to configure correctly the node implementation, by properties tag.
+The GRS node is a special node which is able to manage the access to the resources (like files) from different jobs in serialized way, avoiding concurrent access on the same resources.
 
 ## Database connection information ##
 
@@ -99,7 +99,7 @@ A database is shared among cluster's nodes. Each node of the cluster must then h
 
 JEM can manage different job control languages via JCL factories. A Factory must implement `org.pepstock.jem.factories.JemFactory` interface, which defines methods to validate the JCL, create the job tasks to be executed and return the tag for the language type.
 
-```
+```java
 public interface JemFactory extends JclFactory, JobTaskFactory, Serializable {
  
 	/**
@@ -130,31 +130,29 @@ The factory is loaded during JEM node startup, and it can be configured passing 
 
 `JemFactory` interface implements other 2 interfaces, `org.pepstock.jem.factories.JclFactory` and `org.pepstock.jem.factories.JobTaskFactory`.
 
-```
+```java
 public interface JclFactory extends Serializable {
  
-    /**
-     * Called to create a JCL object, by the string representing source code. It
-     * should validate the language of control job and throws an exception when
-     * the syntax of JCL is not correct
-     * 
-     */
-    public Jcl createJcl(String content) throws JclFactoryException;
+	/**
+	 * Called to create a jcl object, by the string representing source code. It
+	 * should validate the language of control job and throws an exception when
+	 * the syntax of JCL is not correct
+	 */
+	Jcl createJcl(String content, List<String> inputArguments) throws JclFactoryException;
 }
 ```
 
 `JclFactory` interface is called for JCL syntax check and to extract all properties needed for execution (execution environment, hold status, input queue priority, memory needed). For more details see JCL section.
 
-```
+```java
 public interface JobTaskFactory extends Serializable {
  
-        /**
-         * Called to create a job task object, by a job object. It creates command
-         * line and prepares the environment to execute the job
-         * 
-         */
-        public JobTask createJobTask(Job job);
-
+	/**
+	 * Called to create a job task object, by a job object. It creates command
+	 * line and prepares the environment to execute the job
+	 */
+	JobTask createJobTask(Job job);
+	
 	/**
 	 * Called to pass the classpath put in the factory, when a specific classloader is used.
 	 */
@@ -169,19 +167,25 @@ public interface JobTaskFactory extends Serializable {
 
 `JobTaskFactory` interface is called to create the process which will execute the job by running its JCL. It must define the command to execute its steps, passing all necessary arguments.
 
-JEM is supporting 2 languages out of the box:
+JEM is supporting 6 languages out of the box:
 
-  * [Apache Ant](http://ant.apache.org/)
-  * [VMWare SpringBatch](http://static.springsource.org/spring-batch/)
+  * [Apache Ant](JCLReferenceUsingANT)
+  * [SpringBatch](JCLReferenceUsingSpringBatch)
+  * [BASH](BASH_as_JCL)
+  * [Windows CMD](CMD_as_JCL)
+  * [Windows PowerShell](PS_as_JCL)
+  * [BPMN2 by jBPM](JBossJBPM_as_JCL)
+  
+Furthermore JEM allows you to use a script lanaguage as JCL, using a [generic JCL script factory](Generic_JCL_Script_Factory).
 
 
 ## Listeners ##
 
-Each JEM Cluster's node, as well as any other Client, can be notified about the life-cycle of a job. A tipical use-case is the job submission via the Web application, which is a Client: in this case, the User can watch the execution of its job from the Web GUI. Note that this is a form of internal notification, not related to the external communication about the job state (done via topic).
+Each JEM Cluster's node, as well as any other Client, can be notified about the life-cycle of a job. A typical use-case is the job submission via the Web application, which is a Client: in this case, the User can watch the execution of its job from the Web GUI. Note that this is a form of internal notification, not related to the external communication about the job state (done via topic).
 
 The notification is done by implementing the `org.pepstock.jem.node.events.JobLifecycleListener` interface:
 
-```
+```java
 public interface JobLifecycleListener extends EventListener {
  
         /**
@@ -211,7 +215,7 @@ Job life-cycle listener is loaded into JEM node: directives for loading it, as w
 
 AS an example, JEM provides an out-of-the-box listener that sends an e-mail when a job is ended. To configure it, you must add the following lines inside JEM node configuration file:
 
-```
+```xml
 <listeners>
     <listener classname="org.pepstock.jem.node.events.EmailEndJobListener">
         <properties>
@@ -237,7 +241,7 @@ All these properties must be used to configure and prepare the e-mail engine:
 
 Here is a sample of e-mail template file:
 
-```
+```xml
 <email-template>
     <!-- Email format - TEXT_HTML o TEXT_PLAIN....default: TEXT_PLAIN -->
     <!--format></format-->
@@ -295,7 +299,7 @@ The template file is automatically reload after any changes.
 
 Statistics manager is internal component of node which is in charge to get many statistics about node. It's possible to configure if you want to store all collected data to a specific path . Here is a sample:
 
-```
+```xml
 
 <statistics-manager path="stats"/>
 
@@ -312,13 +316,13 @@ You can (conceptually) split it into different sections.
 
 First section is related to the properties that can be set in [Hazelcast](http://www.hazelcast.com/). As an example, let's see how to configure [Apache Log4J](http://logging.apache.org/log4j/) as logging engine in [Hazelcast](http://www.hazelcast.com/) (this is strongly suggested because JEM uses [Apache Log4J](http://logging.apache.org/log4j/) as well).
 
-```
+```xml
 <properties>
     <property name="hazelcast.logging.type">log4j</property> 
 </properties>
 ```
 
-Properties are used also to set the configuration for the Cluster Security.
+Properties are used also to set the configuration for the [Cluster Security](Security#cluster-security).
 
 For more information about properties use, see [Hazelcast](http://www.hazelcast.com/) documentation.
 
@@ -328,9 +332,9 @@ Next section is about the group: [Hazelcast](http://www.hazelcast.com/) define a
 
 The group name must be the same of the environment defined in JEM node's configuration file (see previous section): otherwise, JEM will fail to start.
 
-Password is a [Hazelcast](http://www.hazelcast.com/) mandatory configuration element and it has to be the same among all the group's members. To enforce this, the actual value is statically set in the code, so the value set in configuration file isn't actually used. In JEM, the password is not the only authentication method to join the Cluster: see the Cluster Security section.
+Password is a [Hazelcast](http://www.hazelcast.com/) mandatory configuration element and it has to be the same among all the group's members. To enforce this, the actual value is statically set in the code, so the value set in configuration file isn't actually used. In JEM, the password is not the only authentication method to join the cluster: see the [Cluster Security](Security#cluster-security) section.
 
-```
+```xml
 <group>
     <name>ENV-1</name>
     <password>jem_password</password>
@@ -341,7 +345,7 @@ Password is a [Hazelcast](http://www.hazelcast.com/) mandatory configuration ele
 
 To avoid any risk to loose data, due to crash machine, [Hazelcast](http://www.hazelcast.com/) is configured by a partition group which enables the backups of data on different machines, and never on the same. For more details, see [Hazelcast documentation](http://www.hazelcast.com/docs/2.5/manual/single_html/#PartitionGroupConfig).
 
-```
+```xml
 <partition-group enabled="true" group-type="HOST_AWARE" />
 ```
 
@@ -351,7 +355,7 @@ Next section is about network: it is mandatory to manage the cluster. [Hazelcast
 
 Evaluate also the usage of interface mapping to avoid to use different IP stack.
 
-```
+```xml
 <network>
     <port auto-increment="true">5710</port>
     <join>
@@ -377,7 +381,7 @@ JEM uses [Hazelcast](http://www.hazelcast.com/) Executor capabilities (for inter
 
 Executors provide a well-performing way to execute code on a (or a set of) cluster memeber(s).
 
-```
+```xml
 <executor-service>
     <core-pool-size>16</core-pool-size>
     <max-pool-size>64</max-pool-size>
@@ -391,7 +395,7 @@ The most important configuration of [Hazelcast](http://www.hazelcast.com/) is th
 
 For JEM needs, it's necessary that the maps use the persistence of [Hazelcast](http://www.hazelcast.com/). The first parameter to be defined for all maps is the backup count, set to 1 (so another member has a copy of the current map).
 
-```
+```xml
 <!--
     Number of sync-backups. If 1 is set as the backup-count for example,
     then all entries of the map will be copied to another JVM for
@@ -402,11 +406,11 @@ For JEM needs, it's necessary that the maps use the persistence of [Hazelcast](h
 
 As usual, you can find more information about Map configuration in [Hazelcast](http://www.hazelcast.com/) documentation.
 
-It's also mandatory to configure the persistence to a relational database. JEM uses an database defintion you put in JEM node XML configuration file. Synchronous persistence must be configured to ensure data consistency.
+It's also mandatory to configure the persistence to a relational database. JEM uses an database definition you put in JEM node XML configuration file. Synchronous persistence must be configured to ensure data consistency.
 
 The following sample is used to configure the input queue (see `org.pepstock.jem.node.persistence.InputMapManager` class name).
 
-```
+```xml
 <map-store enabled="true">
     <!-- Name of the class implementing MapLoader and/or MapStore. The class 
          should implement at least of these interfaces and contain no-argument constructor. 

@@ -24,7 +24,6 @@ The following sample is used to configure the input queue (see `org.pepstock.jem
 It's mandatory to configure the persistence to a relational database in JEM node configuration file. JEM supports MySQL, IBM DB2 (former UDB) and ORACLE, and it can be extended for any kind of relational database.
 The database is used to make persistent the following:
 
-  * _Pre Input queue_
   * _Input queue_
   * _Output queue_
   * _Routing queue_
@@ -65,7 +64,7 @@ Oracle 11g and IBM DB2 10.5 (both for Windows 7, 64bit) has been used for testin
 
 # In case of failure #
 
-JEM is able do not crash if it has got problem with database used for persist objects. If a SQL error occurs to persist a object, for any reason, JEM move the REDO action in a map (without persistence) of [Hazelcast](http://www.hazelcast.com/), waiting for when the database will be ready again.
+JEM is able do not crash if it has got a problem with database used for persist objects. If a SQL error occurs to persist a object, for any reason, JEM move the REDO action in a map (without persistence) of [Hazelcast](http://www.hazelcast.com/), waiting for when the database will be ready again.
 
 It's important do not close the whole JEM cluster having still REDO statements to apply, to avoid loosing data.
 JEM sets itself in **Not Operational** special status and drains itself.
@@ -74,4 +73,14 @@ No human actions are possible to restart the node. ONLY when the database will b
 
 The list of REDO statements are available to be checked inside of **Administration** section of web interface.
 
-In case of failure of whole cluster, the jobs stored in RUNNING queue table are moved in output queue setting FATAL error (CC 12)
+In case of failure of whole cluster, the jobs stored in RUNNING queue table are moved in output queue setting FATAL error (CC 12).
+
+Currently the maps which can work in REDO mode are the following:
+
+  * _JCL checking queue_
+  * _Input queue_
+  * _Output queue_
+  * _Routing queue_
+  * _Roles_ with users and permissions
+  * _Resources_
+

@@ -49,12 +49,16 @@ SQALE has a different approach which is much simpler to understand: it is built 
 
 Here are the SQALE for all JEM projects:
 
+### JEM core
 ![http://www.pepstock.org/wiki/webui/SQALE-core.png](http://www.pepstock.org/wiki/webui/SQALE-core.png)
 
+### JEM UI gwt
 ![http://www.pepstock.org/wiki/webui/SQALE-gwt.png](http://www.pepstock.org/wiki/webui/SQALE-gwt.png)
 
+### JEM Eclipse plugin
 ![http://www.pepstock.org/wiki/webui/SQALE-plugin.png](http://www.pepstock.org/wiki/webui/SQALE-plugin.png)
 
+### JEM JBPM extension
 ![http://www.pepstock.org/wiki/webui/SQALE-jbpm.png](http://www.pepstock.org/wiki/webui/SQALE-jbpm.png)
 
 ## Source code statistics ##
@@ -63,10 +67,10 @@ These are the source code statistics and the percentage of documentation, produc
 
 | **Project**    | **LOCs** | **Classes** | **Pub. doc. API (%)** | **Comments (%)** |
 |:---------------|:---------|:------------|:----------------------|:-----------------|
-| **JEM**        |38,921  |751        |99.5%                |35.7% |
-| **JEM-gwt**    |32,014  |663        |89,8%                |22.2% |
-| **JEM-plugin** |4,841   |105        |93.5%                |31.2% |
-| **JEM-JBPM**   |3,157   |45         |98.8%                |33.7% |
+| **JEM**        |43,668  |794        |99.6%                |35.4% |
+| **JEM-gwt**    |32,411  |664        |90,7%                |23.2% |
+| **JEM-plugin** |4,843   |106        |96.6%                |30.9% |
+| **JEM-JBPM**   |3,177   |45         |98.8%                |33.7% |
 
 ## Issues ##
 
@@ -76,12 +80,12 @@ These are the rules compliance and the amount of open issues on different severi
 
 | **Project**    | **Rules Compliance** | **Blocker issues** | **Critical issues** | **Major issues** | **Minor issues** | **Info issues** |
 |:---------------|:---------------------|:-------------------|:--------------------|:-----------------|:-----------------|:----------------|
-| **JEM**        |98.0%               |0                 |4                  |195             |163             |0 |
-| **JEM-gwt**    |95.3%               |0                 |0                  |461 `*`         |111             |0 |
-| **JEM-plugin** |98.4%               |0                 |0                  |22              |11              |0 |
+| **JEM**        |97.8%               |0                 |0                  |255             |197             |0 |
+| **JEM-gwt**    |97.2%               |0                 |0                  |195             |311 `*`         |0 |
+| **JEM-plugin** |98.3%               |0                 |0                  |24              |9               |0 |
 | **JEM-JBPM**   |97.5%               |0                 |0                  |18              |26              |0 |
 
-`*` 268 of 461 issues are "Insufficient comment density"
+`*` 213 of 311 issues are "Magic numbers should not be used"
 
 ## Duplications & Complexity ##
 
@@ -89,7 +93,7 @@ These are the percentage of duplicated lines and the complexity rates. [SonarQub
 
 | **Project**    | **Dup. lines(%)** | **Complexity/function** | **Complexity/class** | **Complexity/file** |
 |:---------------|:------------------|:------------------------|:---------------------|:--------------------|
-| **JEM**        |2.4%             |2.8                    |9.8                 |10.2 |
-| **JEM-gwt**    |8.0%             |2.3                    |8.1                 |10.9 |
-| **JEM-plugin** |2.4%             |2.5                    |8.5                 |11.2 |
-| **JEM-JBPM**   |0.0%             |4.3                    |16.4                |17.5 |
+| **JEM**        |3.2%             |3.0                    |10.6                |11.0 |
+| **JEM-gwt**    |7.8%             |2.4                    |8.6                 |11.5 |
+| **JEM-plugin** |2.8%             |2.6                    |8.3                 |11.1 |
+| **JEM-JBPM**   |0.0%             |4.3                    |16.4                |17.6 |

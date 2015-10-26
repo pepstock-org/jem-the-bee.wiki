@@ -87,7 +87,7 @@ jem_submit -Djem.custom.property=value -password clusterPassword -jcl jclFile [-
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path.
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
   * `clusterPassword ` is the Hazelcast password (jem.environment.password) needed to connect to the cluster (optional, if not specified, will be asked via console)
   * `jclType` is the type of JCL (optional)
   * `nodeURL` is the URL of the web application), used to receive the list of cluster's members (mandatory)
@@ -105,7 +105,7 @@ jem_localhost_submit -Djem.custom.property=value -password clusterPassword -jcl 
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path.
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
   * `clusterPassword ` is the Hazelcast password (em.environment.password) needed to connect to the cluster (optional, if not specified, will be asked via console)
   * `jclType` is the type of JCL (optional)
   * `environment` is the name of the execution Environment (alias Hazelcast group name) where to submit the job
@@ -126,7 +126,7 @@ jem_http_submit -Djem.custom.property=value -jcl jclFile [-type jclType] -host n
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path.
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
   * `jclType` is the type of JCL (optional)
   * `nodeURL` is the URL of the web application (mandatory)
   * `user` is the userid needed to authenticate to JEM HTTP interface (mandatory)
@@ -162,3 +162,37 @@ where:
   * `pathToPrivateKey ` if login security is enabled is the private user pem key used to connect to the cluster (see [Cluster\_Security](Security#cluster-security)).
   * `privateKeyPassword` if the private user PEM key is protected by password (not used). The private key must be WITHOUT password.
   * `localPort` if port that the script used to stay in listening, waiting for the end of the job. If the port is already used, it increments this value till to find a free port. This is used ONLY if `wait` is set to true. Default is 7000.
+  
+# JEM url
+ 
+JEM provides a URL to submit JCL not reachable from the submitter but available on GFS of JEM itself.
+  
+This could be very helpful when you deploy your business logic together with the JCL which should use it. The JCL could be on a folder or in a JAR file.
+In either cases it's possible to submit a job using that JCL.
+
+The JEM url format is the following:
+
+```
+jem:[gfs-type]:[file-path|jar:file:{JARfile-path}!/{entry}]
+```
+
+where GFS-type could be
+
+  1. `source` if JEM will search the JCL in the GFS source path
+  1. `class` if JEM will search the JCL in the GFS class path
+  1. `library` if JEM will search the JCL in the GFS library path
+  1. `binary` if JEM will search the JCL in the GFS binary path
+  
+The `file-path` is the simple file path where JCL is located inside of GFS path, specified by GFS-type. If the JCL is inside a JAR file, you should specify the JAR file and the full path entry inside the JAR.
+
+Here are a couple of examples:
+
+```
+jem:source:/myjcl/test.xml
+```   
+JEM will take the `test.xml` in the folder `myjcl` inside the source GFS path.
+
+```
+jem:library:jar:file:/myjar/appl.jar!/org/pepstock/jcl/test.xml]
+``` 
+JEM will take the `test.xml` in the package `org.pepstock.jcl` inside the jar `appl.jar`, stored in in the folder `myjar`, inside the library GFS path.

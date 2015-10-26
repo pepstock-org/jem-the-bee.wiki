@@ -87,7 +87,7 @@ jem_submit -Djem.custom.property=value -password clusterPassword -jcl jclFile [-
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem-url) how to use the special JEM URL
   * `clusterPassword ` is the Hazelcast password (jem.environment.password) needed to connect to the cluster (optional, if not specified, will be asked via console)
   * `jclType` is the type of JCL (optional)
   * `nodeURL` is the URL of the web application), used to receive the list of cluster's members (mandatory)
@@ -105,7 +105,7 @@ jem_localhost_submit -Djem.custom.property=value -password clusterPassword -jcl 
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem-url) how to use the special JEM URL
   * `clusterPassword ` is the Hazelcast password (em.environment.password) needed to connect to the cluster (optional, if not specified, will be asked via console)
   * `jclType` is the type of JCL (optional)
   * `environment` is the name of the execution Environment (alias Hazelcast group name) where to submit the job
@@ -126,7 +126,7 @@ jem_http_submit -Djem.custom.property=value -jcl jclFile [-type jclType] -host n
 where:
 
   * `jem.custom.property=value` could be a set of properties which will be included inside of `Job` entity and you can use in job listeners or inside of JCL as properties. ONLY the property with name starting with **jem.custom.** prefix will be managed,otherwise they will be ignored.
-  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem_url) how to use the special JEM URL
+  * `jclFile` is the JCL which describes the job (mandatory). Could be a URL or a File path. See [here](#jem-url) how to use the special JEM URL
   * `jclType` is the type of JCL (optional)
   * `nodeURL` is the URL of the web application (mandatory)
   * `user` is the userid needed to authenticate to JEM HTTP interface (mandatory)

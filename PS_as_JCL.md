@@ -10,13 +10,13 @@ All necessary information, which must be read by JEM to execute the script, are 
 For this reason, all metadata written as comment must be included in 2 token (XML like):
 
 ```
-rem
-rem <JEM-PS>
-rem jem.job.name=JOB-NAME
-rem jem.job.affinity=JOB-AFFINITY
-rem jem.job.user=JOB-USER
-rem </JEM-PS>
-rem
+`#`
+`#` <JEM-PS>
+`#` jem.job.name=JOB-NAME
+`#` jem.job.affinity=JOB-AFFINITY
+`#` jem.job.user=JOB-USER
+`#` </JEM-PS>
+`#`
 ....
 ...
 ```
@@ -44,22 +44,22 @@ To use [Windows Powershell](https://technet.microsoft.com/en-us/scriptcenter/dd7
 Here is the sample about the properties definition, in [Windows Powershell](https://technet.microsoft.com/en-us/scriptcenter/dd742419.aspx) file as comments:
 
 ```
-rem
-rem <JEM-PS>
-rem jem.job.name=JOB1
-rem jem.job.environment=ENV1
-rem jem.job.domain=domain
-rem jem.job.affinity=classA
-rem jem.job.priority=99
-rem jem.job.user=newUSER
-rem jem.job.lockingScope=task
-rem jem.job.hold=true
-rem jem.job.memory=1024
-rem jem.job.classPath=/test/ant-taskdefs-lib.jar
-rem jem.job.priorClassPath=/test/commons.jar
-rem jem.job.emailsNotification=m1@pepstock.org;m2@pepstock.org
-rem </JEM-PS>
-rem
+`#`
+`#` <JEM-PS>
+`#` jem.job.name=JOB1
+`#` jem.job.environment=ENV1
+`#` jem.job.domain=domain
+`#` jem.job.affinity=classA
+`#` jem.job.priority=99
+`#` jem.job.user=newUSER
+`#` jem.job.lockingScope=task
+`#` jem.job.hold=true
+`#` jem.job.memory=1024
+`#` jem.job.classPath=/test/ant-taskdefs-lib.jar
+`#` jem.job.priorClassPath=/test/commons.jar
+`#` jem.job.emailsNotification=m1@pepstock.org;m2@pepstock.org
+`#` </JEM-PS>
+`#`
 ```
 
 # Data Descriptions and Datasets in Windows Powershell #
@@ -68,14 +68,14 @@ Data descriptions and datasets are implemented by properties, together with all 
 Data descriptions could be defined as following:
 
 ```
-rem <JEM-PS>
-rem ...
-rem jem.dataDescription.name-of-data-description=SYSOUT,DISP=NEW
-rem jem.dataDescription.name-of-data-description=DSN=datasetName,DISP=NEW/MOD/OLD/SHR
-rem jem.dataDescription.name-of-data-description=DSN=gdgName,DISP=NEW/MOD/OLD/SHR
-rem jem.dataDescription.name-of-data-description=DSN=@@temp,DISP=NEW
-rem ...
-rem </JEM-PS>
+`#` <JEM-PS>
+`#` ...
+`#` jem.dataDescription.name-of-data-description=SYSOUT,DISP=NEW
+`#` jem.dataDescription.name-of-data-description=DSN=datasetName,DISP=NEW/MOD/OLD/SHR
+`#` jem.dataDescription.name-of-data-description=DSN=gdgName,DISP=NEW/MOD/OLD/SHR
+`#` jem.dataDescription.name-of-data-description=DSN=@@temp,DISP=NEW
+`#` ...
+`#` </JEM-PS>
 ```
 
 Data description needs a mandatory `name`, which must be inside of key name. All properties name for data descriptions, start with `jem.dataDescription.`.
@@ -101,12 +101,12 @@ Using data descriptions, the programmer is able to develop own job batch program
 Here is an example, how to access to data description:
 
 ```
-rem <JEM-PS>
-rem ...
-rem jem.dataDescription.INPUT=DSN=/gdg/jemtest(0),DISP=SHR
-rem jem.dataDescription.OUTPUT=DSN=/gdg/jemtest(+1),DISP=NEW
-rem ...
-rem </JEM-PS>
+`#` <JEM-PS>
+`#` ...
+`#` jem.dataDescription.INPUT=DSN=/gdg/jemtest(0),DISP=SHR
+`#` jem.dataDescription.OUTPUT=DSN=/gdg/jemtest(+1),DISP=NEW
+`#` ...
+`#` </JEM-PS>
 
 echo $env:DD_INPUT
 echo $env:DD_OUTPUT
@@ -118,11 +118,11 @@ echo $env:DD_OUTPUT
 Locks are implemented by specific properties. They could be defined as following:
 
 ```
-rem <JEM-PS>
-rem ...
-rem jem.locks=LABEL1, LABEL2
-rem ...
-rem </JEM-PS>
+`#` <JEM-PS>
+`#` ...
+`#` jem.locks=LABEL1, LABEL2
+`#` ...
+`#` </JEM-PS>
 ```
 
 Lock names are defined a value, comma-separated, of a property named `jem.locks`. These names are used to create a lock inside the JEM environment in exclusive. This name must be unique in the task definition.

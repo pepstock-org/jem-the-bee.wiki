@@ -64,12 +64,12 @@ Oracle 11g and IBM DB2 10.5 (both for Windows 7, 64bit) has been used for testin
 
 # In case of failure #
 
-JEM is able do not crash if it has got a problem with database used for persist objects. If a SQL error occurs to persist a object, for any reason, JEM move the REDO action in a map (without persistence) of [Hazelcast](http://www.hazelcast.com/), waiting for when the database will be ready again.
+JEM is able do not crash if it has got a problem with database used to persist objects. If an SQL error occurs to persist a object, for any reason, JEM moves the REDO action in a map (without persistence) of [Hazelcast](http://www.hazelcast.com/), waiting when the database will be ready again.
 
 It's important do not close the whole JEM cluster having still REDO statements to apply, to avoid loosing data.
 JEM sets itself in **Not Operational** special status and drains itself.
 
-No human actions are possible to restart the node. ONLY when the database will be available again, JEM will restart automatically.
+No human actions are possible to restart the node. ONLY when the database will be available again, JEM will restart itself automatically.
 
 The list of REDO statements are available to be checked inside of **Administration** section of web interface.
 

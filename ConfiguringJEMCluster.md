@@ -40,10 +40,7 @@ Here is a configuration file sample:
     </database>
 
     <!--node classname="org.pepstock.jem.grs.GrsNode">
-        <properties>
-            <property name="license" value="Pepstock_JEM_GRS.license" />
-            <property name="key" value="value--value"></property>
-        </properties>
+        <properties/>
     </node-->
  
     <factories>

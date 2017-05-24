@@ -2,11 +2,11 @@
 
 The statistics services give you the access to stats and some other special services of JEM.
 
-###Getting samples###
+### Getting samples ###
 
 Provides a collection of samples about stats collected by JEM about workload and queues status.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/stats/samples`|
@@ -17,7 +17,7 @@ Provides a collection of samples about stats collected by JEM about workload and
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -25,11 +25,11 @@ Provides a collection of samples about stats collected by JEM about workload and
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting current sample###
+### Getting current sample ###
 
 Provides the current sample collected by JEM about workload and queues status.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/stats/currentSamples`|
@@ -40,7 +40,7 @@ Provides the current sample collected by JEM about workload and queues status.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -48,11 +48,11 @@ Provides the current sample collected by JEM about workload and queues status.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the GRS requestors status ###
+### Getting the GRS requestors status ###
 
 Provides the list of enqueued requestors on the same resource (if GRS is activated)
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/displayRequestors?filter=`|
@@ -63,7 +63,7 @@ Provides the list of enqueued requestors on the same resource (if GRS is activat
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -71,11 +71,11 @@ Provides the list of enqueued requestors on the same resource (if GRS is activat
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting REDO statements###
+### Getting REDO statements ###
 
 Provides the list of REDO statements inside of JEM, created when the data base is not available.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/stats/redoStatements`|
@@ -86,7 +86,7 @@ Provides the list of REDO statements inside of JEM, created when the data base i
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -94,11 +94,11 @@ Provides the list of REDO statements inside of JEM, created when the data base i
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting JEM about###
+### Getting JEM about ###
 
 Provides the about of JEM.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/stats/about`|
@@ -109,7 +109,7 @@ Provides the about of JEM.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -117,11 +117,11 @@ Provides the about of JEM.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting JEM general info###
+### Getting JEM general info ###
 
 Provides some info of JEM.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/stats/infos`|
@@ -132,7 +132,7 @@ Provides some info of JEM.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 

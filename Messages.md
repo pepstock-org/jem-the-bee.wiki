@@ -296,7 +296,7 @@ All log messages, produced by JEM, are the following:
 |JEMC0288|WARNING|Environment or password of JEM environment is not valid from {0}|It occurs when the client access to HTTPS submitter with worng environment or password.<br> Please checks the client execution.|
 |JEMC0289|ERROR|Unable to callback {0} after the end of the job {1}|It occurs when the job lifecycle listener is not able to connect the clinet in HTTP listening mode.<br>Please have a look to the root exception.|</tbody></table>
 
-##Swarm component messages##
+## Swarm component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMO0001|INFO|Swarm node is starting|It occurs when the Swarm Node is starting. A Swarm node is a node that belong to different environments|
@@ -321,7 +321,7 @@ All log messages, produced by JEM, are the following:
 |JEMO0020|ERROR|Unable to start swarm because members of swarm configuration is empty|It occurs you try to start a node but the configuration has no members defined.<br>Please change the configuration and start again.|
 |JEMO0021|ERROR|Unable to get swarm configuration|It occurs when web app is not able to get sarm configuration to manage.<br>Please contact your JEM administrators.|</tbody></table>
 
-##Web component messages##
+## Web component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMG0001|ERROR|Executor call back exception.|Internal error during a command from user interface.|
@@ -394,7 +394,7 @@ All log messages, produced by JEM, are the following:
 |JEMG0069|INFO|Keystore file "{0}" has been read from Halzelcast config, absolute path|It occurs when the web application is started and the key store to connect to JEM cluster is mandatory. Informs that the file absolute path is read by Hazelcast configuration file.|
 |JEMG0070|INFO|Keystore file "{0}" has been read from Halzelcast config, relative path|It occurs when the web application is started and the key store to connect to JEM cluster is mandatory. Informs that the file relative path is read by Hazelcast configuration file and uses the ServletContext to read the file.|</tbody></table>
 
-##Ant messages##
+## Ant messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMA0001|ERROR|Data path is null|It occurs when the system property <pre><code>jem.data</code></pre> is null.<br>Check node log because some exception should be occurred.|
@@ -475,7 +475,7 @@ All log messages, produced by JEM, are the following:
 |JEMA0076|ERROR|PROPERTIES syntax error for data source "{0}"|It occurs when you put a wrong syntax for properteis for a data source.<br>Please have a look to JCL.|
 |JEMA0076|WARNING|Java Task "{0}" has been changed setting attribute fork=false. |It occurs when you have a JAVA ANT task in your JCL defined with attribute fork=true. This is not allowed for security reason.<br>JEM overrides your configuration, setting the fork attribute to false.|</tbody></table>
 
-##SpringBatch messages##
+## SpringBatch messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMS0001|ERROR|Data path is null|It occurs when the system property <pre><code>jem.data</code></pre> is null.<br>Check node log because some exception should be occurred.|
@@ -533,7 +533,7 @@ All log messages, produced by JEM, are the following:
 |JEMS0053|INFO|"{0}" bytes have been written|It occurs when the copy task is ended, showing how many bytes have been written.|
 |JEMS0054|ERROR|Class "{0}" does not have any public static void main method|It occurs whene the launcher can try to execute a java main class but the class does not have any main method.<br>Check the class  and the signature of main method.|</tbody></table>
 
-##GDG component messages##
+## GDG component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMD0001|ERROR|dd={0}, dsn={1} doesn't exist|  |
@@ -550,20 +550,7 @@ All log messages, produced by JEM, are the following:
 |JEMD0012|ERROR|Last Generation is not an Integer: {0}|  |
 |JEMD0013|ERROR|Last Generation is not setted|  |</tbody></table>
 
-##License component messages (Enterprise Edition Only)##
-| **Message ID** | **Level** | **Description** | **Explanation** |
-|:---------------|:----------|:----------------|:----------------|
-|JEML0001|ERROR|File {0} is not a valid license {1}.|  |
-|JEML0002|ERROR|File {0} contains the following license {1} that is for module {2} while you need a license for module {3}|  |
-|JEML0003|ERROR|File {0} contains the following license {1} that has expired.|  |
-|JEML0004|INFO|File {0} contains a valid license: {1}.|  |
-|JEML0005|ERROR|Error while trying to read public key:{0} for license decryption.|  |
-|JEML0006|ERROR|Public key {0} is not a valid key.|  |
-|JEML0007|ERROR|License max number of nodes reached. Actual number of nodes in the cluster: {0}, max nodes in license: {1}.|  |
-|JEML0008|INFO|Checking license...|  |
-|JEML0009|ERROR|Unable to unmarshall XML license.|  |</tbody></table>
-
-##ANT utilities messages (Enterprise Edition Only)##
+## ANT utilities messages (Enterprise Edition Only)
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMZ0001|INFO|{0} on "{1}" is ended. Complete file: {2}|It occurs when the indicated phase on gdg is completed.|
@@ -624,12 +611,12 @@ All log messages, produced by JEM, are the following:
 |JEMZ0056|INFO|Certificate with alias "{0}" is removed|It informs that certificate with given alias is removed.|
 |JEMZ0057|WARNING|Statistics manager is disabled|It occurs when JEM has not activated the statistics storing on file system.<br>Check JEM environment configuration file.|</tbody></table>
 
-##GRS component messages (Enterprise Edition Only)##
+## GRS component messages (Enterprise Edition Only)
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMV0001|INFO|You can't override GrsRequestLock instance.|It occurs when programmatically you call <pre><code>setRequest</code></pre> method.|</tbody></table>
 
-##JPPF component messages##
+## JPPF component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMJ0001|ERROR|Runnable class name attribute is null and is not allowed|It occurs when runnable class name attribute is missing.<br>Please check JCL definition.|
@@ -666,7 +653,7 @@ All log messages, produced by JEM, are the following:
 |JEMJ0032|ERROR|Unable to consume necessary information by JNDI context|It occurs when it is not able to create JPPF job, accessing to JNDI or JPPF internal exception.<br> Please check generated exception.|
 |JEMJ0033|ERROR|Unable to get files stream|It occurs when it is not able to create input or output stream for files.<br> Please check generated exception.|</tbody></table>
 
-##Resource component messages##
+## Resource component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMR0001|ERROR|The resource template location is missing.|It occurs if the resource template location is missing or value is null inside of XmlConfigurationResourceDefinition.<br>In particular it means that the annotation @ResourceTemplate has'nt been used inside the resource definition class.<br>An exception is thrown.<br>Check the resource definition class.|
@@ -697,7 +684,7 @@ All log messages, produced by JEM, are the following:
 |JEMR0027|WARNING|Mode "{0}" is not valid. A classpath mode is used|It occurs when a resource template is defined to be loaded from a wrong source. The valid sources are classpath, filesystem and url.<br>Check the resource definition class.|
 |JEMR0028|ERROR|Unable to get registry from {0}:{1}|It occurs creating a RMI object accessing to the registry. Please check the inner exception.|</tbody></table>
 
-##Notification engine messages##
+## Notification engine messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMN0001|ERROR|Wrong email address "{0}".|Email address defined in JCL for notification is not well-formed|
@@ -719,7 +706,7 @@ All log messages, produced by JEM, are the following:
 |JEMN0017|INFO|{0}|This logs is used to write all the properties of the EmailNotifier:<br>- Email Server<br>- SMTP Port<br>- Is SSL<br>- Is TLS<br>- Bounce Address<br>No exception is thrown, but this information is logged.<br>It is general because it may be used for different purposes.|
 |JEMN0018|WARNING|The Jcl of the Job has no notification email addresses|It occurs if in the JCL there is no email address as destination of the Job end notification.<br>No exception is thrown, but this warning is logged.<br>Add at least one email address in the JCL if job end notification is needed.|</tbody></table>
 
-##IO messages##
+## IO messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMI0001|ERROR|Negative initial size: {0}.|  |
@@ -727,7 +714,7 @@ All log messages, produced by JEM, are the following:
 |JEMI0003|ERROR|Encoding must not be null.|  |
 |JEMI0004|ERROR|Stream Closed.|  |</tbody></table>
 
-##Utility component messages##
+## Utility component messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMB0001|ERROR|Registry Container is not instantiated.|  |
@@ -740,7 +727,7 @@ All log messages, produced by JEM, are the following:
 |JEMB0008|ERROR|Unable to activate SSL protocol for REST client|It occurs when the client receives an execption during the SSL initialization.<br>Please contact your JEM administrators.|
 |JEMB0009|ERROR|No URLS have been loaded! |It occurs when the URLs list necessary for custom classloader is empty.<br>Please hve a look to JEM configuration.|</tbody></table>
 
-##Submit jobs messages##
+## Submit jobs messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMW0001|ERROR|Unable to get the members of JEM cluter|  |
@@ -757,7 +744,7 @@ All log messages, produced by JEM, are the following:
 |JEMW0012|ERROR|Argument {0} is unknown|It occurs when submitting a job with NodeJS, there is an unplanned argument. <br> PLease check the command line used to submit the job.|
 |JEMW0013|INFO|Connecting to JEM node {0}:{1}|It occurs when submitting a job with NodeJS, it shows which JEM nod eis used to submit.|</tbody></table>
 
-##JBPM messages##
+## JBPM messages
 | **Message ID** | **Level** | **Description** | **Explanation** |
 |:---------------|:----------|:----------------|:----------------|
 |JEMM0001|ERROR|Mandatory variable "{0}" is missing|It occurs when the JEM work item doesn't have all necessary parameter.<br>Check JBPM JCL.|

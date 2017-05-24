@@ -1,4 +1,4 @@
-#JEM, the BEE Wiki#
+# JEM, the BEE Wiki
 
 ![http://www.pepstock.org/resources/jem-home.png](http://www.pepstock.org/resources/jem-home.png)
 

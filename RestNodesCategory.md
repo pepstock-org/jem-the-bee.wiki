@@ -2,11 +2,11 @@
 
 The nodes services give you the capability to manage JEM nodes.
 
-###Getting nodes###
+### Getting nodes ###
 
 Provides a collection of nodes by a filter.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/list?filter=`|
@@ -17,7 +17,7 @@ Provides a collection of nodes by a filter.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -25,11 +25,11 @@ Provides a collection of nodes by a filter.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting nodes who are managing the SWARM###
+### Getting nodes who are managing the SWARM ###
 
 Provides a collection of nodes by a filter, which are managing the SWARM.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/swarmList?filter=`|
@@ -40,7 +40,7 @@ Provides a collection of nodes by a filter, which are managing the SWARM.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -48,11 +48,11 @@ Provides a collection of nodes by a filter, which are managing the SWARM.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting nodes by a complex filter###
+### Getting nodes by a complex filter ###
 
 Provides a collection of nodes by a filter, with complex filter.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/listByFilter?filter=`|
@@ -63,7 +63,7 @@ Provides a collection of nodes by a filter, with complex filter.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -71,11 +71,11 @@ Provides a collection of nodes by a filter, with complex filter.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Starting a node###
+### Starting a node ###
 
 You can start a node by its KEY.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/start/{nodekey}`|
@@ -86,7 +86,7 @@ You can start a node by its KEY.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -96,11 +96,11 @@ You can start a node by its KEY.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Draining a node###
+### Draining a node ###
 
 You can drain a node by its KEY.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/drain/{nodekey}`|
@@ -111,7 +111,7 @@ You can drain a node by its KEY.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -121,11 +121,11 @@ You can drain a node by its KEY.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Updating a node###
+### Updating a node ###
 
 You can update some attributes of a node by its KEY, changing its behaviours.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/update/{nodekey}`|
@@ -136,7 +136,7 @@ You can update some attributes of a node by its KEY, changing its behaviours.
 |Accept-Type|text/plain|
 |[Body](#update-node)| A set of attributes that you can change in the node|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -146,11 +146,11 @@ You can update some attributes of a node by its KEY, changing its behaviours.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a node###
+### Getting a node ###
 
 You can get all information of a node by its KEY.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/get/{nodekey}`|
@@ -161,7 +161,7 @@ You can get all information of a node by its KEY.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -171,11 +171,11 @@ You can get all information of a node by its KEY.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Performing a TOP command on node###
+### Performing a TOP command on node ###
 
 You can perform a top command to see all active processes of the machine where the JEM node is running.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/top/{nodekey}`|
@@ -186,7 +186,7 @@ You can perform a top command to see all active processes of the machine where t
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -196,11 +196,11 @@ You can perform a top command to see all active processes of the machine where t
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting log records###
+### Getting log records ###
 
 You can get last records of a JEM node.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/log/{nodekey}`|
@@ -211,7 +211,7 @@ You can get last records of a JEM node.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -221,11 +221,11 @@ You can get last records of a JEM node.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting cluster info###
+### Getting cluster info ###
 
 You can get the JEM cluster situation (giving the Hazelcast view).
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/displayCluster/{nodekey}`|
@@ -236,7 +236,7 @@ You can get the JEM cluster situation (giving the Hazelcast view).
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -246,11 +246,11 @@ You can get the JEM cluster situation (giving the Hazelcast view).
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting affinity policy file###
+### Getting affinity policy file ###
 
 You can get the affinity policy of a node.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/getAffinityPolicy/{nodekey}`|
@@ -261,7 +261,7 @@ You can get the affinity policy of a node.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -271,11 +271,11 @@ You can get the affinity policy of a node.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Checking affinity policy file###
+### Checking affinity policy file ###
 
 You can check the affinity policy of a node, if correct and to get the value that JEM node will use if applied.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/checkAffinityPolicy/{nodekey}`|
@@ -286,7 +286,7 @@ You can check the affinity policy of a node, if correct and to get the value tha
 |Accept-Type|application/json|
 |Body|The string content of affinity policy to check|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -297,11 +297,11 @@ You can check the affinity policy of a node, if correct and to get the value tha
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Storing and activating an affinity policy file###
+### Storing and activating an affinity policy file ###
 
 You can apply a new affinity policy to JEM node.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/nodes/putAffinityPolicy/{nodekey}`|
@@ -312,7 +312,7 @@ You can apply a new affinity policy to JEM node.
 |Accept-Type|text/plain|
 |Body|The string content of affinity policy to check|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -323,11 +323,11 @@ You can apply a new affinity policy to JEM node.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Body format
+### Body format
 
 This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Nodes
+###### Nodes
 
 It's a collection of [nodes](#node) information:
 
@@ -335,7 +335,7 @@ It's a collection of [nodes](#node) information:
 [ node1,..., nodeN]
 ``` 
 
-######Node
+###### Node
 
 A node is described by the following JSON format:
 
@@ -373,7 +373,7 @@ A node is described by the following JSON format:
 }
 ``` 
 
-######Update Node
+###### Update Node
 
 A set of attributes that you can change and described by the following JSON format:
 
@@ -386,7 +386,7 @@ A set of attributes that you can change and described by the following JSON form
 }
 ``` 
 
-######Result of affinity check
+###### Result of affinity check
 
 A set of attributes that node will use if you apply the affinity policy file and described by the following JSON format:
 

@@ -50,7 +50,7 @@ Provides the content of a specific file.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-### Putting a file### 
+### Putting a file ### 
 
 You can upload a file into GFS.
 

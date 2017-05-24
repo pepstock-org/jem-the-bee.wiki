@@ -2,11 +2,11 @@
 
 The jobs services give you the capability to have all information about jobs and their status and act on them.
 
-###Getting jobs###
+### Getting jobs ###
 
 Provides a collection of jobs by a filter, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/list/{queue}?filter=`|
@@ -17,7 +17,7 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -26,11 +26,11 @@ Provides a collection of jobs by a filter, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting job status###
+### Getting job status ###
 
 Provides the information where jobs (searched by job id or job name) is located, in which queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/status?filter=`|
@@ -41,7 +41,7 @@ Provides the information where jobs (searched by job id or job name) is located,
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -49,11 +49,11 @@ Provides the information where jobs (searched by job id or job name) is located,
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job by ID###
+### Getting a job by ID ###
 
 Provides a job searched by its ID, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/getOnlyById/{jobid}`|
@@ -64,7 +64,7 @@ Provides a job searched by its ID, currently located a specific queue.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -74,11 +74,11 @@ Provides a job searched by its ID, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job by ID, on the specific queue###
+### Getting a job by ID, on the specific queue ###
 
 Provides a job searched by its ID, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/getById/{queue}/{jobid}`|
@@ -89,7 +89,7 @@ Provides a job searched by its ID, currently located a specific queue.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -99,11 +99,11 @@ Provides a job searched by its ID, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting JCL types available###
+### Getting JCL types available ###
 
 Provides a collection with all JCL types available and configured on JEM cluster.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/getJclTypes`|
@@ -114,7 +114,7 @@ Provides a collection with all JCL types available and configured on JEM cluster
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -122,11 +122,11 @@ Provides a collection with all JCL types available and configured on JEM cluster
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Holding a job###
+### Holding a job ###
 
 You can hold a job by its ID, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/hold/{queue}/{jobid}`|
@@ -137,7 +137,7 @@ You can hold a job by its ID, currently located a specific queue.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -147,11 +147,11 @@ You can hold a job by its ID, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Releasing a job###
+### Releasing a job ###
 
 You can release a job by its ID (previously put in hold), currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/release/{queue}/{jobid}`|
@@ -162,7 +162,7 @@ You can release a job by its ID (previously put in hold), currently located a sp
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -172,11 +172,11 @@ You can release a job by its ID (previously put in hold), currently located a sp
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Cancelling a job###
+### Cancelling a job ###
 
 You can cancel a job by its ID, which it's running.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/cancel/{jobid}/{force}`|
@@ -187,7 +187,7 @@ You can cancel a job by its ID, which it's running.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -197,11 +197,11 @@ You can cancel a job by its ID, which it's running.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Purging a job###
+### Purging a job ###
 
 You can purge a job by its ID, currently located a specific queue. Purging you can remove the job from queue and also its output will be removed from file system.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/purge/{queue}/{jobid}`|
@@ -212,7 +212,7 @@ You can purge a job by its ID, currently located a specific queue. Purging you c
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -222,11 +222,11 @@ You can purge a job by its ID, currently located a specific queue. Purging you c
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Updating a job###
+### Updating a job ###
 
 You can update attributes a job by its ID, currently located a specific queue. not all attributes can be changed, only its affinity, domain, environment to be executed and needed memory and its input queue priority.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/update/{queue}/{jobid}`|
@@ -237,7 +237,7 @@ You can update attributes a job by its ID, currently located a specific queue. n
 |Accept-Type|text/plain|
 |[Body](#update-job)|A set of attributes (affinity, domain, environment, memory and priority) that you can change of a job|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -247,11 +247,11 @@ You can update attributes a job by its ID, currently located a specific queue. n
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Submitting a job###
+### Submitting a job ###
 
 You can submit, passing JCL (by content or JEM URL), JCL type and runtime properties.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/submit`|
@@ -262,7 +262,7 @@ You can submit, passing JCL (by content or JEM URL), JCL type and runtime proper
 |Accept-Type|text/plain|
 |Body|JCL to be submitted, in text format. It's optional because you can use _url_ query parameter to locate this content from GFS|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -270,11 +270,11 @@ You can submit, passing JCL (by content or JEM URL), JCL type and runtime proper
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting a job file tree with output files links###
+### Getting a job file tree with output files links ###
 
 Provides a tree with all links to output files creates by job during its execution, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/outputTree/{queue}/{jobid}`|
@@ -285,7 +285,7 @@ Provides a tree with all links to output files creates by job during its executi
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -295,11 +295,11 @@ Provides a tree with all links to output files creates by job during its executi
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the content of a output job###
+### Getting the content of a output job ###
 
 Provides the content of a output file created by job during its execution, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/outputFile/{queue}/{jobid}`|
@@ -310,7 +310,7 @@ Provides the content of a output file created by job during its execution, curre
 |Accept-Type|text/plain|
 |[Body](#output-item)|The output file item with all information to locate it|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -320,11 +320,11 @@ Provides the content of a output file created by job during its execution, curre
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting JCL of a job###
+### Getting JCL of a job ###
 
 Provides the JCL of a job, currently located a specific queue.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/jcl/{queue}/{jobid}`|
@@ -335,7 +335,7 @@ Provides the JCL of a job, currently located a specific queue.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -345,11 +345,11 @@ Provides the JCL of a job, currently located a specific queue.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the system activity of a running job###
+### Getting the system activity of a running job ###
 
 Provides the system activity (in terms of memory and cpu consumed) of a job  which is running.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/jobs/systemActivity/{jobid}`|
@@ -360,7 +360,7 @@ Provides the system activity (in terms of memory and cpu consumed) of a job  whi
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -370,11 +370,11 @@ Provides the system activity (in terms of memory and cpu consumed) of a job  whi
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Body format
+### Body format
 
 This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Jobs
+###### Jobs
 
 It's a collection of [job](#job) information:
 
@@ -382,7 +382,7 @@ It's a collection of [job](#job) information:
 [ job1,..., jobN]
 ``` 
 
-######Job
+###### Job
 
 A job is described by the following JSON format:
 
@@ -441,7 +441,7 @@ A job is described by the following JSON format:
   "userSurrogated" : if the jobs muste be executed with surrogated user (Boolean)
 }
 ``` 
-######Job Status
+###### Job Status
 
 A job status is described by the following JSON format:
 
@@ -454,7 +454,7 @@ A job status is described by the following JSON format:
 }
 ```
 
-######Update job
+###### Update job
 
 Updating a job, you should provide the following JSON format:
 
@@ -468,7 +468,7 @@ Updating a job, you should provide the following JSON format:
 }
 ```
 
-######Output Tree
+###### Output Tree
 
 Tree of output file produced by job is described by the following JSON format:
 
@@ -480,7 +480,7 @@ Tree of output file produced by job is described by the following JSON format:
 }
 ```
 
-######Output Item
+###### Output Item
 
 The single requested item (to get the content) is described by the following JSON format:
 
@@ -492,7 +492,7 @@ The single requested item (to get the content) is described by the following JSO
 }
 ```
 
-######System Activity
+###### System Activity
 
 The job system activity when the job is running is described by the following JSON format:
 

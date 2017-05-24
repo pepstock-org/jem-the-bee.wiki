@@ -2,11 +2,11 @@
 
 The certificates services give you capabilities to manage the certificates of single user who can access to JEM cluster when is configured by Socket Interceptor.
 
-###Getting certificates###
+### Getting certificates ###
 
 Provides a collection of certificates, already published.
 
-######Request######
+###### Request ######
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/certificates/get?filter=`|
@@ -17,7 +17,7 @@ Provides a collection of certificates, already published.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ######
 
 |Status code|Description|
 |:----------|:----------| 
@@ -25,11 +25,11 @@ Provides a collection of certificates, already published.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Adding a new certificate and user###
+### Adding a new certificate and user ###
 
 You can upload a certificate and relate it to a user by its alias.
 
-######Request######
+###### Request ######
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/certificates/add/{alias}`|
@@ -40,7 +40,7 @@ You can upload a certificate and relate it to a user by its alias.
 |Accept-Type|text/plain|
 |Body|a bytes array which is the content of certificate|
 
-######Response######
+###### Response ######
 
 |Status code|Description|
 |:----------|:----------| 
@@ -50,11 +50,11 @@ You can upload a certificate and relate it to a user by its alias.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Removing a certificate###
+### Removing a certificate ###
 
 You can remove a certificate by its alias.
 
-######Request######
+###### Request ######
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/certificates/remove/{alias}`|
@@ -65,7 +65,7 @@ You can remove a certificate by its alias.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ######
 
 |Status code|Description|
 |:----------|:----------| 
@@ -75,11 +75,11 @@ You can remove a certificate by its alias.
 |503|Service Unavailable - JEM cluster is not available.|
 
 
-###Body format
+### Body format
 
 This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Certificates
+###### Certificates
 
 It's a collection of [certificates](#certificate) information:
 
@@ -87,7 +87,7 @@ It's a collection of [certificates](#certificate) information:
 [ cert1,..., certN]
 ``` 
 
-######Certificate
+###### Certificate
 
 A certificate is described by the following JSON format:
 

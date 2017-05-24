@@ -1,5 +1,5 @@
 
-# Advanced Linux Installation #
+# Advanced Linux Installation 
 Here are the best practices to install **JEM the BEE** on a Linux OS. In the next sections we will see how to install the JEM under a Linux operative system having in mind security concerns. We will also see how it will be possible to set up the JEM to run batch with "su" (switch user) functionality.
 We suppused you have already installed a database for the JEM
 
@@ -74,11 +74,11 @@ Following are the command to use:
     # jem.sh start
 ```
 
-## Security Considerations ##
+## Security Considerations 
 
 The following considarion are valid if you choose to esecute the JEM not as a root (discorage choise), but using a "jem" user. Those considaration are valid only for **nic (Linux expecially).**
 
-## Global File System (GFS) security ##
+## Global File System (GFS) security 
 If the GFS is rapresented by a NAS (and this could be most of the case), in which is possible to set up access security level, the most effective security configuration will be the following:
 ```
     # chown -R jem:jem ${path_to_gfs}
@@ -87,7 +87,7 @@ If the GFS is rapresented by a NAS (and this could be most of the case), in whic
 ```
 > The persistence folder should be set to 700 because there you will find security information like keystores (environment and users certificates one).
 
-## Switch User ##
+## Switch User 
 In a Unix-like system, typically, are defined specific users with specific privileges and configurations in order to perform certain processes, which depend on the installed applications. Consequently, the execution of a batch for these applications is greatly facilitated if executed with the appropriate user.
 On Unix-like systems, the JEM can be configured at the node level in order to use the technique of the sudo command to impersonate specific users, in which case, all batches are executed with the user specified level job (in the JCL ). Recall that this user does not always coincide with the user who submitted the job (see surrogate).
 > There are several ways to configure the sudo command, the more effective is the following:

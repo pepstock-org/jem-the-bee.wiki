@@ -1,4 +1,4 @@
-#What's a GDG?#
+# What's a GDG?
 
 A generation data group (GDG) is a collection of historically related sequential data sets that are arranged in chronological order. That is, each data set is historically related to the others in the group. They have sequentially ordered absolute and relative names that represent their age. Older data sets have smaller absolute numbers.
 

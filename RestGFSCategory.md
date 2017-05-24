@@ -2,11 +2,11 @@
 
 The GFS services give you the capability to manage files and folders on global file system.
 
-###Getting list of files###
+### Getting list of files ### 
 
 Provides a collection of files by a filter, currently located a specific folder.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/gfs/list/{type}?item=&pathName=`|
@@ -17,7 +17,7 @@ Provides a collection of files by a filter, currently located a specific folder.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -26,11 +26,11 @@ Provides a collection of files by a filter, currently located a specific folder.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the content of a file###
+### Getting the content of a file### 
 
 Provides the content of a specific file.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/gfs/get/{type}?item=&pathName=`|
@@ -41,7 +41,7 @@ Provides the content of a specific file.
 |Accept-Type|application/octet-stream|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -50,11 +50,11 @@ Provides the content of a specific file.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Putting a file###
+### Putting a file### 
 
 You can upload a file into GFS.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/gfs/put/{type}/{fileCode}?item=&lastUpdate=&lastUpdate=completed=`|
@@ -65,7 +65,7 @@ You can upload a file into GFS.
 |Accept-Type|text/plain|
 |Body|the content of the file to upload (a bytes array)|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -75,11 +75,11 @@ You can upload a file into GFS.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Delete a file###
+### Delete a file ### 
 
 You can delete a file on GFS.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/gfs/delete/{type}?item=&pathName=`|
@@ -90,7 +90,7 @@ You can delete a file on GFS.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -99,11 +99,11 @@ You can delete a file on GFS.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Body format
+### Body format
 
 This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Files
+###### Files
 
 It's a collection of [GFS files](#gfs-file) information:
 
@@ -111,7 +111,7 @@ It's a collection of [GFS files](#gfs-file) information:
 [ file1,..., fileN]
 ``` 
 
-######GFS file
+###### GFS file
 
 A GFS file is described by the following JSON format:
 

@@ -26,7 +26,7 @@ Provides a collection of files by a filter, currently located a specific folder.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-### Getting the content of a file### 
+### Getting the content of a file ### 
 
 Provides the content of a specific file.
 

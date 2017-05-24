@@ -2,11 +2,11 @@
 
 The swarm services give you the capability to manage JEM swarm environment, if configured.
 
-###Getting nodes###
+### Getting nodes ###
 
 Provides a collection of swarm nodes by a filter.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/list?filter=`|
@@ -17,7 +17,7 @@ Provides a collection of swarm nodes by a filter.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -25,11 +25,11 @@ Provides a collection of swarm nodes by a filter.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting nodes by a complex filter###
+### Getting nodes by a complex filter ###
 
 Provides a collection of nodes by a filter, with complex filter.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/listByFilter?filter=`|
@@ -40,7 +40,7 @@ Provides a collection of nodes by a filter, with complex filter.
 |Accept-Type|application/json|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -48,11 +48,11 @@ Provides a collection of nodes by a filter, with complex filter.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Starting the swarm###
+### Starting the swarm ###
 
 You can start the swarm environment.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/start/`|
@@ -63,7 +63,7 @@ You can start the swarm environment.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -71,11 +71,11 @@ You can start the swarm environment.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Draining the swarm###
+### Draining the swarm ###
 
 You can drain the swarm environment.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/drain`|
@@ -86,7 +86,7 @@ You can drain the swarm environment.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -94,11 +94,11 @@ You can drain the swarm environment.
 |500|Internal Server Error - The service had an exception|
 |503|Service Unavailable - JEM cluster is not available.|
 
-###Getting the swarm status###
+### Getting the swarm status ###
 
 You can get the current status of swarm environment.
 
-######Request######
+###### Request ###### 
 |**Parameter**|**Value**|
 |:------------|:--------| 
 |URL|`/swarm/status`|
@@ -109,7 +109,7 @@ You can get the current status of swarm environment.
 |Accept-Type|text/plain|
 |Body|none|
 
-######Response######
+###### Response ###### 
 
 |Status code|Description|
 |:----------|:----------| 
@@ -118,11 +118,11 @@ You can get the current status of swarm environment.
 |503|Service Unavailable - JEM cluster is not available.|
 
 
-###Body format
+### Body format
 
 This section described the JSON format of the BODY parameters to use in the requests and the BODY responses.
 
-######Nodes
+###### Nodes
 
 It's a collection of [nodes](#node) information:
 
@@ -130,7 +130,7 @@ It's a collection of [nodes](#node) information:
 [ node1,..., nodeN]
 ``` 
 
-######Node
+###### Node
 
 A node is described by the following JSON format:
 
